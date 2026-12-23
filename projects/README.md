@@ -1,0 +1,9 @@
+# Projects
+
+| Film | Date | Folder (on this machine) | Status | Notes |
+|---|---|---|---|---|
+| v1 MoonBase News (rejected) | 19–20 Dec 2026 | `C:\Users\Narwal\Desktop\projects\remotion\moonbase-video\` | superseded | 69.6 s, 1080×1920. Technical QA passed, quality rejected. Kept untouched as reference for reusable 3D scene code |
+| v2 The Moon Gets a Blueprint | 23 Dec 2026 | `C:\Users\Narwal\Desktop\projects\remotion\moon-film\` | delivered | 10 shots, 2K vertical, Aphelion score, Filmcraft finish; uploaded as film 001 on Contact Sheet |
+| **v3 The Moon Gets a Blueprint** | 23 Dec 2026 | `C:\Users\Narwal\Desktop\projects\remotion\moon-film\` | delivered (current) | rev 3: 180-degree shutter motion blur at render, native-2K finish (look C deeper contrast, Pro-Mist diffusion), in-film `cs.` watermark top-left, rev 3 sound design (38 cues, title stamp ident), score -2 dB, `out/moon-film-en.srt`; supersedes v2 file |
+| Contact Sheet channel brand kit | 23 Dec 2026 | `C:\Users\Narwal\Desktop\projects\remotion\moon-film\out\channel\` | delivered | General explainer channel (@contactsheetfilms); avatar, banner, watermark, 2K film watermark layers; Film 001 live thumbnail is tile-first **B1 "CAUGHT."** built in code from clean caption-free frames (`scripts/build-thumb-candidates.py`; B2/C/A alternates in `candidates/thumb-001/`, proof `qa/thumb-001-variants.jpg`); refined SEO/AEO/GEO description and 68-char title applied in `channel-kit.md` and `publish.md`; see `contact-sheet-channel.md` |
+| YouTube growth research | 23 Dec 2026 | `C:\Users\Narwal\Desktop\Filmcraft\research\youtube-growth\` | delivered | 134 sources (44 official, 41 independent, 23 Reddit, 26 BlackHatWorld): algorithm/distribution, title/description/thumbnail evidence, forum-tactics audit, advantage playbook, Film 001 audit (updated with B1 live + final description), experiment plan |

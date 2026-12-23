@@ -1,0 +1,33 @@
+{
+  "name": "lunar-ink-v2",
+  "description": "Rev 3 native-2K film print + in-film watermark. Chosen look: variant C deeper contrast (halation 0.56, Pro-Mist diffusion 0.07, toe 0.010 / contrast 0.36, saturation 1.06, grain 0.022 @ 1.40 px). Built for the Moon Base film (Dec 2026); variants A/B proofs in moon-film/qa/finish-variants-*.jpg.",
+  "halation": { "threshold": 0.58, "radius": 38, "strength": 0.56, "warm": [1.0, 0.36, 0.14], "sharp": 0.34 },
+  "glow": { "threshold": 0.55, "radius": 96, "strength": 0.15 },
+  "diffusion": { "threshold": 0.42, "radius": 92, "strength": 0.07, "tint": [1.0, 0.94, 0.86] },
+  "curve": { "toe": 0.010, "contrast": 0.36, "shoulder": 0.88, "white": 0.985 },
+  "grade": {
+    "saturation": 1.06,
+    "shadowTint": [0.008, 0.005, 0.000],
+    "midTint": [0.002, 0.001, -0.003],
+    "highlightTint": [0.012, 0.005, -0.010],
+    "lift": [0.004, 0.003, 0.002]
+  },
+  "lens": { "chroma": 0.0015, "vignette": 0.20, "vignetteStart": 0.48 },
+  "grain": { "strength": 0.022, "size": 1.40, "chroma": 0.30, "shadows": 0.8, "highlights": 0.45, "seed": 20261223 },
+  "watermark": {
+    "enabled": true,
+    "paper": "projects/remotion/moon-film/out/channel/film-watermark-paper.png",
+    "ink": "projects/remotion/moon-film/out/channel/film-watermark-ink.png",
+    "width": 108,
+    "x": 96,
+    "y": 200,
+    "opacity": 0.68,
+    "adaptive": true,
+    "lumaLow": 0.40,
+    "lumaHigh": 0.62,
+    "samplePadding": 18,
+    "fadeInSec": 0.5,
+    "smooth": 0.22,
+    "force": "auto"
+  }
+}

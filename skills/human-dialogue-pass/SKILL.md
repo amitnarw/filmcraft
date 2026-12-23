@@ -24,3 +24,23 @@ Input: a draft script (lines with ids). Output: `script.json` that passes `scrip
 ## Quick self-test
 "It won't be one building. More like a chain of small outposts, spread across the surface." Good.
 "Not one outpost, but a chain of sites across the lunar surface." Bad (not-but, abstract, long).
+
+## Additions from the humanizer pass (23 Dec 2026)
+
+Full list and sources: `skills/script-anti-slop/SKILL.md`, `docs/08-research-and-visual-anti-slop.md`, `skills/vendor/humanizer/`.
+
+Cut these on the second read (our linter may not catch them yet):
+
+- **One-line dramatic closers and fragments.** "A promise." "That's the real win." "No hacks. No workarounds." Say the thing instead.
+- **Sayings that sound deep.** "At its core", "what really matters", "the currency of".
+- **Staged run-up.** "Here's what you need to know", "The part nobody tells you".
+- **Forced triads.** Three items only when they are three distinct real things.
+- **Repeated sentence openings.** Three sentences starting "It..." in a row.
+- **Inflated significance.** "Watershed", "milestone", "a new era".
+- **Shallow -ing phrases.** "highlighting", "underscoring", "reflecting" with no real consequence.
+- **Borrowed authority.** "Experts say" without a name and what they said.
+- **Chatbot residue.** Greetings, "Great question", "I hope this helps", "Want me to go deeper?" in narration.
+
+## Performance direction
+
+After the words pass, add a `delivery` object per line (`style`, `emphasis`, `pace`) for VoxCPM2 style control. Persona: the smart friend at the kitchen table, slightly annoyed he has to explain this, still finding it a little funny. Tone recipes and tags: `docs/02-human-voice-style-guide.md` ("Performance layer") and `skills/voice-performance/SKILL.md`.

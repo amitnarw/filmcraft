@@ -90,3 +90,19 @@ User request: make the post-production "movie level", add the channel watermark 
 **Docs updated.** `docs/04-post-production.md`, `docs/05-music-and-sound.md`, `projects/moon-film.md`, `projects/contact-sheet-channel.md`, `projects/README.md`, `moon-film/out/channel/channel-kit.md`, `moon-film/out/publish.md`, `moon-film/audio/MIX-NOTES.md`.
 
 **Post-delivery verification (rev 3).** First delivery encode read -0.85 dBTP on decoded AAC (WAV was -1.24 dBTP) -> failed the <= -1.0 dBTP gate; the mix guard was lowered to -1.70 dBFS (WAV -14.02 LUFS / -1.69 dBTP / LRA 11.3) and the MP4 re-encoded from the same master in 87 s -> QA 7/7 (-14.05 LUFS, -1.39 dBTP). Delivered MP4: 155.4 MB, 1440x2560, 1813 frames, 60.433 s, 20.24 Mbps video + 328 kbps AAC; master: 4,906,741,549 bytes, ProRes 422 HQ (profile 3) yuv422p10le, 1813 frames, 649.5 Mbps. qa/final-sheet.jpg rebuilt from the delivered file (20 tiles, watermark visible on every tile); qa/delivered-watermark-check.jpg shows 100% top-left crops from the decoded MP4 at catch / moon / habitat / re-entry / title / 60.40 s end frame. out/report.json production block rev 3 updated.
+
+## 2026-12-23 - Skills, X audit and dialogue research (no video generated)
+
+**X posts checked:** m4lkxx "Claude Opus 5.6: How to Build a 3D Motion Studio" (22 Dec 2026, 239k views) and Y0urDumble "How to build a 2.5D motion studio" (27 Oct 2026, 2.02M views), both via the public fxtwitter API. Star counts of the 20-repo list verified through the GitHub API: sum ~1.05M, accurate. Link fixes: anime.js -> `juliangarnier/anime`; blender-mcp -> `ahujasid/mcp-for-blender`; Remotion skills repo 404 -> real one `remotion-dev/skills`. The AI-video repos (ComfyUI, Wan, Hunyuan, LTX, MMAudio) are excluded by house rule.
+
+**Adopted:** workflow rules (one clock, fresh reviewer + blind A/B, automated colour/overlap/seam/onset/loudness checks, "make visuals look better" only on the look pass, frame 1 lit/moving/readable at 320 px, block-light-dress, sources in `ref/`, never invent facts/logos). 2.5D reference: 150-170 words for ~65 s, one shot per idea, last line pays off first, hero prop in 3D, "dinner fact".
+
+**VoxCPM2 finding:** controllable voice cloning takes a style tag in parentheses before the text, keeping the reference timbre. Our Film 001 `tts.py` does not pass it. Documented in `skills/voice-performance` and `docs/02`; no video or audio generated in this pass. Plan: add `delivery.style` support and 2-3 takes for hook/turn/landing in Film 002.
+
+**Skills installed/vendored:** `blader/humanizer` (MIT, 83,830 star), `StarKnightt/world-taste` (MIT, 460 star), `jtydhr88/screenwriting-skills` (MIT, 2,409 star; sparse `sw-dialogue`, `sw-sitcom-comedy` only), `Leonxlnx/earshot` (MIT, 7,716 star; vendored + venv at `projects/remotion/.tts/earshot/.venv`), Remotion official skills 14 via `npx remotion skills add` into `projects/remotion/.agents/skills/`. Reference only (not cloned): `doorlessai/explainer-video` (~292 MB), `zhuyansen/awesome-claude-video-skills`.
+
+**Tool decisions:** HyperFrames (112,701 star, Apache-2.0) and Blender + MCP (40,931 star, GPL-3.0, Blender not installed) are not better for us now; stay on Remotion + Three.js + `finish.py`. Revisit HyperFrames for a future kinetic-type film and Blender only for a shot needing photographic GI/hero work.
+
+**Own skills added:** `voice-performance`, `script-anti-slop`, `research-fact-ledger`. Updated: `voice-direction`, `human-dialogue-pass`, `story-beat-sheet`, `anti-slop-audit`.
+
+**Docs added/updated:** `research/x-skills-audit-2026-12-23.md` (new), `docs/08-research-and-visual-anti-slop.md` (new), `docs/06-tools-landscape-2026.md`, `docs/02-human-voice-style-guide.md`, `docs/01-story-and-direction.md`, `docs/03-visual-language.md`, `README.md`. Audience research from Reddit threads recorded in the audit. Film 002 script and claim ledger not yet frozen; no files in `moon-film/` changed.

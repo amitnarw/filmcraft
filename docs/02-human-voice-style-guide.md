@@ -47,3 +47,83 @@ The standard: **a 10-year-old understands every line, and no adult thinks a mach
 3. Check the numbers: at most two per line, each verified with a source in `research/`.
 4. Check each line against the picture: **new line, new image.** A line with no visual change is a dead beat.
 5. Cut 10 more words. Then record.
+
+---
+
+## Performance layer (added 23 Dec 2026)
+
+The words carry the feeling first. The voice direction is a nudge, not a rescue. Research and sources: `research/x-skills-audit-2026-12-23.md` §4-5.
+
+### Who is talking
+
+Pick one person and one listener before writing. Default for Contact Sheet explainers: **the smart friend at the kitchen table, slightly annoyed he has to explain this, still finding it a little funny.** Not an announcer, not a TED speaker, not a customer-service bot. Never angry on every line; never hyped.
+
+### VoxCPM2 style control (already available, not yet wired into `tts.py`)
+
+VoxCPM2 controllable voice cloning keeps the reference timbre (`reference_wav_path`) and takes a natural-language style tag in parentheses at the very start of the text. The tag is not spoken.
+
+```text
+(dry, deadpan, talking quietly to one person) They pay for the power they use.
+```
+
+- Official examples: `(slightly faster, cheerful tone)`, `(speaking slowly with a whispering, mysterious tone)`, `(speaking very fast, bright and full)`.
+- Results vary between runs: generate 1-3 takes for the hook and landing, pick by ear and by measured words per second / pauses.
+- The words and punctuation must carry the emotion; tags can be subtle (testers found happy came through, sad less so).
+- Non-verbal tags for breaths, laughter or hesitation: only as an experiment, never as default.
+- Full workflow and take selection: `skills/voice-performance/SKILL.md`.
+
+### Five-part direction
+
+Keep only the two or three parts the line needs:
+
+| Part | Question | Example |
+|---|---|---|
+| Situation | Who are you talking to, where? | "at the kitchen table, explaining a bill to a friend" |
+| Intent | What are you trying to do? | "correct a rumour", "let them in on a secret" |
+| Emotion + intensity | Which feeling, how strong? | "dry, mildly annoyed, not shouting" |
+| Rhythm + emphasis | Pace, pauses, which word lands? | "slow down before the number; land hard on 'still there'" |
+| Physical state | What does the body sound like? | "tired but sure", "barely suppressing a laugh" |
+
+### Tone recipes
+
+| Tone | Write it like | Style tag to test |
+|---|---|---|
+| Curious hook | A real question aimed at "you"; answer next line | `(curious, direct, like you're asking a friend a question)` |
+| Wry / funny | Deadpan understatement, one absurd concrete detail, stop before explaining the joke; no exclamation marks | `(flat, deadpan, almost amused, talking to one person)` |
+| Angry / annoyed | Short clipped sentences, hard nouns, quiet volume, one beat only | `(clipped, tense, quiet anger, not shouting)` |
+| Calm explanatory | Short sentences, pause after the point, one number at a time | `(patient, clear, explaining something simple to a friend)` |
+| Landing / payoff | Slow down, drop pitch slightly, let the last phrase sit | `(calm, honest, slower on the last words)` |
+
+### Script fields
+
+Each line in `script.json` can carry a `delivery` object:
+
+```json
+{
+  "id": "L2",
+  "text": "Well, partly. AI runs in data centers, and data centers use a huge amount of power.",
+  "delivery": {
+    "style": "dry, correcting a rumour, slightly amused",
+    "emphasis": "huge",
+    "pace": "normal, small pause after 'Well, partly'"
+  }
+}
+```
+
+`tts.py` prepends `({style}) ` to the spoken text when `delivery.style` is present. Keep the text itself clean for the SRT and captions.
+
+### Humanizer patterns added on edit (from blader/humanizer, MIT)
+
+The linter already bans dashes, "not X but Y", "not just", inflation, stock openers, fake suspense questions, recap connectives and hedging. Also cut:
+
+- **One-line dramatic closers / fragments:** "A promise." "That's the real win." "No hacks."
+- **Fake-deep sayings:** "At its core", "what really matters", "the currency of".
+- **Staged run-up:** "Here's what you need to know", "The part nobody tells you".
+- **Forced triads:** three items only when they are three real things.
+- **Repeated sentence openings:** three lines starting with "It..." in a row.
+- **Inflated significance:** "watershed", "milestone", "a new era".
+- **Shallow -ing phrases:** "highlighting", "underscoring" with no real consequence.
+- **Borrowed authority:** "Experts say" without a name and what they said.
+- **Chatbot residue:** "Great question", "I hope this helps", "Want me to go deeper?" in standalone writing.
+
+See `skills/script-anti-slop/SKILL.md` and `docs/08-research-and-visual-anti-slop.md`.

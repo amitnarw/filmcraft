@@ -41,3 +41,49 @@ Two-sentence film: *SpaceX caught both halves of its rocket on the same tower. N
 | 8 | ShipReturns | L6b | Ship 43 over Earth at dusk: re-entry glow, plasma trail | Glow ignites on "came back" |
 | 9 | WholeRocket | L6c | Same tower as the open: ship settles into the arms, held by the tower | Arms close on "home"; small "22 December" at end |
 | 10 | Footprints | L7 | Boot prints in regolith leading to the lit habitat at sunrise; end title | Title after "place to stay", held 5–6 s |
+
+---
+
+## Hook and dialogue update (23 Dec 2026)
+
+Sources: `research/x-skills-audit-2026-12-23.md` §1, §3, §8, §9; the 2.5D course article and the Opus 5.6 studio article.
+
+### The hook
+
+- **A real question about the viewer's own life, answered in the next line.** Film 002: "Do you know why your electricity bill is going up right now? It's because of AI." Next line: "Well, partly..." The first line makes a promise; the last line pays it off. No summary ending.
+- **Confusion first.** Write the viewer's wrong belief in one sentence. The film's job is to answer it. Film 002: "Data centres pay for their own power, so why is my bill up?"
+- **Dinner fact.** One sentence a viewer can repeat at dinner without notes. If you cannot write it on a napkin, the film is not ready.
+- **Open on the strongest true image already moving**, inside the first second. Frame 0 must be lit, moving and readable at 320 px.
+- **No fake suspense questions** ("The result?"). A real question with a real answer is different.
+
+### Length and density
+
+| Reference | Words | Length | Shots |
+|---|---|---|---|
+| Film 001 (sparse house style) | 126 | 60.4 s | 10 shots |
+| 2.5D reference (Ricks Clips style) | 150-170 | 65 s | new idea roughly every 2 s |
+| 45-55 s Short | 100-130 | 45-55 s | new image every 2-3 s |
+| 70-90 s film | 100-140 | 70-90 s | as many as the story needs |
+
+- One idea per shot. A new line triggers a new image or a clear change inside the shot. No dead-static holds.
+- Hero objects are built in 3D, not flat drawings.
+- One fact per sentence, at most two numbers per line; write out spoken numbers ("twenty-nine", "three hundred and thirty-eight").
+
+### What the style leaders actually do (observed Dec 2026)
+
+- **Zack D. Films:** one dark or curious fact, calm voice, second or third person, no narrator character, no subscribe ask. Structure: premise in one sentence -> "But" complication -> two or three rising steps with a number -> final punchline fact. 21-59 s mostly (median 34 s in one sample).
+- **Fern:** a true story told like a thriller, scale and money, one hidden system exposed.
+- **Vox:** a question about daily life with a clear "why", evidence-first, wry and direct.
+
+What travels in Dec 2026: personal stakes or a hidden system behind daily life (Zack D's "How A Man In The Middle Attack Works" 13.2M; Fern's "The iPhone Battery Conspiracy" 4.8M), true emotional stories (15M dog story) and money/outrage (Vox's best breakouts). Not textbook trivia. Use these as grammar, never copy their style, characters or titles.
+
+### Review order (from the studio posts)
+
+1. Fact read against the claim ledger.
+2. Script read aloud; linter PASS; humanizer pass; cut 10%.
+3. Proof of the hardest shot first.
+4. Contact sheet of stills at every beat; fresh reviewer; blind A/B for look changes.
+5. Automation: colour probe, text overlap, texture/logos, seam, audio onset within 0 to +1 frame, decoded loudness.
+6. Fix order: wrong/missing first, then readability, then timing, then detail.
+
+Full checklist: `docs/08-research-and-visual-anti-slop.md`.

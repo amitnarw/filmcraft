@@ -60,3 +60,44 @@ The 3D shots stay close to photographic: dusk navy-to-amber for the tower scenes
 ## Review procedure (A6 Art Director)
 
 For every shot still: (1) is there any banned device? (2) would a child understand what is happening without the voice? (3) is there one clear focal point? (4) is text legible at phone size? (5) does it look like film? Any no → fix before render.
+
+---
+
+## Additions from the skills audit (23 Dec 2026)
+
+Sources: `research/x-skills-audit-2026-12-23.md` §6-7; `vendor/world-taste` (MIT); `doorlessai/explainer-video` (MIT, reference only).
+
+### Before building a world: the declare block
+
+Before writing shot code, write down:
+
+- the place and time of day;
+- the one hero shot people will remember;
+- the art direction (our Film 001 look C / `lunar-ink-v2`; Film 002 decides its own);
+- the camera height and lens feel;
+- the realism / density / life dials;
+- what real reference (if any) each camera is checked against.
+
+`vendor/world-taste` provides 20 numbered art directions with concrete sun angle, sun colour, hemisphere fill, fog, exposure, palette and signature detail. Use it as a reference for browser 3D worlds; do not copy its natural-world recipes into a paper/industrial film. Reference photos are for looking, never for pasting into the film.
+
+### Frame and text checks
+
+- **Frame 0** is lit, moving and readable at 320 px. No black frame, no fade-in title, no empty space.
+- **Readable at 320 px** is a separate check from "looks good at full size". Shrink the still to 180x320 and look.
+- **Text overlap check** (the `readcheck` idea from `explainer-video`): no piece of text may touch another text block, leave the safe area, or sit on busy detail without a scrim.
+- **Fixed camera names** (hero / wide / detail / away / motion) if we adopt a browser preview; take the same screenshots after every change.
+- **Reference next to the frame:** lay the camera still beside its reference (photo or film still) on the contact sheet and fix the biggest difference. Never copy the reference's content.
+
+### What to show / not show (short version)
+
+Show the physical referent of the line, the mechanism, one number made visual, real names and real values on real maps. Hero objects are lit 3D, not clip art.
+
+Do not show glowing brains, robots, circuit-board AI spin, binary rain, frosted cards, HUDs, odometers, fake logos, invented documents, stock-photo collages, or any data that is not in the claim ledger.
+
+### Review loop additions
+
+- Fresh reviewer who did not build the shot; corrections in four fields: where / what is wrong / what changes / what stays fixed.
+- Blind A/B for look changes; keep the new one only if it wins.
+- Contact sheet at every beat, then a motion strip for animation; look at them.
+- Optional audio second opinion: `skills/vendor/earshot` (describe / compare / timeline / critique).
+- Full scorecard: `docs/08-research-and-visual-anti-slop.md` §5.

@@ -12,3 +12,14 @@ description: Record narration with the local VoxCPM2 engine (narrator-discovery 
 - **Quality gate per line**: duration plausible (2.2–3.6 words/s), no clipped start/end, energy present in the whole line, no long dead gaps. If a line is bad (rushed, cut off, wrong number reading like "twenty twenty-eight"), re-roll it with a different seed (narrative numbers written out as words).
 - Voice post: `base_audio.voice_chain()` (85 Hz HP, mud cut, presence, air, 2.6:1 comp, de-ess, −19 dBFS, 7 % room).
 - Report: line id, text, duration, words/s, take seed in `audio/tts-report.json`.
+
+## Performance control (VoxCPM2 controllable cloning, 23 Dec 2026)
+
+VoxCPM2 keeps the reference timbre and accepts a natural-language style tag in parentheses at the start of `text`; the tag is not spoken.
+
+- Format: `"({style}) {spoken text}"` passed to `model.generate(text=..., reference_wav_path=ref, ...)`. The parenthesized tag must be first.
+- Do not put delivery notes in the spoken text. Keep a `delivery` object per line: `style`, plus optional `emphasis`, `pace`, `situation`, `intent`.
+- Generate 2-3 takes for the hook, the turn and the landing (vary seed, keep the same tag); keep the best by ear, then by measured words/s and pauses.
+- Results vary: happy/excited comes through more reliably than sad. The words and punctuation must carry the feeling first.
+- Non-verbal tags (breaths, laughs, sighs) only as a deliberate test; never default.
+- Full workflow: `skills/voice-performance/SKILL.md`. Direction prompts: `docs/02-human-voice-style-guide.md` ("Performance layer").

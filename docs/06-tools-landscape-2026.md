@@ -13,13 +13,52 @@
 | `ANVEAI/motion-pack` | MIT (+CC0 media) | — | 6 connected skills: story-script, frame-design, finishing layers, synthesized SFX, social-video QA | Finishing-layer checklist and synthesized-SFX recipes |
 | `realler13/film-skills` | see repo | — | 22 film pre-production skills (film-director, film-hook, film-ideation, film-stills…) | Pre-production gates and hook diagnosis (reference; some skills use image models, which we do not) |
 
+Newer clones from the 23 Dec 2026 X audit (humanizer, world-taste, screenwriting-skills, earshot) are listed in the section after Remotion official skills.
+
 ## Remotion official skills
-`npx remotion skills add` installs `remotion-dev/skills` (14 skills as of Dec 2026: `remotion-best-practices`, `remotion-markup`, `remotion-create`, `remotion-captions`, `remotion-render`, `remotion-elements`, `remotion-docs`, `remotion-multimedia`, `remotion-maps`, `remotion-studio`…). They are documentation-shaped best practices for the exact Remotion version in the repo.
+`npx remotion skills add` installs `remotion-dev/skills` (10,113★, 14 skills as of Dec 2026: `remotion-best-practices`, `remotion-markup`, `remotion-create`, `remotion-captions`, `remotion-render`, `remotion-elements`, `remotion-docs`, `remotion-multimedia`, `remotion-maps`, `remotion-studio`, `remotion-interactivity`, `remotion-license`, `remotion-saas`, `remotion-upgrade`). They are documentation-shaped best practices for the exact Remotion version in the repo.
+**Status 23 Dec 2026:** installed with `npx remotion skills add` into `projects/remotion/.agents/skills/` (OpenCode detected, non-interactive). `skills-lock.json` lists 13; the installer added 14 (including `remotion-elements` and `remotion-studio`).
+
+## Installed / vendored from the X-skills audit (23 Dec 2026)
+
+Full detail, star counts, licences and sources: `research/x-skills-audit-2026-12-23.md`.
+
+| Repo | Stars | Licence | Where | Use |
+|---|---:|---|---|---|
+| `blader/humanizer` | 83,830 | MIT | `skills/vendor/humanizer/` | Source of 26 AI-writing patterns (one-line closers, fake-deep sayings, forced triads, etc.). Read and folded into our linter/skills. |
+| `StarKnightt/world-taste` | 460 | MIT | `skills/vendor/world-taste/` | 3D world art direction: declare block, 20 directions with numbers, Wikimedia references, Playwright camera check. Reference only; natural-world recipes not used for paper/industrial films. |
+| `jtydhr88/screenwriting-skills` | 2,409 | MIT | `skills/vendor/screenwriting-skills/` (sparse: `sw-dialogue`, `sw-sitcom-comedy` only) | Dialogue as action / said-unsaid; comedy mechanics, punch word last. Bodies in Chinese; output follows the user's language. |
+| `Leonxlnx/earshot` | 7,716 | MIT | `skills/vendor/earshot/` + Python venv `projects/remotion/.tts/earshot/.venv` (extras: listen, measure, images) | Audio listening/QA: describe, compare, ab, timeline, critique, measure; code-synthesised SFX. Optional; first use downloads models. |
+| `doorlessai/explainer-video` | 5,722 | MIT | Not cloned (~292 MB) | Reference only: 132 code-made styles (Vox, Fern, Kurzgesagt, etc.) and `readcheck` text-overlap idea. No renderer switch. |
+
+Evaluation notes (what we skipped and why):
+
+| Repo | Stars | Why not installed now |
+|---|---:|---|
+| `Vincentwei1021/anything2explainer` | 4,247 | Overlaps our Remotion pipeline |
+| `bangtutorial/bang-motion` | 3,918 | Browser motion skill; overlaps |
+| `nateherkai/herk-edit-kit` | 3,758 | Needs HyperFrames; not installed |
+| `iart-ai/motion-skills` | 3,586 | 56 motion skills; overlaps |
+| `Alisa0808/vox-director` | 3,722 | Vox paper-collage end-to-end on cloud; style-copy risk |
+| `JohnHeibel/ClaudeAnimationBase` | 3,780 | 31 acted emotions for 2D characters; future story films only |
+| `haidrrrry/claude-remotion-skill` | 1,956 | Redundant with official Remotion skills |
+| `charlie947/motion-graphics-skills` | 1,108 | Overlaps |
+| `CK42BB/vox-explainer-skill` | 505 | Vox-style cloud pipeline; skip |
+| `zhuyansen/awesome-claude-video-skills` | 4,189 | Directory of 737 repos; scout list, not a skill |
+| ComfyUI / Wan 2.1 / HunyuanVideo / LTX-Video / MMAudio | — | Generative video/audio; excluded by house rule |
+
+**Reality check:** the awesome-list end-to-end test (16 skills, Oct 2026) found all 16 and no-skill produced playable films; 6 of 16 looked close to the default. Skills earn their place with a look, a workflow or footage to edit. Do not hoard them.
+
+## Tool decisions: HyperFrames and Blender (23 Dec 2026)
+
+- **HyperFrames** (`heygen-com/hyperframes`, 112,701★, Apache-2.0): real, active, permissive HTML-to-MP4 engine with 10 skills, 450+ blocks, Studio. **Not better for us now.** We already have Remotion 4.0.536 + Three.js 0.178 + `finish.py` native-2K/ProRes/delivery encode working. Switching adds a new renderer, skill set and timing conventions. Revisit for a future kinetic-type/motion-graphics film.
+- **Blender 5.2 + MCP** (`ahujasid/mcp-for-blender`, 40,931★, GPL-3.0): Blender is not installed here. Cycles at 2K on the 6 GB GPU is slow and it would be a second render stage. **Not for Film 002.** Revisit only when a shot needs photographic GI, a hero character or a material Three.js cannot sell; then render that shot in Blender and feed it into `finish.py`.
+- **VoxCPM2 controllable style** is already in the installed model; `moon-film/audio/tts.py` does not pass it yet. `skills/voice-performance` documents the plan (style tag, 1-3 takes on hook/landing, take selection). No video generation at this stage.
 
 ## Evaluated, not installed yet (future options)
 | Repo | License | Stars | Why it is on the watch list |
 |---|---|---|---|
-| `heygen-com/hyperframes` | Apache-2.0 | ~110.6k | HTML → deterministic MP4, 9 agent skills, 150+ blocks, Studio editor, Three/WebGL/GSAP. Good for graphics-led explainers; keep for a future film where HTML motion fits better than Remotion |
+| `heygen-com/hyperframes` | Apache-2.0 | 112.7k (23 Dec 2026) | HTML → deterministic MP4, 10 agent skills, 450+ blocks, Studio editor, Three/WebGL/GSAP. Good for graphics-led explainers; **kept on the shelf** for a future film where HTML motion fits better than Remotion |
 | `Iziedking/motion-film-skill` | — | — | "One clock, one design system", anti-flat QA gates |
 | `arhen/motion-film` | — | — | Finishing conventions: one grade + grain pass, ProRes master, per-platform encodes, safe-zone checks |
 | `synthixx/motion-graphics-master-skill` | — | — | Energy, pacing and motion QA |

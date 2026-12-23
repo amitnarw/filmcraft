@@ -48,12 +48,24 @@ python C:\Users\Narwal\Desktop\Filmcraft\scripts\finish.py --in <project>\out\ra
 | Skill | Use it when |
 |---|---|
 | `story-beat-sheet` | Turning facts into a hook → turn → beats → payoff → landing sheet |
+| `research-fact-ledger` | Building the claim ledger and counter-case before scripting (new 23 Dec 2026) |
 | `human-dialogue-pass` | Rewriting narration so it reads spoken, linked and AI-tell free |
-| `anti-slop-audit` | Reviewing stills against the banned-design list before a render |
+| `script-anti-slop` | Second editing pass for one-line closers, fake-deep sayings, forced triads and other AI tells (new 23 Dec 2026) |
+| `voice-performance` | Directing VoxCPM2 like a voice actor: persona, per-line style tags, multiple takes, take selection (new 23 Dec 2026) |
+| `anti-slop-audit` | Reviewing stills against the banned-design list before a render (now includes frame/text/audio/research checks) |
 | `film-finish` | Running and tuning the finishing pass and the audio master |
 | `music-supervisor` | Choosing, licensing, editing and crediting the score |
 | `voice-direction` | Preparing lines for VoxCPM2 and checking the takes |
 
 ## Vendor skills (cloned 23 Dec 2026, in `skills/vendor/`)
 
-`claude-animated-shorts` (MIT) · `make-the-film` (Apache-2.0) · `video-shotcraft` (Apache-2.0) · `motion-design-skill` (MIT) · `motion-pack` (MIT) · `film-skills` (see repo license). Details, stars and what we borrow: `docs/06-tools-landscape-2026.md`.
+`claude-animated-shorts` (MIT) · `make-the-film` (Apache-2.0) · `video-shotcraft` (Apache-2.0) · `motion-design-skill` (MIT) · `motion-pack` (MIT) · `film-skills` (see repo license) · `humanizer` (MIT, blader) · `world-taste` (MIT, StarKnightt) · `screenwriting-skills` (MIT, jtydhr88; sparse: `sw-dialogue`, `sw-sitcom-comedy`) · `earshot` (MIT, Leonxlnx; env at `projects/remotion/.tts/earshot/.venv`).
+Remotion official skills (14) are installed in `projects/remotion/.agents/skills/` via `npx remotion skills add`.
+Details, stars, licences and decisions: `docs/06-tools-landscape-2026.md` and `research/x-skills-audit-2026-12-23.md`.
+Reference only, not cloned: `doorlessai/explainer-video` (MIT, ~292 MB, 132 code styles + readcheck), `zhuyansen/awesome-claude-video-skills` (directory). HyperFrames and Blender are on the shelf; see `docs/06-tools-landscape-2026.md`.
+
+## Research notes
+
+- `research/youtube-growth/` — 134-source YouTube growth dossier (Dec 2026).
+- `research/x-skills-audit-2026-12-23.md` — X posts audit, repo verification, VoxCPM2 style control, humanizer, world-taste, earshot, Reddit audience notes, HyperFrames/Blender decision.
+- `docs/08-research-and-visual-anti-slop.md` — claim ledger, show/not-show rules, audio/style checks, slop scorecard.

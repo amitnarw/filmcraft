@@ -54,3 +54,9 @@ Rev 3 (film 001) is the studio template: a **designed layer** where every cue ha
 - 48 kHz stereo, 24-bit WAV (`public/mix.wav`), then AAC 320 kbps in the delivery mp4. True peak checked on the decoded final file with ffmpeg `loudnorm`, plus a 4× oversampled guard in the build.
 - Verify the loudness on the **decoded audio of the final file**, not the WAV.
 - Proof the mix visually: `audio/audio-map.png` (shots, music 0.5 s RMS + voice 1 s RMS, final-mix envelope, cue lanes) and `audio/report.json` (per-line voice-over-music, cue pre/post-duck levels, arc checks).
+
+## Listening QA and voice performance (added 23 Dec 2026)
+
+- **Voice performance:** VoxCPM2 controllable style tags, per-line `delivery` notes and 2-3 takes for key lines are specified in `skills/voice-performance/SKILL.md` and `docs/02-human-voice-style-guide.md`. Voice emotion is written in the words first, then nudged with the tag.
+- **Earshot (optional listening QA):** `skills/vendor/earshot` (MIT) with its env at `projects/remotion/.tts/earshot/.venv`. Its tools can describe, compare, A/B, timeline-sync, measure and critique audio, and generate code-synthesised SFX. Use it as a second opinion on cue placement and mix; human ears still decide. Keep all shipped cues synthesised in numpy/scipy (house rule).
+- **Anti-slop sound rules:** no whoosh on every cut; music resolves on the last image; no default non-verbal tags in TTS; cue onsets within 0 to +1 frame of the timeline; loudness/true peak measured on decoded MP4. Full scorecard: `docs/08-research-and-visual-anti-slop.md`.

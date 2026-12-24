@@ -1,0 +1,18 @@
+{
+  "name": "five-second-rule-v1",
+  "description": "Native 1080p film finish for Film 002 (The Five-Second Rule), Dec 2026. No watermark, no 2K upscale. Slightly gentler halation/grain than lunar-ink-v2 to keep the stylised kitchen warm and the micro teal clean.",
+  "halation": { "threshold": 0.60, "radius": 34, "strength": 0.38, "warm": [1.0, 0.40, 0.16], "sharp": 0.38 },
+  "glow": { "threshold": 0.56, "radius": 84, "strength": 0.13 },
+  "diffusion": { "threshold": 0.46, "radius": 86, "strength": 0.055, "tint": [1.0, 0.95, 0.88] },
+  "curve": { "toe": 0.009, "contrast": 0.30, "shoulder": 0.90, "white": 0.985 },
+  "grade": {
+    "saturation": 1.07,
+    "shadowTint": [0.006, 0.005, 0.000],
+    "midTint": [0.001, 0.001, -0.002],
+    "highlightTint": [0.009, 0.004, -0.008],
+    "lift": [0.003, 0.002, 0.002]
+  },
+  "lens": { "chroma": 0.0009, "vignette": 0.18, "vignetteStart": 0.50 },
+  "grain": { "strength": 0.017, "size": 1.35, "chroma": 0.25, "shadows": 0.7, "highlights": 0.4, "seed": 20261224 },
+  "watermark": { "enabled": false }
+}

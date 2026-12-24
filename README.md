@@ -22,7 +22,7 @@ A personal film studio that lives on disk. Every video project reuses the same h
 | `docs/` | The studio handbook: principles, story, writing, visual language, post, music, tools, log |
 | `skills/` | Our own reusable agent skills (`<name>/SKILL.md`) + `vendor/` cloned reference skills from GitHub |
 | `scripts/` | Reusable code: `linter.py`, `finish.py`, `base_audio.py`, `contact_sheet.py` |
-| `presets/` | Look presets (`look-lunar-ink.json`), grade tokens |
+| `presets/` | Look presets (`look-lunar-ink.json` with watermark, `look-five-second-rule.json` native 1080p no watermark), grade tokens |
 | `research/` | Dated research notes with sources |
 | `luts/` | Print-film LUTs (license-checked) |
 | `projects/` | One note per film: path, date, what was learned, final numbers; `projects/remotion/` is the local video-laptop workspace (not in git) |
@@ -69,6 +69,7 @@ Reference only, not cloned: `doorlessai/explainer-video` (MIT, ~292 MB, 132 code
 
 ## Research notes
 
+- `research/2026-12-24-five-second-rule/` — Film 002 dossier (24 Dec 2026): claim ledger for the five-second rule (Miranda & Schaffner 2016 and related), Zack D. Films format measurements, sources.
 - `research/2026-12-24-cinema-grade/` — cinema-grade dossier (24 Dec 2026): Three.js capability, local TTS landscape, directing/film-craft gaps, code-driven film score, sound design and mix, master sources.
 - `research/youtube-growth/` — 134-source YouTube growth dossier (Dec 2026).
 - `research/x-skills-audit-2026-12-23.md` — X posts audit, repo verification, VoxCPM2 style control, humanizer, world-taste, earshot, Reddit audience notes, HyperFrames/Blender decision.

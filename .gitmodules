@@ -1,0 +1,30 @@
+[submodule "skills/vendor/claude-animated-shorts"]
+	path = skills/vendor/claude-animated-shorts
+	url = https://github.com/mromidev/claude-animated-shorts.git
+[submodule "skills/vendor/earshot"]
+	path = skills/vendor/earshot
+	url = https://github.com/Leonxlnx/earshot.git
+[submodule "skills/vendor/film-skills"]
+	path = skills/vendor/film-skills
+	url = https://github.com/realler13/film-skills.git
+[submodule "skills/vendor/humanizer"]
+	path = skills/vendor/humanizer
+	url = https://github.com/blader/humanizer.git
+[submodule "skills/vendor/make-the-film"]
+	path = skills/vendor/make-the-film
+	url = https://github.com/JamesDimachkie/make-the-film.git
+[submodule "skills/vendor/motion-design-skill"]
+	path = skills/vendor/motion-design-skill
+	url = https://github.com/LottieFiles/motion-design-skill.git
+[submodule "skills/vendor/motion-pack"]
+	path = skills/vendor/motion-pack
+	url = https://github.com/ANVEAI/motion-pack.git
+[submodule "skills/vendor/screenwriting-skills"]
+	path = skills/vendor/screenwriting-skills
+	url = https://github.com/jtydhr88/screenwriting-skills.git
+[submodule "skills/vendor/video-shotcraft"]
+	path = skills/vendor/video-shotcraft
+	url = https://github.com/Vincentwei1021/video-shotcraft.git
+[submodule "skills/vendor/world-taste"]
+	path = skills/vendor/world-taste
+	url = https://github.com/StarKnightt/world-taste.git

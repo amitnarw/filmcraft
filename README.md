@@ -25,7 +25,9 @@ A personal film studio that lives on disk. Every video project reuses the same h
 | `presets/` | Look presets (`look-lunar-ink.json`), grade tokens |
 | `research/` | Dated research notes with sources |
 | `luts/` | Print-film LUTs (license-checked) |
-| `projects/` | One note per film: path, date, what was learned, final numbers |
+| `projects/` | One note per film: path, date, what was learned, final numbers; `projects/remotion/` is the local video-laptop workspace (not in git) |
+| `assets/samples/` | Local only (not in git): CC0 sample libraries, `VSCO-2-CE/` (SFZ branch) and `VCSL/` |
+| `tools/` | Local only (not in git): `sfizz/` 1.2.3 with `bin\Release\sfizz_render.exe` |
 
 ## Quick start for a new film
 
@@ -57,15 +59,17 @@ python C:\Users\Narwal\Desktop\Filmcraft\scripts\finish.py --in <project>\out\ra
 | `music-supervisor` | Choosing, licensing, editing and crediting the score |
 | `voice-direction` | Preparing lines for VoxCPM2 and checking the takes |
 
-## Vendor skills (cloned 23 Dec 2026, in `skills/vendor/`)
+## Vendor skills (in `skills/vendor/`, submodules pinned by `.gitmodules`)
 
 `claude-animated-shorts` (MIT) · `make-the-film` (Apache-2.0) · `video-shotcraft` (Apache-2.0) · `motion-design-skill` (MIT) · `motion-pack` (MIT) · `film-skills` (see repo license) · `humanizer` (MIT, blader) · `world-taste` (MIT, StarKnightt) · `screenwriting-skills` (MIT, jtydhr88; sparse: `sw-dialogue`, `sw-sitcom-comedy`) · `earshot` (MIT, Leonxlnx; env at `projects/remotion/.tts/earshot/.venv`).
-Remotion official skills (14) are installed in `projects/remotion/.agents/skills/` via `npx remotion skills add`.
+Restored on the dev laptop 24 Dec 2026 with `git submodule update --init`, each at the commit already recorded in git (`.gitmodules` added then).
+Remotion official skills (14) are installed in `projects/remotion/.agents/skills/` (and `projects/remotion/skills-lock.json`).
 Details, stars, licences and decisions: `docs/06-tools-landscape-2026.md` and `research/x-skills-audit-2026-12-23.md`.
 Reference only, not cloned: `doorlessai/explainer-video` (MIT, ~292 MB, 132 code styles + readcheck), `zhuyansen/awesome-claude-video-skills` (directory). HyperFrames and Blender are on the shelf; see `docs/06-tools-landscape-2026.md`.
 
 ## Research notes
 
+- `research/2026-12-24-cinema-grade/` — cinema-grade dossier (24 Dec 2026): Three.js capability, local TTS landscape, directing/film-craft gaps, code-driven film score, sound design and mix, master sources.
 - `research/youtube-growth/` — 134-source YouTube growth dossier (Dec 2026).
 - `research/x-skills-audit-2026-12-23.md` — X posts audit, repo verification, VoxCPM2 style control, humanizer, world-taste, earshot, Reddit audience notes, HyperFrames/Blender decision.
 - `docs/08-research-and-visual-anti-slop.md` — claim ledger, show/not-show rules, audio/style checks, slop scorecard.

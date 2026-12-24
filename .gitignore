@@ -1,0 +1,13 @@
+# Dependencies and local runtimes
+node_modules/
+
+# Local Remotion workspace on the video laptop (not shared)
+projects/remotion/
+
+# Large local sample libraries and tools (CC0 downloads, not in git)
+assets/samples/
+tools/
+
+# Render outputs
+out/
+.remotion/

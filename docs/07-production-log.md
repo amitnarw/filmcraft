@@ -106,3 +106,28 @@ User request: make the post-production "movie level", add the channel watermark 
 **Own skills added:** `voice-performance`, `script-anti-slop`, `research-fact-ledger`. Updated: `voice-direction`, `human-dialogue-pass`, `story-beat-sheet`, `anti-slop-audit`.
 
 **Docs added/updated:** `research/x-skills-audit-2026-12-23.md` (new), `docs/08-research-and-visual-anti-slop.md` (new), `docs/06-tools-landscape-2026.md`, `docs/02-human-voice-style-guide.md`, `docs/01-story-and-direction.md`, `docs/03-visual-language.md`, `README.md`. Audience research from Reddit threads recorded in the audit. Film 002 script and claim ledger not yet frozen; no files in `moon-film/` changed.
+
+## 2026-12-24 - Cinema-grade research dossier, skills restored, video laptop set up
+
+**Research dossier added:** `research/2026-12-24-cinema-grade/` (7 files, 5 parallel agents, live sources checked 24 Dec 2026):
+- `00-README.md` (index + bottom line), `01-threejs-capability.md` (Three.js r188, WebGPU/TSL, DoF, path tracer, RTX 3060 vs Iris Xe), `02-voice-local-tts.md` (TTS leaderboards 24 Dec 2026: VoxCPM2 stays best proven local on 6 GB; Qwen3-TTS 1.7B, IndexTTS 2.5, Chatterbox Turbo, ZONOS3-Mini audition; KittenTTS2 is draft-only), `03-directing-and-film-craft.md` (direction as interpretation; 8 prioritized gaps from Hitchcock/Spielberg/Cameron/Nolan and audience research), `04-code-driven-score.md` (code + free sample libraries: music21, sfizz/Pedalboard, VSCO 2 CE/VCSL CC0, Spitfire SSO Discover; full orchestral realism needs live players), `05-sound-design-and-mix.md` (P0 stems/loudness and speech-bass separation; real rooms and self-recorded foley; cinema vs streaming specs), `06-sources.md` (live pages and caveats).
+- `README.md` research notes and `docs/06-tools-landscape-2026.md` updated to point at the dossier.
+
+**Skills restored on the dev laptop (i5-1235U / Iris Xe):**
+- `.gitmodules` added (was missing, so `git submodule update --init` failed earlier). All 10 vendor submodules cloned at the exact commits recorded in git: claude-animated-shorts, earshot, film-skills, humanizer, make-the-film, motion-design-skill, motion-pack, screenwriting-skills (sparse: `sw-dialogue`, `sw-sitcom-comedy`), video-shotcraft, world-taste.
+- Remotion official skills 14/14 installed via `npx skills add remotion-dev/skills` into `projects/remotion/.agents/skills/` with `projects/remotion/skills-lock.json` (includes the previously missing `remotion-elements`).
+- Earshot venv built at `projects/remotion/.tts/earshot/.venv` (earshot 1.0.0, extras listen/measure/images, torch 2.16 CPU, librosa 1.1.0; earshot doctor healthy; two audio models ~1.1 GB not yet cached). `.gitignore` added for `node_modules/`, `.tts/`, `out/`, `.remotion/`.
+
+**Video laptop setup (voice will be rendered on the RTX 3060 laptop, this laptop is video-only):**
+- Node v24.5.0 / npm 9.9.2 present. Global Python 3.13.15 now has scipy 1.18.1 and soundfile 0.14.0 added (numpy 2.3.0, Pillow 13.0.0 already there). System scoop ffmpeg 9.1 full build + ffprobe on PATH (libx264, libx265, prores_ks, aac, loudnorm, ebur128, sidechaincompress) - `finish.py` and `encode_delivery.py` fall back to it from PATH. All 5 `scripts/*.py` pass `--help`.
+- New workspace `projects/remotion/` with `package.json`, `tsconfig.json`, `remotion.config.ts`, `src/index.ts`, `src/Root.tsx`, `src/Smoke.tsx`, `README.md`. Pinned stack installed: remotion/@remotion cli, renderer, bundler, three 4.0.536; three 0.178.0; @react-three/fiber 9.2.0; @react-three/postprocessing 3.0.4; postprocessing 6.39.5; react/react-dom 19.2.3; typescript 5.9.3; tsx 4.23.15. Note: `@types/react` had to be `^19.3.0` (plain 19.2.7 conflicted with `@types/react-dom` 19.3.0).
+- **Headless Chrome defaults to software WebGL (SwiftShader)** on this laptop. `remotion.config.ts` sets `Config.setChromiumOpenGlRenderer('angle')`; probe then reports `ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)`. Also set PNG image format and overwrite.
+- Smoke results: `tsc --noEmit` PASS. Still 1080x1920 OK. 30-frame 1080x1920 H.264 render of a simple R3F scene: 30 frames in 11.6 s wall (~0.39 s/frame incl. startup/bundle/encode); ffprobe h264 1080x1920 30 fps 30 frames 1.000 s. No motion blur/postprocessing/heavy scene yet; measure the first real shot with 6-subframe motion blur.
+- Not on this laptop yet: the film project source (`moon-film` etc.), watermark PNGs, voice WAVs. No TTS models here (VoxCPM2/KittenTTS2 stay on the other laptop).
+
+**Audio toolkit for code-driven score + mix (installed 24 Dec 2026, kept local/ignored):**
+- Python 3.13 global: `music21 10.5.3`, `pretty_midi 0.2.11.post0`, `mido 1.3.3`, `pyloudnorm 0.2.0` (plus numpy 2.3.0, scipy 1.18.1, soundfile 0.14.0, Pillow 13.0.0). Imports and a test MIDI write verified.
+- `sfizz 1.2.3` (Windows x64 release) at `tools/sfizz/`; `sfizz_render.exe` on user PATH. `--help` OK.
+- CC0 sample libraries cloned shallow into `assets/samples/`: `VSCO-2-CE` (SFZ branch, 75 SFZ files, ~5.1 GB incl. .git) and `VCSL` (~9.5 GB incl. .git, 4,231 WAV/FLAC). Both CC0 1.0.
+- Render test: 2 s test MIDI (C-E-G-C chord/notes) through `assets/samples/VSCO-2-CE/UprightPiano.sfz` via `sfizz_render --samplerate 48000 --use-eot` -> WAV pcm_s16le, 48 kHz stereo, 2.005 s, peak -21.9 dBFS, RMS -35.8 dBFS, -33.9 LUFS (non-silent).
+- Git hygiene: `.gitignore` now excludes `projects/remotion/`, `assets/samples/`, `tools/`, `out/`, `.remotion/`. Only docs, research, `.gitignore`, `.gitmodules` are shared; nothing large or machine-specific is pushed.

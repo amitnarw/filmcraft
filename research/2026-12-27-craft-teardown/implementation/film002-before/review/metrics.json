@@ -1,0 +1,235 @@
+{
+  "tool": "craft_review.py",
+  "created_local": "2026-12-27T18:51:57",
+  "video": "C:\\Users\\Narwal\\Desktop\\projects\\remotion\\airplane-window-002\\out\\airplane-window-002-preview-1080x1920.mp4",
+  "video_info": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "frames": 1590,
+    "duration_s": 53.0
+  },
+  "analysis_size": [
+    320,
+    568
+  ],
+  "limits": {
+    "hookMinLuma": 0.06,
+    "hookMaxFlat": 0.55,
+    "hookMinMotion": 0.003,
+    "hookMinColour": 6.0,
+    "dipThreshold": 0.08,
+    "dipWindow": 2,
+    "shotMinLuma": 0.06,
+    "shotMaxFlat": 0.55,
+    "shotMinColour": 6.0,
+    "onsetMinFrames": 0.0,
+    "onsetMaxFrames": 1.0,
+    "onsetRiseDb": 6.0,
+    "onsetMatchWindowS": 0.25,
+    "packetMaxImages": 8
+  },
+  "hook": {
+    "frame_checked": [
+      0,
+      2
+    ],
+    "lit": true,
+    "moving": true,
+    "readable": true,
+    "luma": 0.4312,
+    "colour": 72.77,
+    "flat": 0.0539,
+    "motion": 0.00845,
+    "flags": []
+  },
+  "seam": {
+    "first_last_mean_luma_diff": 0.00699,
+    "median_frame_motion": 0.01109,
+    "p95_frame_motion": 0.02944,
+    "within_normal_motion": true,
+    "note": "starting check: seam should sit inside the normal frame-to-frame motion range"
+  },
+  "dips": {
+    "threshold": 0.08,
+    "window_frames": 2,
+    "total_frames": 1590,
+    "dips_count": 0,
+    "flashes_count": 3,
+    "outliers_count": 3,
+    "dips": [],
+    "flashes": [
+      {
+        "frame": 326,
+        "t_s": 10.867,
+        "mean": 0.6531,
+        "local": 0.5724,
+        "delta": 0.0808
+      },
+      {
+        "frame": 1558,
+        "t_s": 51.933,
+        "mean": 0.6722,
+        "local": 0.5251,
+        "delta": 0.1471
+      },
+      {
+        "frame": 1559,
+        "t_s": 51.967,
+        "mean": 0.6016,
+        "local": 0.5179,
+        "delta": 0.0836
+      }
+    ],
+    "note": "single-frame brightness excursions vs local median; advisory"
+  },
+  "shots": [
+    {
+      "name": "Window oddity / hook",
+      "start_s": 0.0,
+      "end_s": 11.0,
+      "frames": 330,
+      "luma_mean": 0.4253,
+      "flat_mean": 0.0483,
+      "colour_mean": 84.19,
+      "motion_mean": 0.01233,
+      "flags": []
+    },
+    {
+      "name": "Three panes cutaway",
+      "start_s": 11.0,
+      "end_s": 18.1,
+      "frames": 213,
+      "luma_mean": 0.1249,
+      "flat_mean": 0.1219,
+      "colour_mean": 44.33,
+      "motion_mean": 0.01944,
+      "flags": []
+    },
+    {
+      "name": "Imagine no hole / sealed-gap load problem",
+      "start_s": 18.1,
+      "end_s": 39.9,
+      "frames": 654,
+      "luma_mean": 0.2186,
+      "flat_mean": 0.0753,
+      "colour_mean": 40.49,
+      "motion_mean": 0.0125,
+      "flags": []
+    },
+    {
+      "name": "Breather-hole reveal / load transfer",
+      "start_s": 39.9,
+      "end_s": 46.667,
+      "frames": 203,
+      "luma_mean": 0.3545,
+      "flat_mean": 0.0554,
+      "colour_mean": 43.55,
+      "motion_mean": 0.01111,
+      "flags": []
+    },
+    {
+      "name": "Middle pane idle / outer fails / loop home",
+      "start_s": 46.667,
+      "end_s": 53.0,
+      "frames": 190,
+      "luma_mean": 0.3114,
+      "flat_mean": 0.0669,
+      "colour_mean": 51.2,
+      "motion_mean": 0.01652,
+      "flags": []
+    }
+  ],
+  "shots_source": "C:\\Users\\Narwal\\Desktop\\projects\\remotion\\airplane-window-002\\timeline.json",
+  "audio_onsets": {
+    "run": false,
+    "checked": 0,
+    "matched": [],
+    "unmatched_picture_cues": [],
+    "note": "not run: pass --picture-cues to check audio onsets"
+  },
+  "packet": {
+    "path": "packet.png",
+    "images": [
+      {
+        "frame": 0,
+        "t_s": 0.0,
+        "file": "tiles/f00000.jpg",
+        "luma_mean": 0.43122,
+        "flat": 0.0539,
+        "colour": 72.77,
+        "motion": 0.0
+      },
+      {
+        "frame": 227,
+        "t_s": 7.567,
+        "file": "tiles/f00227.jpg",
+        "luma_mean": 0.40503,
+        "flat": 0.056,
+        "colour": 96.07,
+        "motion": 0.00875
+      },
+      {
+        "frame": 454,
+        "t_s": 15.133,
+        "file": "tiles/f00454.jpg",
+        "luma_mean": 0.11334,
+        "flat": 0.0797,
+        "colour": 49.33,
+        "motion": 0.01455
+      },
+      {
+        "frame": 681,
+        "t_s": 22.7,
+        "file": "tiles/f00681.jpg",
+        "luma_mean": 0.19164,
+        "flat": 0.0621,
+        "colour": 34.81,
+        "motion": 0.00712
+      },
+      {
+        "frame": 908,
+        "t_s": 30.267,
+        "file": "tiles/f00908.jpg",
+        "luma_mean": 0.17852,
+        "flat": 0.0817,
+        "colour": 57.03,
+        "motion": 0.00653
+      },
+      {
+        "frame": 1135,
+        "t_s": 37.833,
+        "file": "tiles/f01135.jpg",
+        "luma_mean": 0.31124,
+        "flat": 0.0521,
+        "colour": 41.52,
+        "motion": 0.00597
+      },
+      {
+        "frame": 1362,
+        "t_s": 45.4,
+        "file": "tiles/f01362.jpg",
+        "luma_mean": 0.37131,
+        "flat": 0.0522,
+        "colour": 51.31,
+        "motion": 0.0101
+      },
+      {
+        "frame": 1589,
+        "t_s": 52.967,
+        "file": "tiles/f01589.jpg",
+        "luma_mean": 0.43169,
+        "flat": 0.0552,
+        "colour": 73.06,
+        "motion": 0.0019
+      }
+    ],
+    "image_count": 8,
+    "max_images": 8,
+    "cols": 4,
+    "thumb_height": 360,
+    "brief": "Film 002 preview: five-stage window explanation; clean voice-less picture-lock preview",
+    "camera_note": "Five animated stages, continuous camera moves (see timeline stages)",
+    "rule": "one finished frame per shot or an 8-image packet; no 20-image dumps"
+  }
+}

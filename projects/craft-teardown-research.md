@@ -1,7 +1,7 @@
 # Craft teardown research (Filmcraft studio study, 2026-12-27)
 
 **Lane:** studio craft research for improving current Filmcraft films and pipeline, not a film project.
-**Status:** research record complete; **implementation in Filmcraft not started**.
+**Status:** research record complete; **phase 2 implementation started 2026-12-27** (opt-in review/audio/sound tools + clean-room Three.js/Remotion template modules; Film 002 visual adoption, calibration and user verdicts still open). Evidence: [`research/2026-12-27-craft-teardown/implementation/README.md`](../research/2026-12-27-craft-teardown/implementation/README.md). Usage index: [`docs/21-craft-rules.md`](../docs/21-craft-rules.md).
 
 ## Where the research is
 
@@ -38,4 +38,6 @@ Original source snapshot: `C:\Users\Narwal\Desktop\projects\remotion` at local c
 - User blind A/B verdict on `data/p7/blind/ab-sheet.png` (key `data/p7/blind/ab-key.json` copied verbatim, **not opened/interpreted**).
 - User listening verdict on the candidate video.
 - Determinism/HUD capture issue unresolved.
-- P7 not signed. Implementation against current Filmcraft pipeline waits until this research record is reviewed.
+- P7 not signed.
+- Phase 2 started 2026-12-27: `scripts/craft_review.py`, `scripts/audio_master.py` (`scripts/finish.py --audio-master`), `scripts/sound_craft.py`, `templates/threejs/{feel,motionPost,weather,placeDressing}.ts`, `docs/21-craft-rules.md`; Film 002 preview measured read-only (review: hook true/true/true, 0/1590 dips, 3 flashes, seam 0.00699 within p95 0.02944; audio master -21.94 LUFS/-7.57 dBTP -> -14.05/-1.48 PASS in 1 attempt; sound-craft 2 explicit pairs OK). Not done: wiring visual modules into any film project, visual A/B render, threshold calibration, owner listening/eye verdict.
+- Open gates from phase 2: visual template adoption/calibration; full `finish.py` pipe check blocked on pre-existing bundled-ffmpeg failure on synthetic clip; existing dirty docs/skills untouched; P7 key still unopened.

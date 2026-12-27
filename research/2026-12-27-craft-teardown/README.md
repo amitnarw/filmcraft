@@ -1,6 +1,6 @@
 # Craft teardown: outside code-built 3D games, films and studios (2026-12-27)
 
-**Status:** research recorded in Filmcraft; implementation in the current Filmcraft pipeline **not started** — it begins only after this record is reviewed.
+**Status:** research recorded in Filmcraft; implementation phase 2 started 2026-12-27 with opt-in review/audio/sound tools and clean-room template modules — see [`implementation/README.md`](implementation/README.md). Film 002 visual adoption, threshold calibration and user verdicts remain open.
 **Trigger:** find what the newest public, code-built 3D games, code films and agent studios do better than default AI-shaped video output, and separate real craft from hype.
 **Scope for Filmcraft:** collect the research and benchmark evidence in the studio handbook first, so Filmcraft's current films, templates, QA scripts and skills can be improved against measured evidence rather than guesswork.
 
@@ -70,10 +70,17 @@ The full detail is in `01-teardown.md`; the actionable synthesis is in `03-ruleb
 - **Audio onsets vacuous (0/0 checks):** the fixture had no `at` offsets or cut whooshes; P2 rotation and hit-over-bed cannot be isolated from seed shift.
 - **P2 sound picks/master not listened to:** measured only; human ear still required.
 - **P4 rule attribution not decomposed:** camera/caption/transition/look changed together; CA fringe and pure helper paths were not individually measured.
-- **Implementation in Filmcraft is deliberately next.** This dossier records the research and evidence; no Filmcraft scripts, templates, skills or film pipeline are changed by this record.
+- **Implementation in Filmcraft is opt-in and in progress (started 2026-12-27).** Review/audio/sound scripts and four clean-room template modules are recorded in [`implementation/README.md`](implementation/README.md); existing film projects, dirty docs/skills and the prototype remain untouched. This research record itself did not change any pipeline file.
 
 ---
 
 ## 5. Next phase (after this record)
 
 Review this dossier, then decide which candidate rules apply to what Filmcraft currently uses (current films, Three.js/Remotion templates, Python QA/finish/audio scripts, skills and docs). Implement one improvement at a time against a before/after check on current Filmcraft work; keep evidence and user gates intact. Do not treat the prototype implementation or these starting constants as already adopted.
+
+### Implementation status (2026-12-27, phase 2 started)
+
+- Tooling: `scripts/craft_review.py`, `scripts/audio_master.py` (+ opt-in `scripts/finish.py --audio-master`), `scripts/sound_craft.py`.
+- Templates: `templates/threejs/feel.ts`, `motionPost.ts`, `weather.ts`, `placeDressing.ts` (clean-room, opt-in, strict tsc + self-tests).
+- Index/usage doc: [`docs/21-craft-rules.md`](../../docs/21-craft-rules.md); module notes: [`templates/threejs/README-craft-modules.md`](../../templates/threejs/README-craft-modules.md).
+- Film 002 read-only before/after evidence and all open gates: [`implementation/README.md`](implementation/README.md). Visual template adoption into film projects, threshold calibration and user verdicts are not done.

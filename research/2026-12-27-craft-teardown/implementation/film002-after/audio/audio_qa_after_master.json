@@ -1,0 +1,122 @@
+{
+  "file": "C:\\Users\\Narwal\\AppData\\Local\\Temp\\opencode\\fc_film002_master\\film002-mastered.mp4",
+  "duration_s": 53.0133,
+  "sample_rate_analysis": 48000,
+  "house_14": true,
+  "loudness": {
+    "method": "ffmpeg loudnorm measurement (bundled ffmpeg has no ebur128)",
+    "integrated_lufs": -14.05,
+    "true_peak_dbtp": -1.48,
+    "lra_lu": 3.9
+  },
+  "speech_median_dbfs": -18.451,
+  "speech_median_method": "median of active 20 ms frames (>= p95 - 12 dB)",
+  "head": {
+    "first_100ms_dbfs": -15.182,
+    "first_300ms_dbfs": -12.076,
+    "first_300ms_vs_speech_db": 6.375,
+    "first_word_start_s": null
+  },
+  "bed": {
+    "gap_method": "rms-dip proxy (dips <= speech - 5 dB; no word timings)",
+    "n_gaps": 1,
+    "n_long_gaps": 0,
+    "floor_median_dbfs": -24.672,
+    "floor_median_rel_speech_db": -6.221,
+    "n_floor_at_or_below_minus45": 0,
+    "n_floor_above_speech_minus10": 1,
+    "gaps": [
+      {
+        "start_s": 6.46,
+        "end_s": 6.615,
+        "dur_s": 0.155,
+        "floor_dbfs": -24.67,
+        "floor_rel_speech_db": -6.22
+      }
+    ]
+  },
+  "tail": {
+    "start_s": 52.69,
+    "source": "last active mix frame > speech-12 dB (estimate)",
+    "estimated": true,
+    "tail_length_s": 0.323,
+    "last_150ms_dbfs": -38.246,
+    "time_to_below_minus45_s": 0.32
+  },
+  "vo_stem": null,
+  "checks": [
+    {
+      "check": "Integrated loudness",
+      "value": "-14.05 LUFS",
+      "target": "-14.0 +/-1.0 LUFS (house exception)",
+      "status": "PASS",
+      "note": "house -14 LUFS exception active"
+    },
+    {
+      "check": "True peak",
+      "value": "-1.48 dBTP",
+      "target": "<= -1.0 dBTP",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "Loudness range",
+      "value": "3.90 LU",
+      "target": "6-8 LU (warn outside 5-10)",
+      "status": "FAIL",
+      "note": ""
+    },
+    {
+      "check": "Head first 300 ms",
+      "value": "-12.1 dBFS (+6.4 dB vs speech -18.5)",
+      "target": "within +/-3 dB of speech median",
+      "status": "FAIL",
+      "note": "loud head: possible intro sting/stinger over speech start"
+    },
+    {
+      "check": "Bed floor in pauses",
+      "value": "-24.7 dBFS (-6.2 dB rel speech; 1 gaps)",
+      "target": "-16 +/-3 dB rel speech; corridor -13..-22",
+      "status": "FAIL",
+      "note": "bed too loud vs speech"
+    },
+    {
+      "check": "Dry gaps (floor <= -45)",
+      "value": "0 / 1 all gaps >=0.12 s (no long gaps)",
+      "target": "0 (never below -45 dBFS)",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "Swell gaps (> speech-10)",
+      "value": "1 / 1 gaps; floor p10..p90 -6.2..-6.2 dB",
+      "target": "<= 3 planned swells (> speech-10 dB)",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check": "Tail last 150 ms",
+      "value": "-38.2 dBFS",
+      "target": "<= -50 dBFS",
+      "status": "FAIL",
+      "note": "tail not quiet enough (possible sting / held loud ending)"
+    },
+    {
+      "check": "Tail length",
+      "value": "0.32 s (estimated)",
+      "target": "0.55-0.65 s (gate)",
+      "status": "FAIL",
+      "note": "tail source estimated from audio (no word timings / VO stem)"
+    },
+    {
+      "check": "Time to < -45 dBFS",
+      "value": "0.32 s after last speech",
+      "target": "<= 0.45 s after last word",
+      "status": "PASS",
+      "note": ""
+    }
+  ],
+  "overall": "FAIL",
+  "fail_count": 5,
+  "warn_count": 0
+}

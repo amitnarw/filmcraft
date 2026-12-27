@@ -434,7 +434,7 @@ def run_pipe(args, P, base_dirs):
         # Frames arrive already at out_w x out_h (rev 3 finishes at native 2K); only colour convert here.
         vf = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
         enc_h264 = [ff, "-y", "-v", "error", "-f", "image2pipe", "-vcodec", "png", "-r", f"{fps:g}", "-i", "-"]
-        if args.audio:
+        if args.audio and not args.audio_master:
             enc_h264 += ["-i", args.audio, "-map", "0:v:0", "-map", "1:a:0", "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-ac", "2"]
             if args.audio_offset:
                 enc_h264 += ["-af", f"adelay={int(args.audio_offset * 1000)}:all=1"]
@@ -502,14 +502,41 @@ def run_pipe(args, P, base_dirs):
     dproc.wait()
     if fin.wm.enabled:
         print(f"[finish] watermark frames: paper {fin.wm.frame_hits['paper']}, mixed {fin.wm.frame_hits['mixed']}, ink {fin.wm.frame_hits['ink']}", flush=True)
+    master_result = None
+    master_failed = False
+    if out_path and args.audio and args.audio_master:
+        import audio_master
+        print("[finish] audio master gate: bounded AAC candidate loop "
+              f"(-14 LUFS +/-1, true peak <= -1 dBTP, max {args.audio_master_attempts} encodes)", flush=True)
+        master_result = audio_master.master_and_mux(
+            out_path, args.audio, out_path=out_path, ffmpeg=ff,
+            audio_offset=args.audio_offset, max_encodes=args.audio_master_attempts)
+        before = master_result.get("before")
+        after = master_result.get("after")
+        if before:
+            print("[finish] audio master before: %.2f LUFS / %.2f dBTP"
+                  % (before["lufs"], before["true_peak_dbtp"]), flush=True)
+        if after:
+            print("[finish] audio master after:  %.2f LUFS / %.2f dBTP"
+                  % (after["lufs"], after["true_peak_dbtp"]), flush=True)
+        print(f"[finish] audio master RESULT: {'PASS' if master_result.get('applied') else 'FAIL'}"
+              f" -- {master_result.get('reason')} (attempts {master_result.get('attempts', 0)})", flush=True)
+        if not master_result.get("applied"):
+            master_failed = True
+            if master_result.get("fallback_muxed"):
+                print("[finish] note: original audio muxed back; delivery is complete but not master-passing", flush=True)
     target_desc = " + ".join(x for x in [out_path, args.prores] if x)
     print(f"[finish] done in {time.time() - t0:.0f}s -> {target_desc}", flush=True)
-    if args.report and fin.wm.enabled:
+    if args.report and (fin.wm.enabled or master_result is not None):
         ws = P.get("watermark", {})
         rep = {"finish": {"preset": args.preset, "finishSize": [out_w, out_h], "frames": n_frames, "seconds": round(time.time() - t0, 1),
                           "diffusion": P.get("diffusion"), "watermark": {k: v for k, v in ws.items() if k not in ("paper", "ink")},
                           "watermarkFrameHits": fin.wm.frame_hits}}
+        if master_result is not None:
+            rep["audioMaster"] = master_result
         Path(args.report).write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8")
+    if master_failed:
+        raise SystemExit(1)
 
 
 def main():
@@ -524,6 +551,10 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--audio")
     ap.add_argument("--audio-offset", type=float, default=0.0)
+    ap.add_argument("--audio-master", action="store_true",
+                    help="opt-in: encode to a temp AAC candidate, measure it, replace only if -14 LUFS +/-1 and <= -1 dBTP (bounded retries)")
+    ap.add_argument("--audio-master-attempts", type=int, default=8,
+                    help="max AAC candidate encodes for --audio-master (1-12, default 8)")
     ap.add_argument("--prores")
     ap.add_argument("--scale", default="1440:2560")
     ap.add_argument("--width", type=int, default=1080)

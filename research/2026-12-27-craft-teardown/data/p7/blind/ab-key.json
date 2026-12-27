@@ -1,0 +1,48 @@
+{
+  "when": "2026-12-27T11:37:01.716Z",
+  "note": "Reveal key — keep separate from ab-sheet.png/html. Sides were randomised per invocation.",
+  "side1Left": "A",
+  "side2Right": "B",
+  "sides": {
+    "Side 1 (left)": {
+      "run": "A",
+      "arg": "out/craft-bench/baseline-p0/run",
+      "dir": "C:\\Users\\Narwal\\Desktop\\projects\\remotion\\out\\craft-bench\\baseline-p0\\run",
+      "video": "C:\\Users\\Narwal\\Desktop\\projects\\remotion\\out\\craft-bench\\baseline-p0\\run\\video.mp4",
+      "frames": [
+        60,
+        185,
+        310,
+        428,
+        562,
+        721
+      ]
+    },
+    "Side 2 (right)": {
+      "run": "B",
+      "arg": "output/craft-bench-p7-candidate",
+      "dir": "C:\\Users\\Narwal\\Desktop\\projects\\remotion\\output\\craft-bench-p7-candidate",
+      "video": "C:\\Users\\Narwal\\Desktop\\projects\\remotion\\output\\craft-bench-p7-candidate\\video.mp4",
+      "frames": [
+        60,
+        185,
+        310,
+        428,
+        562,
+        721
+      ]
+    }
+  },
+  "runs": {
+    "A": {
+      "arg": "out/craft-bench/baseline-p0/run",
+      "dir": "C:\\Users\\Narwal\\Desktop\\projects\\remotion\\out\\craft-bench\\baseline-p0\\run",
+      "video": "C:\\Users\\Narwal\\Desktop\\projects\\remotion\\out\\craft-bench\\baseline-p0\\run\\video.mp4"
+    },
+    "B": {
+      "arg": "output/craft-bench-p7-candidate",
+      "dir": "C:\\Users\\Narwal\\Desktop\\projects\\remotion\\output\\craft-bench-p7-candidate",
+      "video": "C:\\Users\\Narwal\\Desktop\\projects\\remotion\\output\\craft-bench-p7-candidate\\video.mp4"
+    }
+  }
+}

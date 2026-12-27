@@ -1,0 +1,227 @@
+{
+  "when": "2026-12-27T10:32:10.753Z",
+  "run": "C:\\Users\\Narwal\\Desktop\\projects\\remotion\\output\\craft-bench-p0-money",
+  "video": "C:\\Users\\Narwal\\Desktop\\projects\\remotion\\output\\craft-bench-p0-money\\video.mp4",
+  "label": "baseline-p0",
+  "fps": 30,
+  "endSec": 26.833333333333332,
+  "frames": 805,
+  "thresholds": {
+    "note": "starting values, flags not gates",
+    "source": "src/generator/qa/review.ts REVIEW_LIMITS"
+  },
+  "loudness": {
+    "durSec": 26.84,
+    "hasAudio": true,
+    "lufs": -14.74,
+    "truePeakDb": -0.11
+  },
+  "determinism": {
+    "frames": [
+      0,
+      201,
+      402,
+      603,
+      804
+    ],
+    "sha256": "8e34b6cf06955c3797eec79113b51294b3af6bbfa08bb18b2022a770599cad12",
+    "note": "sha256 over decoded sample frames; compare reruns at 1 and 6 Chromium tabs with the same run seed"
+  },
+  "hook": {
+    "phone": {
+      "lit": true,
+      "moving": false,
+      "readable": false,
+      "luma": 0.47238971264092955,
+      "colour": 31.96591516556219,
+      "flat": 0.050175746924428825,
+      "motion": 0.0028031989170888513,
+      "flags": [
+        "hook does not move: frame 0 vs 2 differs by 0.0028 < 0.003"
+      ]
+    },
+    "fullFrame": {
+      "luma": 0.47214948127276385,
+      "colour": 32.19952820454259,
+      "flat": 0.05050925925925926
+    }
+  },
+  "seam": {
+    "meanLumaDiff": 0.3885479430114611,
+    "note": "gate only when the film is meant to loop"
+  },
+  "dips": {
+    "scanned": true,
+    "frames": 805,
+    "findings": [
+      {
+        "frame": 486,
+        "mean": 0.19874801572712267,
+        "local": 0.40912135944308514,
+        "delta": -0.21037334371596247
+      },
+      {
+        "frame": 487,
+        "mean": 0.6193304970043635,
+        "local": 0.4092933835443931,
+        "delta": 0.2100371134599704
+      },
+      {
+        "frame": 635,
+        "mean": 0.5910340107570891,
+        "local": 0.45562954010076506,
+        "delta": 0.135404470656324
+      },
+      {
+        "frame": 636,
+        "mean": 0.32022840005446257,
+        "local": 0.4557666915168871,
+        "delta": -0.13553829146242452
+      },
+      {
+        "frame": 643,
+        "mean": 0.3234225599128503,
+        "local": 0.42935423321759225,
+        "delta": -0.10593167330474196
+      },
+      {
+        "frame": 644,
+        "mean": 0.5357367830882376,
+        "local": 0.3558120183142718,
+        "delta": 0.1799247647739658
+      },
+      {
+        "frame": 645,
+        "mean": 0.818124782135073,
+        "local": 0.3558120183142718,
+        "delta": 0.4623127638208012
+      },
+      {
+        "frame": 647,
+        "mean": 0.11089354745370475,
+        "local": 0.24987151739515656,
+        "delta": -0.1389779699414518
+      }
+    ]
+  },
+  "onsets": {
+    "total": 0,
+    "flagged": 0,
+    "checks": []
+  },
+  "shots": [
+    {
+      "beat": "hook",
+      "subject": "scene",
+      "size": "EWS",
+      "frame": 60,
+      "tSec": 2,
+      "still": "out\\craft-bench\\baseline-p0\\stills\\f00060.png",
+      "light": "day",
+      "luma": {
+        "mean": 0.4718715905078616,
+        "crushed": 0.01005979938271605,
+        "clipped": 0.0052199074074074075
+      },
+      "colour": 32.2654941172729,
+      "flat": 0.05000385802469136,
+      "problems": []
+    },
+    {
+      "beat": "b1",
+      "subject": "cafe",
+      "size": "WS",
+      "frame": 185,
+      "tSec": 6.166666666666667,
+      "still": "out\\craft-bench\\baseline-p0\\stills\\f00185.png",
+      "light": "day",
+      "luma": {
+        "mean": 0.31589347512699034,
+        "crushed": 0.032762345679012345,
+        "clipped": 0.00123070987654321
+      },
+      "colour": 27.739228964599654,
+      "flat": 0.17630015432098767,
+      "problems": []
+    },
+    {
+      "beat": "b2",
+      "subject": "hero",
+      "size": "FS",
+      "frame": 310,
+      "tSec": 10.333333333333334,
+      "still": "out\\craft-bench\\baseline-p0\\stills\\f00310.png",
+      "light": "day",
+      "luma": {
+        "mean": 0.35822876057233044,
+        "crushed": 0.0498341049382716,
+        "clipped": 0.0013522376543209876
+      },
+      "colour": 39.574515601996126,
+      "flat": 0.13198881172839505,
+      "problems": []
+    },
+    {
+      "beat": "b2-2",
+      "subject": "hero",
+      "size": "CU",
+      "frame": 428,
+      "tSec": 14.266666666666667,
+      "still": "out\\craft-bench\\baseline-p0\\stills\\f00428.png",
+      "light": "day",
+      "luma": {
+        "mean": 0.2062518154240262,
+        "crushed": 0.10195601851851852,
+        "clipped": 0.0016126543209876542
+      },
+      "colour": 38.091877211696264,
+      "flat": 0.16862654320987655,
+      "problems": []
+    },
+    {
+      "beat": "b3",
+      "subject": "skyline",
+      "size": "MS",
+      "frame": 562,
+      "tSec": 18.733333333333334,
+      "still": "out\\craft-bench\\baseline-p0\\stills\\f00562.png",
+      "light": "day",
+      "luma": {
+        "mean": 0.6033381268987701,
+        "crushed": 0.007525077160493827,
+        "clipped": 0.0017399691358024692
+      },
+      "colour": 53.67520686730279,
+      "flat": 0.41724537037037035,
+      "problems": []
+    },
+    {
+      "beat": "b4",
+      "subject": "hero",
+      "size": "MS",
+      "frame": 721,
+      "tSec": 24.033333333333335,
+      "still": "out\\craft-bench\\baseline-p0\\stills\\f00721.png",
+      "light": "dark",
+      "luma": {
+        "mean": 0.10729304632258653,
+        "crushed": 0.3562480709876543,
+        "clipped": 0.001875
+      },
+      "colour": 19.90828725963387,
+      "flat": 0.35886381172839504,
+      "problems": []
+    }
+  ],
+  "stills": {
+    "hook-f0": "out\\craft-bench\\baseline-p0\\stills\\f00000.png",
+    "hook-f2": "out\\craft-bench\\baseline-p0\\stills\\f00002.png",
+    "shot-hook": "out\\craft-bench\\baseline-p0\\stills\\f00060.png",
+    "shot-b1": "out\\craft-bench\\baseline-p0\\stills\\f00185.png",
+    "shot-b2": "out\\craft-bench\\baseline-p0\\stills\\f00310.png",
+    "shot-b2-2": "out\\craft-bench\\baseline-p0\\stills\\f00428.png",
+    "shot-b3": "out\\craft-bench\\baseline-p0\\stills\\f00562.png",
+    "shot-b4": "out\\craft-bench\\baseline-p0\\stills\\f00721.png",
+    "last": "out\\craft-bench\\baseline-p0\\stills\\f00804.png"
+  }
+}

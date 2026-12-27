@@ -1,0 +1,56 @@
+{
+  "when": "2026-12-27T11:37:07.659Z",
+  "run": "C:\\Users\\Narwal\\Desktop\\projects\\remotion\\output\\craft-bench-p7-candidate",
+  "fps": 30,
+  "max": 8,
+  "tiles": [
+    {
+      "index": 1,
+      "file": "packet/tile-01-f00060.png",
+      "frame": 60,
+      "timecode": "00:00:02:00",
+      "tSec": 2,
+      "label": "f60 · 00:00:02:00 · hook · scene EWS"
+    },
+    {
+      "index": 2,
+      "file": "packet/tile-02-f00185.png",
+      "frame": 185,
+      "timecode": "00:00:06:05",
+      "tSec": 6.166666666666667,
+      "label": "f185 · 00:00:06:05 · b1 · cafe WS"
+    },
+    {
+      "index": 3,
+      "file": "packet/tile-03-f00310.png",
+      "frame": 310,
+      "timecode": "00:00:10:10",
+      "tSec": 10.333333333333334,
+      "label": "f310 · 00:00:10:10 · b2 · hero FS"
+    },
+    {
+      "index": 4,
+      "file": "packet/tile-04-f00428.png",
+      "frame": 428,
+      "timecode": "00:00:14:08",
+      "tSec": 14.266666666666667,
+      "label": "f428 · 00:00:14:08 · b2-2 · hero CU"
+    },
+    {
+      "index": 5,
+      "file": "packet/tile-05-f00562.png",
+      "frame": 562,
+      "timecode": "00:00:18:22",
+      "tSec": 18.733333333333334,
+      "label": "f562 · 00:00:18:22 · b3 · skyline MS"
+    },
+    {
+      "index": 6,
+      "file": "packet/tile-06-f00721.png",
+      "frame": 721,
+      "timecode": "00:00:24:01",
+      "tSec": 24.033333333333335,
+      "label": "f721 · 00:00:24:01 · b4 · hero MS"
+    }
+  ]
+}

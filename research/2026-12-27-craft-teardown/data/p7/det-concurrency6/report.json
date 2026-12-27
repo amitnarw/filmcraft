@@ -1,0 +1,73 @@
+{
+  "premise": "Money That Won't Stop",
+  "id": "craft-bench-p7-candidate",
+  "channel": "what-if",
+  "output": "video.mp4",
+  "spec": "spec.json",
+  "provider": "approved-spec",
+  "model": "",
+  "frames": 805,
+  "durationSec": "26.83",
+  "fps": 30,
+  "scenes": 1,
+  "events": 5,
+  "sounds": [
+    "pop_light",
+    "coins",
+    "rumble_deep"
+  ],
+  "worldEvents": [
+    "lights-out"
+  ],
+  "chunks": {
+    "total": 2,
+    "rendered": 2,
+    "reused": 0,
+    "seconds": 36.97
+  },
+  "audio": {
+    "sfxLibrary": 4,
+    "sfxSynth": 0,
+    "ambientLibrary": 0,
+    "ambientSynth": 0,
+    "music": [
+      {
+        "mood": "upbeat",
+        "file": "library/music/freepd-upbeat-city-sunshine.mp3"
+      }
+    ],
+    "transitions": 0,
+    "voiceLines": 0,
+    "libraryBuilt": true,
+    "dropped": 0,
+    "room": {
+      "cues": [
+        {
+          "what": "hit-b3-start:coins",
+          "space": "street",
+          "distance": "near",
+          "file": "whatif-audio/room/room-street-near-75c6f5835ba4.wav"
+        },
+        {
+          "what": "world-lights-out-b4:rumble_deep",
+          "space": "street",
+          "distance": "near",
+          "file": "whatif-audio/room/room-street-near-53854fc7a356.wav"
+        }
+      ],
+      "made": 0
+    },
+    "master": {
+      "applied": true,
+      "before": {
+        "lufs": -25.23,
+        "truePeakDb": -3.3
+      },
+      "after": {
+        "lufs": -14.16,
+        "truePeakDb": -2.47
+      }
+    }
+  },
+  "generatedAt": "2026-12-27T11:40:36.792Z"
+}

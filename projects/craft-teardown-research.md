@@ -1,0 +1,41 @@
+# Craft teardown research (Filmcraft studio study, 2026-12-27)
+
+**Lane:** studio craft research for improving current Filmcraft films and pipeline, not a film project.
+**Status:** research record complete; **implementation in Filmcraft not started**.
+
+## Where the research is
+
+- Canonical dossier: [`research/2026-12-27-craft-teardown/README.md`](../research/2026-12-27-craft-teardown/README.md)
+- Teardown: [`01-teardown.md`](../research/2026-12-27-craft-teardown/01-teardown.md) - outside agent-built 3D games, code films and studios read at source (2026-12-26/27).
+- Adoption thinking: [`02-adoption-plan.md`](../research/2026-12-27-craft-teardown/02-adoption-plan.md) - P0-P7 provenance, kept as research.
+- Filmcraft-facing rule synthesis: [`03-rulebook.md`](../research/2026-12-27-craft-teardown/03-rulebook.md)
+- Benchmark evidence: [`04-benchmark-evidence.md`](../research/2026-12-27-craft-teardown/04-benchmark-evidence.md)
+- Licence/source index: [`sources.md`](../research/2026-12-27-craft-teardown/sources.md)
+- Raw benchmark artifacts and sheets: `research/2026-12-27-craft-teardown/data/` (manifest: `data/MANIFEST.md`)
+- Supporting snapshot notes: `research/2026-12-27-craft-teardown/source-notes/`
+- Provenance status: `research/2026-12-27-craft-teardown/provenance/status-craft.md`
+
+Original source snapshot: `C:\Users\Narwal\Desktop\projects\remotion` at local commit `b9e6e85` on `feat/visual-methods` (unpushed). No What-If factory source code is copied into Filmcraft as implementation.
+
+## What the research says (short)
+
+- Triage sources and use permissive code only; unlicensed/non-commercial is ideas-only.
+- Review with program checks first, 8-image packets, randomised blind A/B and external/human verdicts; never self-grade.
+- Deterministic closed-form craft only: no TAA, reprojection blur, SSR/SSGI. Starting constants cover feel/hitstop, transitions/captions/camera/post, shared-wind weather/atmosphere, place dressing and evidence/suspect checks, sound timing/rotation/hit-over-bed, and an audio master gate that actually passes true peak.
+- The fixed-beat benchmark showed visible picture changes from the motion/caption/camera/post pass and a passing audio master, but determinism/byte-identity failed due to pre-existing Chrome card-HUD raster nondeterminism.
+
+## Fixed-beat benchmark numbers (recorded as evidence, not signed)
+
+- Beat: `money-doubles` offline fixture, 9:16 draft, 26.83 s / 805 frames at 30 fps.
+- Baseline: −14.74 LUFS / **−0.11 dBTP FAIL**, hook lit/moving/readable true/false/false, 8/805 dips, 0/6 shots flagged.
+- Control-off: −14.05 LUFS / −1.50 dBTP, same picture metrics as baseline.
+- Candidate (P4 active + fixed master): **−14.16 LUFS / −2.47 dBTP PASS**, hook true/true/true, luma 0.472→0.490, flat 0.050→0.123, dips 7/805, 0/6 flagged.
+- Determinism 1 vs 6 tabs: **224/805 frames differ, maxAbs 76**; baseline vs off-control differs 380/805 frames (maxAbs 81), same known card-HUD issue. Gate fails; not certified byte-identical.
+- Not exercised on this beat: P3 feel, P5 weather, P6 places. Audio onsets 0/0 vacuous; nothing listened to.
+
+## Open gates
+
+- User blind A/B verdict on `data/p7/blind/ab-sheet.png` (key `data/p7/blind/ab-key.json` copied verbatim, **not opened/interpreted**).
+- User listening verdict on the candidate video.
+- Determinism/HUD capture issue unresolved.
+- P7 not signed. Implementation against current Filmcraft pipeline waits until this research record is reviewed.

@@ -1,0 +1,430 @@
+{
+  "c1_vs_c6": {
+    "framesCompared": 805,
+    "differingCount": 224,
+    "maxAbsOverall": 76,
+    "differingFrameRanges": [
+      "580-635",
+      "637-804"
+    ],
+    "sampleFramesDiffering": [
+      {
+        "frame": 603,
+        "pixels": 160494,
+        "maxAbs": 28,
+        "meanAbs": 0.4138014403292181
+      },
+      {
+        "frame": 804,
+        "pixels": 124205,
+        "maxAbs": 50,
+        "meanAbs": 0.3741332304526749
+      }
+    ],
+    "first20": [
+      {
+        "frame": 580,
+        "pixels": 44233,
+        "maxAbs": 23,
+        "meanAbs": 0.09408307613168725
+      },
+      {
+        "frame": 581,
+        "pixels": 47072,
+        "maxAbs": 25,
+        "meanAbs": 0.10257137345679013
+      },
+      {
+        "frame": 582,
+        "pixels": 65519,
+        "maxAbs": 33,
+        "meanAbs": 0.14420588991769548
+      },
+      {
+        "frame": 583,
+        "pixels": 50215,
+        "maxAbs": 12,
+        "meanAbs": 0.10478330761316873
+      },
+      {
+        "frame": 584,
+        "pixels": 108086,
+        "maxAbs": 27,
+        "meanAbs": 0.24063400205761318
+      },
+      {
+        "frame": 585,
+        "pixels": 115011,
+        "maxAbs": 32,
+        "meanAbs": 0.2671804269547325
+      },
+      {
+        "frame": 586,
+        "pixels": 139203,
+        "maxAbs": 39,
+        "meanAbs": 0.3429610339506173
+      },
+      {
+        "frame": 587,
+        "pixels": 135884,
+        "maxAbs": 32,
+        "meanAbs": 0.3408423353909465
+      },
+      {
+        "frame": 588,
+        "pixels": 145010,
+        "maxAbs": 38,
+        "meanAbs": 0.34526748971193416
+      },
+      {
+        "frame": 589,
+        "pixels": 144850,
+        "maxAbs": 30,
+        "meanAbs": 0.34427019032921813
+      },
+      {
+        "frame": 590,
+        "pixels": 148754,
+        "maxAbs": 36,
+        "meanAbs": 0.35290702160493825
+      },
+      {
+        "frame": 591,
+        "pixels": 135850,
+        "maxAbs": 41,
+        "meanAbs": 0.3397460133744856
+      },
+      {
+        "frame": 592,
+        "pixels": 159886,
+        "maxAbs": 36,
+        "meanAbs": 0.3811162551440329
+      },
+      {
+        "frame": 593,
+        "pixels": 160514,
+        "maxAbs": 30,
+        "meanAbs": 0.3908506944444444
+      },
+      {
+        "frame": 594,
+        "pixels": 168495,
+        "maxAbs": 29,
+        "meanAbs": 0.40438786008230454
+      },
+      {
+        "frame": 595,
+        "pixels": 156707,
+        "maxAbs": 30,
+        "meanAbs": 0.3992862654320988
+      },
+      {
+        "frame": 596,
+        "pixels": 171464,
+        "maxAbs": 27,
+        "meanAbs": 0.41715470679012345
+      },
+      {
+        "frame": 597,
+        "pixels": 167994,
+        "maxAbs": 28,
+        "meanAbs": 0.41337191358024694
+      },
+      {
+        "frame": 598,
+        "pixels": 174189,
+        "maxAbs": 39,
+        "meanAbs": 0.42622170781893004
+      },
+      {
+        "frame": 599,
+        "pixels": 154662,
+        "maxAbs": 37,
+        "meanAbs": 0.4023186728395062
+      }
+    ]
+  },
+  "c1_vs_auto": {
+    "framesCompared": 805,
+    "differingCount": 44,
+    "maxAbsOverall": 45,
+    "differingFrameRanges": [
+      "592-635"
+    ],
+    "sampleFramesDiffering": [
+      {
+        "frame": 603,
+        "pixels": 38866,
+        "maxAbs": 24,
+        "meanAbs": 0.08997106481481482
+      }
+    ],
+    "first20": [
+      {
+        "frame": 592,
+        "pixels": 508,
+        "maxAbs": 4,
+        "meanAbs": 0.0009182098765432099
+      },
+      {
+        "frame": 593,
+        "pixels": 828,
+        "maxAbs": 7,
+        "meanAbs": 0.001712962962962963
+      },
+      {
+        "frame": 594,
+        "pixels": 1058,
+        "maxAbs": 8,
+        "meanAbs": 0.002330889917695473
+      },
+      {
+        "frame": 595,
+        "pixels": 1019,
+        "maxAbs": 8,
+        "meanAbs": 0.0023681841563786008
+      },
+      {
+        "frame": 596,
+        "pixels": 24840,
+        "maxAbs": 11,
+        "meanAbs": 0.050139531893004116
+      },
+      {
+        "frame": 597,
+        "pixels": 26549,
+        "maxAbs": 14,
+        "meanAbs": 0.05959169238683128
+      },
+      {
+        "frame": 598,
+        "pixels": 32145,
+        "maxAbs": 21,
+        "meanAbs": 0.06929012345679013
+      },
+      {
+        "frame": 599,
+        "pixels": 23546,
+        "maxAbs": 17,
+        "meanAbs": 0.054993569958847736
+      },
+      {
+        "frame": 600,
+        "pixels": 65549,
+        "maxAbs": 36,
+        "meanAbs": 0.14768454218106997
+      },
+      {
+        "frame": 601,
+        "pixels": 78033,
+        "maxAbs": 33,
+        "meanAbs": 0.1799729938271605
+      },
+      {
+        "frame": 602,
+        "pixels": 69881,
+        "maxAbs": 29,
+        "meanAbs": 0.1559304269547325
+      },
+      {
+        "frame": 603,
+        "pixels": 38866,
+        "maxAbs": 24,
+        "meanAbs": 0.08997106481481482
+      },
+      {
+        "frame": 604,
+        "pixels": 65651,
+        "maxAbs": 28,
+        "meanAbs": 0.14512088477366256
+      },
+      {
+        "frame": 605,
+        "pixels": 65032,
+        "maxAbs": 28,
+        "meanAbs": 0.14626286008230452
+      },
+      {
+        "frame": 606,
+        "pixels": 72715,
+        "maxAbs": 43,
+        "meanAbs": 0.16184156378600822
+      },
+      {
+        "frame": 607,
+        "pixels": 61993,
+        "maxAbs": 17,
+        "meanAbs": 0.14577096193415637
+      },
+      {
+        "frame": 608,
+        "pixels": 85507,
+        "maxAbs": 34,
+        "meanAbs": 0.1901922582304527
+      },
+      {
+        "frame": 609,
+        "pixels": 84986,
+        "maxAbs": 29,
+        "meanAbs": 0.19524048353909465
+      },
+      {
+        "frame": 610,
+        "pixels": 90414,
+        "maxAbs": 28,
+        "meanAbs": 0.20522055041152262
+      },
+      {
+        "frame": 611,
+        "pixels": 79671,
+        "maxAbs": 31,
+        "meanAbs": 0.19181905864197532
+      }
+    ]
+  },
+  "c6_vs_auto": {
+    "framesCompared": 805,
+    "differingCount": 224,
+    "maxAbsOverall": 76,
+    "differingFrameRanges": [
+      "580-635",
+      "637-804"
+    ],
+    "sampleFramesDiffering": [
+      {
+        "frame": 603,
+        "pixels": 166100,
+        "maxAbs": 28,
+        "meanAbs": 0.4282169495884774
+      },
+      {
+        "frame": 804,
+        "pixels": 124205,
+        "maxAbs": 50,
+        "meanAbs": 0.3741332304526749
+      }
+    ],
+    "first20": [
+      {
+        "frame": 580,
+        "pixels": 44233,
+        "maxAbs": 23,
+        "meanAbs": 0.09408307613168725
+      },
+      {
+        "frame": 581,
+        "pixels": 47072,
+        "maxAbs": 25,
+        "meanAbs": 0.10257137345679013
+      },
+      {
+        "frame": 582,
+        "pixels": 65519,
+        "maxAbs": 33,
+        "meanAbs": 0.14420588991769548
+      },
+      {
+        "frame": 583,
+        "pixels": 50215,
+        "maxAbs": 12,
+        "meanAbs": 0.10478330761316873
+      },
+      {
+        "frame": 584,
+        "pixels": 108086,
+        "maxAbs": 27,
+        "meanAbs": 0.24063400205761318
+      },
+      {
+        "frame": 585,
+        "pixels": 115011,
+        "maxAbs": 32,
+        "meanAbs": 0.2671804269547325
+      },
+      {
+        "frame": 586,
+        "pixels": 139203,
+        "maxAbs": 39,
+        "meanAbs": 0.3429610339506173
+      },
+      {
+        "frame": 587,
+        "pixels": 135884,
+        "maxAbs": 32,
+        "meanAbs": 0.3408423353909465
+      },
+      {
+        "frame": 588,
+        "pixels": 145010,
+        "maxAbs": 38,
+        "meanAbs": 0.34526748971193416
+      },
+      {
+        "frame": 589,
+        "pixels": 144850,
+        "maxAbs": 30,
+        "meanAbs": 0.34427019032921813
+      },
+      {
+        "frame": 590,
+        "pixels": 148754,
+        "maxAbs": 36,
+        "meanAbs": 0.35290702160493825
+      },
+      {
+        "frame": 591,
+        "pixels": 135850,
+        "maxAbs": 41,
+        "meanAbs": 0.3397460133744856
+      },
+      {
+        "frame": 592,
+        "pixels": 159966,
+        "maxAbs": 36,
+        "meanAbs": 0.3811651234567901
+      },
+      {
+        "frame": 593,
+        "pixels": 160618,
+        "maxAbs": 30,
+        "meanAbs": 0.3908905606995885
+      },
+      {
+        "frame": 594,
+        "pixels": 168557,
+        "maxAbs": 29,
+        "meanAbs": 0.4045801183127572
+      },
+      {
+        "frame": 595,
+        "pixels": 156880,
+        "maxAbs": 30,
+        "meanAbs": 0.39974472736625516
+      },
+      {
+        "frame": 596,
+        "pixels": 173985,
+        "maxAbs": 27,
+        "meanAbs": 0.4225733024691358
+      },
+      {
+        "frame": 597,
+        "pixels": 167752,
+        "maxAbs": 28,
+        "meanAbs": 0.4127166923868313
+      },
+      {
+        "frame": 598,
+        "pixels": 172926,
+        "maxAbs": 39,
+        "meanAbs": 0.42371270576131687
+      },
+      {
+        "frame": 599,
+        "pixels": 160037,
+        "maxAbs": 37,
+        "meanAbs": 0.41400848765432097
+      }
+    ]
+  }
+}

@@ -1,0 +1,527 @@
+{
+  "status": "DRAFT v3 caption schedule (50 chunks; 120-token primary draft); NOT voiced - swap timings must be rebuilt from faster-whisper word timestamps of the final takes",
+  "coverage_all_words_in_order": true,
+  "per_sentence_token_sum_matches_draft": true,
+  "total_chunks": 50,
+  "total_tokens": 120,
+  "tokens_per_chunk_distribution": {
+    "1": 5,
+    "2": 20,
+    "3": 25
+  },
+  "mean_tokens_per_chunk": 2.4,
+  "estimated_total_chunk_duration_2.784_s": 43.105,
+  "estimated_total_chunk_duration_3.09_s": 38.835,
+  "median_chunk_duration_2.784_s": 0.898,
+  "chunks_per_minute_at_2.784_speech_only": 69.6,
+  "chunks_per_minute_at_3.09_speech_only": 77.2,
+  "rendering_notes": [
+    "Numbers are spelled exactly as the narrator says them (twenty-nine, thirty-seven, eighty-three, point four, 2024).",
+    "White fill + near-black outline + soft shadow per 05 section 6.4; one line; centre 77.5-78.4% H; no box/karaoke/fades.",
+    "Direct swaps only; caption present >=98% (hold previous chunk across the 0.4 s pauses, no gap); first caption <=0.10 s (frame 0-1).",
+    "Last caption hold to final frame OR clear 0.30-0.45 s before end (house choice); no end card.",
+    "Chunk durations are articulation estimates = tokens / wps and exclude the two 0.4 s pauses and 0.6 s tail."
+  ],
+  "chunks": [
+    {
+      "index": 1,
+      "sentence": "s1",
+      "text": "Your bill is",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 2,
+      "sentence": "s1",
+      "text": "rising, and",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 3,
+      "sentence": "s1",
+      "text": "AI is part",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 4,
+      "sentence": "s1",
+      "text": "of why",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 5,
+      "sentence": "s2",
+      "text": "AI data centers",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 6,
+      "sentence": "s2",
+      "text": "use enormous",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 7,
+      "sentence": "s2",
+      "text": "power, paying",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 8,
+      "sentence": "s2",
+      "text": "for it",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 9,
+      "sentence": "s3",
+      "text": "So why",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 10,
+      "sentence": "s3",
+      "text": "is yours up",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 11,
+      "sentence": "s4",
+      "text": "Because the grid",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 12,
+      "sentence": "s4",
+      "text": "stays ready",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 13,
+      "sentence": "s4",
+      "text": "pays plants to",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 14,
+      "sentence": "s4",
+      "text": "sit ready",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 15,
+      "sentence": "s4",
+      "text": "spreading costs",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 16,
+      "sentence": "s4",
+      "text": "including your bill",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 17,
+      "sentence": "s5",
+      "text": "PJM's reserve",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 18,
+      "sentence": "s5",
+      "text": "power cost",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 19,
+      "sentence": "s5",
+      "text": "twenty-nine dollars",
+      "display_words": 2,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 20,
+      "sentence": "s5",
+      "text": "a megawatt-day",
+      "display_words": 2,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 21,
+      "sentence": "s5",
+      "text": "starting June",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 22,
+      "sentence": "s5",
+      "text": "2024",
+      "display_words": 1,
+      "tokens": 1,
+      "estimated_duration_2.784_s": 0.359,
+      "estimated_duration_3.09_s": 0.324,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 23,
+      "sentence": "s6",
+      "text": "But the latest",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 24,
+      "sentence": "s6",
+      "text": "auction capped at",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 25,
+      "sentence": "s6",
+      "text": "three hundred",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 26,
+      "sentence": "s6",
+      "text": "thirty-seven dollars",
+      "display_words": 2,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 27,
+      "sentence": "s6",
+      "text": "eighty-three cents",
+      "display_words": 2,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 28,
+      "sentence": "s6",
+      "text": "a megawatt-day",
+      "display_words": 2,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 29,
+      "sentence": "s7",
+      "text": "PJM's independent",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 30,
+      "sentence": "s7",
+      "text": "monitor estimates",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 31,
+      "sentence": "s7",
+      "text": "data centers added",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 32,
+      "sentence": "s7",
+      "text": "twenty-nine",
+      "display_words": 1,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 33,
+      "sentence": "s7",
+      "text": "point four billion",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 34,
+      "sentence": "s7",
+      "text": "in capacity costs",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 35,
+      "sentence": "s8",
+      "text": "Then a law",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 36,
+      "sentence": "s8",
+      "text": "made new",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 37,
+      "sentence": "s8",
+      "text": "data centers pay",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 38,
+      "sentence": "s8",
+      "text": "their own grid",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 39,
+      "sentence": "s8",
+      "text": "upgrades",
+      "display_words": 1,
+      "tokens": 1,
+      "estimated_duration_2.784_s": 0.359,
+      "estimated_duration_3.09_s": 0.324,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 40,
+      "sentence": "s9",
+      "text": "Existing",
+      "display_words": 1,
+      "tokens": 1,
+      "estimated_duration_2.784_s": 0.359,
+      "estimated_duration_3.09_s": 0.324,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 41,
+      "sentence": "s9",
+      "text": "bill costs",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 42,
+      "sentence": "s9",
+      "text": "stay",
+      "display_words": 1,
+      "tokens": 1,
+      "estimated_duration_2.784_s": 0.359,
+      "estimated_duration_3.09_s": 0.324,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 43,
+      "sentence": "s10",
+      "text": "AI isn't the",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 44,
+      "sentence": "s10",
+      "text": "only reason",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 45,
+      "sentence": "s10",
+      "text": "your bill is",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 46,
+      "sentence": "s10",
+      "text": "rising, but it's",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 47,
+      "sentence": "s10",
+      "text": "part of it",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 48,
+      "sentence": "s10",
+      "text": "now, you're paying",
+      "display_words": 3,
+      "tokens": 3,
+      "estimated_duration_2.784_s": 1.078,
+      "estimated_duration_3.09_s": 0.971,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 49,
+      "sentence": "s10",
+      "text": "for it",
+      "display_words": 2,
+      "tokens": 2,
+      "estimated_duration_2.784_s": 0.718,
+      "estimated_duration_3.09_s": 0.647,
+      "swap": "direct (instant, zero gap)"
+    },
+    {
+      "index": 50,
+      "sentence": "s10",
+      "text": "monthly",
+      "display_words": 1,
+      "tokens": 1,
+      "estimated_duration_2.784_s": 0.359,
+      "estimated_duration_3.09_s": 0.324,
+      "swap": "direct (instant, zero gap)"
+    }
+  ]
+}

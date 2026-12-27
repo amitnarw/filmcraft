@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Film 002 — Review</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23E8562B'/><circle cx='32' cy='32' r='12' fill='%23fff'/></svg>" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body id="top">
+  <header class="topline">
+    <div class="topline-in">
+      <a class="brand" href="#top" aria-label="Film 002 review dashboard">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-name">Film 002</span>
+        <span class="brand-sub">Review dashboard</span>
+      </a>
+      <div class="top-right">
+        <span class="save-note">Saved on this computer</span>
+        <span class="top-pill"><span class="dot orange"></span>Draft · not ready to upload</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="shell" aria-live="polite">
+    <div class="loading-card">Loading review…</div>
+  </main>
+
+  <aside id="playerbar" class="playerbar" aria-label="Audio player" hidden>
+    <div class="player-info">
+      <span class="player-kicker">Now playing</span>
+      <strong id="player-title">—</strong>
+    </div>
+    <button id="player-toggle" class="player-toggle" type="button" aria-label="Play or pause"></button>
+    <div class="player-track">
+      <input id="player-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek audio" />
+      <div class="player-times"><span id="player-current">0:00</span><span id="player-duration">0:00</span></div>
+    </div>
+    <button id="player-close" class="player-close" type="button" aria-label="Close player">✕</button>
+  </aside>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <audio id="player-audio" preload="none"></audio>
+  <script src="/app.js"></script>
+</body>
+</html>

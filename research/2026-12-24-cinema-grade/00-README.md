@@ -1,5 +1,7 @@
 # Cinema-grade research dossier — 24 Dec 2026
 
+> **SUPERSEDED IN PART (25 Dec 2026).** This dossier remains valid for general directing, Three.js, score and sound craft, but for a 35-45 s Short cloning the current 2026 Zack D. Films format its voice, caption, lighting, sound and loudness recommendations are superseded where contradicted by the first-hand reference study in `research/2026-12-24-reference-study/` (`00-README.md`, `05-synthesis-film003-rebuild-spec.md`, `docs/09-zack-format-bible.md`). In particular: no per-line voice style prompts, no multi-voice/sparse narration for that format; captions use white fill plus dark outline; master target is -11 +/-1 LUFS with house -14 LUFS as a labelled exception; wall-to-wall low/mid bed. Old content is kept intact.
+
 **Question:** what would it take for Filmcraft to make films that stand beside, or beat, cinema-grade work using code only (no generated video or image models, no paid APIs)?
 
 **Method.** Five parallel research passes, each checking live sources on 24 Dec 2026 (release notes, leaderboards, model cards, tool docs, licences, craft literature and peer-reviewed studies). Every file carries its own numbered source list; `06-sources.md` indexes the live pages and flags unverified claims. Claims marked **[opinion]** in the source files are judgement, not measurement.

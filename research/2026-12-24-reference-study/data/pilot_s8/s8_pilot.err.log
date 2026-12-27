@@ -1,0 +1,3 @@
+C:\Users\Narwal\Desktop\projects\remotion\.tts\voxcpm2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Running on device: cuda, dtype: bfloat16

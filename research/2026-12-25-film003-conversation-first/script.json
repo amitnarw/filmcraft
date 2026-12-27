@@ -1,0 +1,44 @@
+{
+  "title": "Film 003 conversation-first draft",
+  "date": "2026-12-25",
+  "status": "DRAFT for owner ear and claim-owner sign-off; not voiced",
+  "tokens": 138,
+  "blocks": [
+    {
+      "id": "B1",
+      "text": "Have you noticed your power bill going up? Part of that is because of AI. AI runs on giant data centers. Those places use a ton of electricity. They pay for what they use. So why are you paying more? Because the grid has to stay ready for them, all the time. And that cost gets spread across the grid. Including yours.",
+      "tokens": 62
+    },
+    {
+      "id": "B2",
+      "text": "The price of that backup power? It just hit its cap. More than eleven times higher. And the grid's independent monitor estimates data centers added twenty-nine point four billion dollars to those costs.",
+      "tokens": 33
+    },
+    {
+      "id": "B3",
+      "text": "Then a law made new data centers pay for their own grid upgrades. But the old costs? You're still paying those. AI isn't the whole reason your bill is going up. But it's part of it. And you're paying for it every month.",
+      "tokens": 43
+    }
+  ],
+  "sentences": [
+    {"text": "Have you noticed your power bill going up?", "block": "B1", "claim": "C1"},
+    {"text": "Part of that is because of AI.", "block": "B1", "claim": "C1"},
+    {"text": "AI runs on giant data centers.", "block": "B1", "claim": "C2"},
+    {"text": "Those places use a ton of electricity.", "block": "B1", "claim": "C2"},
+    {"text": "They pay for what they use.", "block": "B1", "claim": "C3"},
+    {"text": "So why are you paying more?", "block": "B1", "claim": "C4"},
+    {"text": "Because the grid has to stay ready for them, all the time.", "block": "B1", "claim": "C4"},
+    {"text": "And that cost gets spread across the grid.", "block": "B1", "claim": "C4"},
+    {"text": "Including yours.", "block": "B1", "claim": "C4"},
+    {"text": "The price of that backup power?", "block": "B2", "claim": "C7"},
+    {"text": "It just hit its cap.", "block": "B2", "claim": "C7"},
+    {"text": "More than eleven times higher.", "block": "B2", "claim": "C7"},
+    {"text": "And the grid's independent monitor estimates data centers added twenty-nine point four billion dollars to those costs.", "block": "B2", "claim": "C8"},
+    {"text": "Then a law made new data centers pay for their own grid upgrades.", "block": "B3", "claim": "C9"},
+    {"text": "But the old costs?", "block": "B3", "claim": "C9"},
+    {"text": "You're still paying those.", "block": "B3", "claim": "C9"},
+    {"text": "AI isn't the whole reason your bill is going up.", "block": "B3", "claim": "C10"},
+    {"text": "But it's part of it.", "block": "B3", "claim": "C10"},
+    {"text": "And you're paying for it every month.", "block": "B3", "claim": "C10"}
+  ]
+}

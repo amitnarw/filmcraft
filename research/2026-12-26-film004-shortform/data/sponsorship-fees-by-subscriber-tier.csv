@@ -1,0 +1,6 @@
+subscriber_tier,median_one_video_fee_usd,middle_low_usd,middle_high_usd,source
+Under 10K,300,150,500,Kolect 2026 agreed-fee benchmark (third-party)
+10K?100K,500,300,807,Kolect 2026 agreed-fee benchmark (third-party)
+100K?500K,750,500,1375,Kolect 2026 agreed-fee benchmark (third-party)
+500K?1M,1100,608,1894,Kolect 2026 agreed-fee benchmark (third-party)
+1M+,1800,1200,4000,Kolect 2026 agreed-fee benchmark (third-party)

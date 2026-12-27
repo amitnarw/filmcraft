@@ -1,0 +1,134 @@
+{
+  "pulled_at_utc": "2026-12-26T17:06:24+00:00",
+  "source_playlist": "UUvz84_Q0BbvZThy75mbd-Dg",
+  "n": 400,
+  "median_views": 8000000.0,
+  "mean_views": 10402390,
+  "deciles": [
+    3300000.0,
+    4300000.0,
+    5400000.0,
+    6700000.0,
+    8000000.0,
+    9660000.0,
+    11000000.0,
+    14000000.0,
+    19000000.0
+  ],
+  "count_ge_10m": 156,
+  "count_ge_20m": 35,
+  "count_lt_1m": 2,
+  "duration_bins": {
+    "0-29s": {
+      "n": 75,
+      "median_views": 6900000,
+      "mean_views": 9608000,
+      "share_ge_10m": 0.307
+    },
+    "30-44s": {
+      "n": 239,
+      "median_views": 7800000,
+      "mean_views": 9957322.0,
+      "share_ge_10m": 0.372
+    },
+    "45-59s": {
+      "n": 60,
+      "median_views": 10000000.0,
+      "mean_views": 12074267.0,
+      "share_ge_10m": 0.533
+    },
+    "60-74s": {
+      "n": 17,
+      "median_views": 7200000,
+      "mean_views": 11600000,
+      "share_ge_10m": 0.412
+    },
+    "75s+": {
+      "n": 9,
+      "median_views": 10000000,
+      "mean_views": 15433333.0,
+      "share_ge_10m": 0.556
+    }
+  },
+  "opening_groups": {
+    "How...": {
+      "n": 125,
+      "median_views": 8200000,
+      "mean_views": 10518056,
+      "share_ge_10m": 0.352
+    },
+    "Why...": {
+      "n": 49,
+      "median_views": 10000000,
+      "mean_views": 11734694.0,
+      "share_ge_10m": 0.551
+    },
+    "Person-led": {
+      "n": 53,
+      "median_views": 4900000,
+      "mean_views": 7767925.0,
+      "share_ge_10m": 0.264
+    },
+    "The ...": {
+      "n": 80,
+      "median_views": 8850000.0,
+      "mean_views": 11344988.0,
+      "share_ge_10m": 0.463
+    },
+    "What/Can/Does/Could/Would...": {
+      "n": 25,
+      "median_views": 7600000,
+      "mean_views": 12512000,
+      "share_ge_10m": 0.44
+    },
+    "How To...": {
+      "n": 27,
+      "median_views": 8000000,
+      "mean_views": 12574074.0,
+      "share_ge_10m": 0.407
+    },
+    "How They/He/She...": {
+      "n": 23,
+      "median_views": 6300000,
+      "mean_views": 8956522.0,
+      "share_ge_10m": 0.304
+    }
+  },
+  "keyword_topic_tags_approximate": {
+    "body_health_psychology": {
+      "n": 43,
+      "share_of_400": 0.107,
+      "median_views": 7000000,
+      "mean_views": 10141860.0,
+      "share_ge_10m": 0.349
+    },
+    "animals_nature": {
+      "n": 49,
+      "share_of_400": 0.122,
+      "median_views": 7000000,
+      "mean_views": 9844898.0,
+      "share_ge_10m": 0.327
+    },
+    "history_crime_true_story_people": {
+      "n": 21,
+      "share_of_400": 0.052,
+      "median_views": 5400000,
+      "mean_views": 6561905.0,
+      "share_ge_10m": 0.19
+    },
+    "everyday_objects_machines_brands": {
+      "n": 71,
+      "share_of_400": 0.177,
+      "median_views": 7400000,
+      "mean_views": 12039423.0,
+      "share_ge_10m": 0.38
+    },
+    "fiction_fable_whatif_puzzle": {
+      "n": 37,
+      "share_of_400": 0.092,
+      "median_views": 7700000,
+      "mean_views": 11843216.0,
+      "share_ge_10m": 0.432
+    }
+  }
+}

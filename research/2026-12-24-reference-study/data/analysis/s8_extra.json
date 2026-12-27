@@ -1,0 +1,187 @@
+{
+ "fresh_metrics": {
+  "B_old_neutral_s1103": {
+   "dur_s": 3.52,
+   "f0_median_hz": 79.3,
+   "f0_range_st": 4.51,
+   "f0_std_st": 1.78,
+   "voiced_pct": 13.1
+  },
+  "B_fresh_run1_s1103": {
+   "dur_s": 3.52,
+   "f0_median_hz": 78.2,
+   "f0_range_st": 13.72,
+   "f0_std_st": 5.31,
+   "voiced_pct": 36.4
+  },
+  "B_fresh_run2_s1103": {
+   "dur_s": 3.52,
+   "f0_median_hz": 79.3,
+   "f0_range_st": 4.51,
+   "f0_std_st": 1.78,
+   "voiced_pct": 13.1
+  },
+  "C_clean_neutral_s1103": {
+   "dur_s": 3.68,
+   "f0_median_hz": 134.6,
+   "f0_range_st": 12.58,
+   "f0_std_st": 4.53,
+   "voiced_pct": 28.7
+  }
+ },
+ "chosen_old_vs_bands": {
+  "f0_median_hz": {
+   "p10_p90": {
+    "lo": 121.58,
+    "hi": 200.16,
+    "chosen_pass": 3,
+    "chosen_n": 11,
+    "chosen_pass_rate": 0.273,
+    "takes_pass": 10,
+    "takes_n": 33,
+    "takes_pass_rate": 0.303,
+    "zack_sentence_share": 0.786
+   },
+   "p5_p95": {
+    "lo": 114.23,
+    "hi": 212.37,
+    "chosen_pass": 4,
+    "chosen_n": 11,
+    "chosen_pass_rate": 0.364,
+    "takes_pass": 13,
+    "takes_n": 33,
+    "takes_pass_rate": 0.394,
+    "zack_sentence_share": 0.883
+   },
+   "min_max": {
+    "lo": 74.4,
+    "hi": 239.8,
+    "chosen_pass": 9,
+    "chosen_n": 11,
+    "chosen_pass_rate": 0.818,
+    "takes_pass": 28,
+    "takes_n": 33,
+    "takes_pass_rate": 0.848,
+    "zack_sentence_share": 1.0
+   },
+   "broad_110_195": {
+    "lo": 110.0,
+    "hi": 195.0,
+    "chosen_pass": 5,
+    "chosen_n": 11,
+    "chosen_pass_rate": 0.455,
+    "takes_pass": 16,
+    "takes_n": 33,
+    "takes_pass_rate": 0.485,
+    "zack_sentence_share": 0.845
+   }
+  },
+  "f0_range_st": {
+   "p10_p90": {
+    "lo": 7.83,
+    "hi": 16.11,
+    "chosen_pass": 5,
+    "chosen_n": 11,
+    "chosen_pass_rate": 0.455,
+    "takes_pass": 10,
+    "takes_n": 33,
+    "takes_pass_rate": 0.303,
+    "zack_sentence_share": 0.786
+   },
+   "p5_p95": {
+    "lo": 7.12,
+    "hi": 16.78,
+    "chosen_pass": 6,
+    "chosen_n": 11,
+    "chosen_pass_rate": 0.545,
+    "takes_pass": 12,
+    "takes_n": 33,
+    "takes_pass_rate": 0.364,
+    "zack_sentence_share": 0.883
+   },
+   "min_max": {
+    "lo": 3.9,
+    "hi": 25.17,
+    "chosen_pass": 9,
+    "chosen_n": 11,
+    "chosen_pass_rate": 0.818,
+    "takes_pass": 26,
+    "takes_n": 33,
+    "takes_pass_rate": 0.788,
+    "zack_sentence_share": 1.0
+   }
+  },
+  "f0_std_st": {
+   "p10_p90": {
+    "lo": 3.8,
+    "hi": 6.28,
+    "chosen_pass": 3,
+    "chosen_n": 11,
+    "chosen_pass_rate": 0.273,
+    "takes_pass": 6,
+    "takes_n": 33,
+    "takes_pass_rate": 0.182,
+    "zack_sentence_share": 0.786
+   },
+   "p5_p95": {
+    "lo": 3.3,
+    "hi": 6.65,
+    "chosen_pass": 5,
+    "chosen_n": 11,
+    "chosen_pass_rate": 0.455,
+    "takes_pass": 9,
+    "takes_n": 33,
+    "takes_pass_rate": 0.273,
+    "zack_sentence_share": 0.883
+   },
+   "min_max": {
+    "lo": 1.94,
+    "hi": 9.14,
+    "chosen_pass": 9,
+    "chosen_n": 11,
+    "chosen_pass_rate": 0.818,
+    "takes_pass": 24,
+    "takes_n": 33,
+    "takes_pass_rate": 0.727,
+    "zack_sentence_share": 1.0
+   }
+  }
+ },
+ "gate_probs": {
+  "matched_sentence_n103.f0_median_hz": {
+   "p_single_line_p10_p90": 0.786,
+   "p_all_11_lines_p10_p90": 0.07074,
+   "p_all_4_pilot_lines_p10_p90": 0.3817,
+   "p_single_line_p5_p95": 0.883,
+   "p_all_11_lines_p5_p95": 0.25443
+  },
+  "matched_sentence_n103.f0_range_st": {
+   "p_single_line_p10_p90": 0.786,
+   "p_all_11_lines_p10_p90": 0.07074,
+   "p_all_4_pilot_lines_p10_p90": 0.3817,
+   "p_single_line_p5_p95": 0.883,
+   "p_all_11_lines_p5_p95": 0.25443
+  },
+  "matched_sentence_n103.f0_std_st": {
+   "p_single_line_p10_p90": 0.786,
+   "p_all_11_lines_p10_p90": 0.07074,
+   "p_all_4_pilot_lines_p10_p90": 0.3817,
+   "p_single_line_p5_p95": 0.883,
+   "p_all_11_lines_p5_p95": 0.25443
+  },
+  "matched_sentence_n103.dur_s": {
+   "p_single_line_p10_p90": 0.796,
+   "p_all_11_lines_p10_p90": 0.08129,
+   "p_all_4_pilot_lines_p10_p90": 0.4015,
+   "p_single_line_p5_p95": 0.883,
+   "p_all_11_lines_p5_p95": 0.25443
+  }
+ },
+ "within_clip": {
+  "p10": 4.49,
+  "median": 8.0,
+  "p90": 13.54,
+  "max": 19.67,
+  "n": 24
+ }
+}

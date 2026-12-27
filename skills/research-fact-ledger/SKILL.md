@@ -7,6 +7,8 @@ description: Build the claim ledger and counter-case before scripting a film, so
 
 Use at the start of every film, before writing a line of script.
 
+Source: research/2026-12-24-reference-study (25 Dec 2026, 3 audit rounds pass) for the review protocol and claim-owner gate in §9.
+
 ## 1. Claim ledger
 
 Write `<project>/research/claims.md` (or a table at the top of `BRIEF.md`). One row per claim, including claims shown on screen:
@@ -88,3 +90,24 @@ Film 002 example:
 ## 8. Report
 
 At the front of the brief: two-sentence film, one-sentence confusion, one-sentence dinner fact, the claim ledger, the counter-case, and the list of things deliberately left out.
+
+## 9. 2026-12-25 update from reference study: review protocol and claim-owner sign-off
+
+Source: research/2026-12-24-reference-study (25 Dec 2026, 3 audit rounds pass). Review patterns borrowed from `research/2026-12-25-tool-review/T8-plan-critique-skills.md`; build summary in `docs/09-zack-format-bible.md` and `research/2026-12-24-reference-study/05-synthesis-film003-rebuild-spec.md` §4.4/§8.
+
+### Claim-owner sign-off gate for spoken wording
+- **Before voice generation/recording**, the claim owner signs the script **line by line** against the ledger. No spoken line ships on the writer's or agent's paraphrase.
+- Sign off explicitly on: any compression or paraphrase of ledger wording; rounding/spelled numbers; **visual-only** text (claim carried on screen, not in voice); omitted scope or caveats; derived arithmetic; and any stronger verb than the ledger uses. Examples: ledger "says … must pay" is not spoken "made … pay"; "part of why" is not "the reason"; "estimates" stays attributed to the named estimator; "across four earlier auctions" omitted from voice is a visual-only waiver.
+- Record each row: `line id | ledger id | exact spoken wording | visual-only/omission | guard waiver | signer | date | status (PASS/WAIVER) | reopen-if`. An open row blocks voicing; a signed waiver is logged, never implied. Keep this log with the claim ledger / BRIEF and update it if wording changes after timing edits.
+- Every on-screen number, name, date and logo is checked against the ledger too; visual-only facts still need a signer. Derived on-screen arithmetic (e.g. ≈11.7×) is labelled and signed separately.
+
+### Finding format (refute-first, CONFIRMED/UNVERIFIED)
+Use for ledger/script/picture/audio review notes:
+`ID | location (file:line / claim id / frame) | severity BLOCKER/HIGH/MEDIUM/LOW | CONFIRMED/UNVERIFIED | evidence (measurement output, source page, contact-sheet/frame ID) | smallest fix | owner | status`
+- **Refute-first:** try to disprove each finding before writing it; report only what survives. `CONFIRMED` only when verified against the source or a measurement; otherwise `UNVERIFIED` and state what could not be checked and why. Keep the research evidence tags (`[measured]/[seen]/[transcript]/[interpretation]/[proposal]/[unverified]`) for claims.
+- Re-read current files before citing line numbers; never carry stale line refs across edits. Re-run/verify a proposed fix or gate command on a scratch copy before merging it. No editing during a read-only review pass; reviewer and fixer are separate for high-stakes claims.
+- **Stopping rule:** two consecutive clean reviewer passes on the same artifact, with unchanged declined findings not re-raised. Any new evidence resets the clean count. Do not keep an agent in a loop after two clean passes; log residual disagreements.
+
+### Decision / waiver log
+Keep a compact log (`qa/review-log.md` or in the brief): what changed, who approved, date, what was deferred/rejected and why, a `Previously decided` / do-not-reopen list, and a "reopen if" trigger/evidence. Log waivers with owner, date, reason and evidence — e.g. no-character variant, house −14 LUFS exception, last-caption hold/clear, hard-cut fallback, visual-only scope omissions, house credit/watermark. Check new findings against prior decisions to prevent oscillation; **never auto-merge substantive claim, waiver or script edits — human sign-off is required.**
+- Pattern only, not a workflow install: borrowed from `serbanghita/plan-critique-skills` (MIT, Copyright (c) 2026 Serban Ghita, commit `eabdff5`; reviewed in `research/2026-12-25-tool-review/T8-plan-critique-skills.md`). Do not install its plugin/benchmark, copy its six 1–10 grades, auto-merge edits, or drop review artifacts on archive. Our independent multi-auditor gates and explicit claim-owner signature remain authoritative.

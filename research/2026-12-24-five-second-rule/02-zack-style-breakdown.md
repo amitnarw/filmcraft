@@ -1,5 +1,7 @@
 # 02 - Zack D. Films style breakdown
 
+> **SUPERSEDED IN PART (25 Dec 2026).** This is a third-party teardown checked on 24 Dec 2026; its opener, turn, picture, caption, voice and sound numbers are superseded for the current 2026 format by the first-hand, audited reference study in `research/2026-12-24-reference-study/` (start with `00-README.md`, the rebuild spec `05-synthesis-film003-rebuild-spec.md`, and the operating summary `docs/09-zack-format-bible.md`). Old content is kept for provenance and for Film 002 work; do not apply these numbers to a new 2026-format Short.
+
 *Third-party measurements of public Shorts, checked 24 Dec 2026. Not official channel data; treat numbers as estimates.*
 
 ## What the analyses measured

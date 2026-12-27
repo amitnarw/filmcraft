@@ -1,0 +1,3 @@
+﻿# Local look-test asset cache - not for commit by default. MIT (Rocketbox) permits committing chosen GLBs with LICENSE-ROCKETBOX.md; see 00-README.md.
+*
+!.gitignore

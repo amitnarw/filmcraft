@@ -1,0 +1,57 @@
+{
+ "source": "C:\\Users\\Narwal\\Desktop\\projects\\remotion\\power-bill\\out\\power-bill-1080.mp4",
+ "transcode": "144x256 H.264 ~260 kbps, 30 fps, no audio",
+ "metrics": {
+  "brightness_mean": {
+   "hd_1080": 61.9,
+   "lr_144": 61.9,
+   "pct_change": 0.0
+  },
+  "contrast_mean": {
+   "hd_1080": 49.1,
+   "lr_144": 48.4,
+   "pct_change": -1.43
+  },
+  "saturation_mean": {
+   "hd_1080": 125.7,
+   "lr_144": 125.9,
+   "pct_change": 0.16
+  },
+  "colorfulness_mean": {
+   "hd_1080": 41.8,
+   "lr_144": 41.1,
+   "pct_change": -1.67
+  },
+  "warmcool_mean": {
+   "hd_1080": 0.083,
+   "lr_144": 0.07,
+   "pct_change": -15.66
+  },
+  "edge_density_mean": {
+   "hd_1080": 0.0523,
+   "lr_144": 0.0485,
+   "pct_change": -7.27
+  },
+  "motion_mean_px": {
+   "hd_1080": 1.05,
+   "lr_144": 1.0,
+   "pct_change": -4.76
+  },
+  "motion_p90_px": {
+   "hd_1080": 1.224,
+   "lr_144": 1.2,
+   "pct_change": -1.96
+  },
+  "motion_frac_strong": {
+   "hd_1080": 0.025,
+   "lr_144": 0.025,
+   "pct_change": 0.0
+  }
+ },
+ "hist_diff_mean": {
+  "hd_1080": 0.0266,
+  "lr_144": 0.031,
+  "pct_change": 16.3
+ },
+ "note": "One transcode trial; codec/preset noise ~\u00b10.5-1%. Reference clips are 144x256/202x360 low-bitrate, so their edge density and motion are understated and histogram-change metrics inflated relative to 1080p footage."
+}

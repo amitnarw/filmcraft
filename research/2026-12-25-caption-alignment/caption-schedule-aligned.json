@@ -1,0 +1,1903 @@
+[
+ {
+  "chunk": 1,
+  "sentence": 1,
+  "words": [
+   "Your",
+   "power"
+  ],
+  "text": "Your power",
+  "start": 0.0,
+  "end": 0.5333,
+  "word_start": 0.0,
+  "word_end": 0.52,
+  "start_frame": 0,
+  "end_frame": 16,
+  "aligned_words": [
+   {
+    "text": "Your",
+    "start": 0.0,
+    "end": 0.2,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "power",
+    "start": 0.2,
+    "end": 0.52,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0133,
+  "holds_in_pause": false,
+  "prev_start": 0.0,
+  "prev_end": 0.7727
+ },
+ {
+  "chunk": 2,
+  "sentence": 1,
+  "words": [
+   "bill",
+   "is",
+   "rising,"
+  ],
+  "text": "bill is rising,",
+  "start": 0.5333,
+  "end": 1.8,
+  "word_start": 0.52,
+  "word_end": 1.48,
+  "start_frame": 16,
+  "end_frame": 54,
+  "aligned_words": [
+   {
+    "text": "bill",
+    "start": 0.52,
+    "end": 0.78,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "is",
+    "start": 0.78,
+    "end": 0.98,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "rising,",
+    "start": 0.98,
+    "end": 1.48,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.32,
+  "holds_in_pause": true,
+  "prev_start": 0.7727,
+  "prev_end": 1.8787
+ },
+ {
+  "chunk": 3,
+  "sentence": 1,
+  "words": [
+   "and",
+   "AI",
+   "is"
+  ],
+  "text": "and AI is",
+  "start": 1.8,
+  "end": 2.6,
+  "word_start": 1.8,
+  "word_end": 2.6,
+  "start_frame": 54,
+  "end_frame": 78,
+  "aligned_words": [
+   {
+    "text": "and",
+    "start": 1.8,
+    "end": 1.9,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "AI",
+    "start": 1.9,
+    "end": 2.3,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "is",
+    "start": 2.3,
+    "end": 2.6,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 1.8787,
+  "prev_end": 2.5453
+ },
+ {
+  "chunk": 4,
+  "sentence": 1,
+  "words": [
+   "part",
+   "of",
+   "why."
+  ],
+  "text": "part of why.",
+  "start": 2.6,
+  "end": 3.4667,
+  "word_start": 2.6,
+  "word_end": 3.28,
+  "start_frame": 78,
+  "end_frame": 104,
+  "aligned_words": [
+   {
+    "text": "part",
+    "start": 2.6,
+    "end": 2.82,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "of",
+    "start": 2.82,
+    "end": 3.02,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "why.",
+    "start": 3.02,
+    "end": 3.28,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.1867,
+  "holds_in_pause": true,
+  "prev_start": 2.5453,
+  "prev_end": 3.424
+ },
+ {
+  "chunk": 5,
+  "sentence": 2,
+  "words": [
+   "AI",
+   "data",
+   "centers"
+  ],
+  "text": "AI data centers",
+  "start": 3.4667,
+  "end": 4.4667,
+  "word_start": 3.48,
+  "word_end": 4.46,
+  "start_frame": 104,
+  "end_frame": 134,
+  "aligned_words": [
+   {
+    "text": "AI",
+    "start": 3.48,
+    "end": 3.82,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "data",
+    "start": 3.82,
+    "end": 4.1,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "centers",
+    "start": 4.1,
+    "end": 4.46,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0067,
+  "holds_in_pause": false,
+  "prev_start": 3.424,
+  "prev_end": 4.5022
+ },
+ {
+  "chunk": 6,
+  "sentence": 2,
+  "words": [
+   "use",
+   "enormous",
+   "power,"
+  ],
+  "text": "use enormous power,",
+  "start": 4.4667,
+  "end": 6.1333,
+  "word_start": 4.46,
+  "word_end": 5.84,
+  "start_frame": 134,
+  "end_frame": 184,
+  "aligned_words": [
+   {
+    "text": "use",
+    "start": 4.46,
+    "end": 4.78,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "enormous",
+    "start": 4.78,
+    "end": 5.26,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "power,",
+    "start": 5.26,
+    "end": 5.84,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.2933,
+  "holds_in_pause": true,
+  "prev_start": 4.5022,
+  "prev_end": 5.8572
+ },
+ {
+  "chunk": 7,
+  "sentence": 2,
+  "words": [
+   "paying",
+   "for",
+   "it."
+  ],
+  "text": "paying for it.",
+  "start": 6.1333,
+  "end": 7.3,
+  "word_start": 6.14,
+  "word_end": 6.86,
+  "start_frame": 184,
+  "end_frame": 219,
+  "aligned_words": [
+   {
+    "text": "paying",
+    "start": 6.14,
+    "end": 6.34,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "for",
+    "start": 6.34,
+    "end": 6.68,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "it.",
+    "start": 6.68,
+    "end": 6.86,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.44,
+  "holds_in_pause": true,
+  "prev_start": 5.8572,
+  "prev_end": 7.248
+ },
+ {
+  "chunk": 8,
+  "sentence": 3,
+  "words": [
+   "So",
+   "why"
+  ],
+  "text": "So why",
+  "start": 7.3,
+  "end": 7.8333,
+  "word_start": 7.3,
+  "word_end": 7.84,
+  "start_frame": 219,
+  "end_frame": 235,
+  "aligned_words": [
+   {
+    "text": "So",
+    "start": 7.3,
+    "end": 7.5,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "why",
+    "start": 7.5,
+    "end": 7.84,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 7.248,
+  "prev_end": 7.7971
+ },
+ {
+  "chunk": 9,
+  "sentence": 3,
+  "words": [
+   "does",
+   "yours"
+  ],
+  "text": "does yours",
+  "start": 7.8333,
+  "end": 8.4333,
+  "word_start": 7.84,
+  "word_end": 8.44,
+  "start_frame": 235,
+  "end_frame": 253,
+  "aligned_words": [
+   {
+    "text": "does",
+    "start": 7.84,
+    "end": 8.14,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "yours",
+    "start": 8.14,
+    "end": 8.44,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 7.7971,
+  "prev_end": 8.7006
+ },
+ {
+  "chunk": 10,
+  "sentence": 3,
+  "words": [
+   "go",
+   "up?"
+  ],
+  "text": "go up?",
+  "start": 8.4333,
+  "end": 9.3,
+  "word_start": 8.44,
+  "word_end": 9.08,
+  "start_frame": 253,
+  "end_frame": 279,
+  "aligned_words": [
+   {
+    "text": "go",
+    "start": 8.44,
+    "end": 8.78,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "up?",
+    "start": 8.78,
+    "end": 9.08,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.22,
+  "holds_in_pause": true,
+  "prev_start": 8.7006,
+  "prev_end": 9.232
+ },
+ {
+  "chunk": 11,
+  "sentence": 4,
+  "words": [
+   "Because",
+   "the",
+   "grid"
+  ],
+  "text": "Because the grid",
+  "start": 9.3,
+  "end": 10.1,
+  "word_start": 9.3,
+  "word_end": 10.1,
+  "start_frame": 279,
+  "end_frame": 303,
+  "aligned_words": [
+   {
+    "text": "Because",
+    "start": 9.3,
+    "end": 9.6,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "the",
+    "start": 9.6,
+    "end": 9.84,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "grid",
+    "start": 9.84,
+    "end": 10.1,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 9.232,
+  "prev_end": 10.426
+ },
+ {
+  "chunk": 12,
+  "sentence": 4,
+  "words": [
+   "stays",
+   "ready,"
+  ],
+  "text": "stays ready,",
+  "start": 10.1,
+  "end": 11.3667,
+  "word_start": 10.1,
+  "word_end": 11.02,
+  "start_frame": 303,
+  "end_frame": 341,
+  "aligned_words": [
+   {
+    "text": "stays",
+    "start": 10.1,
+    "end": 10.52,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "ready,",
+    "start": 10.52,
+    "end": 11.02,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.3467,
+  "holds_in_pause": true,
+  "prev_start": 10.426,
+  "prev_end": 11.3329
+ },
+ {
+  "chunk": 13,
+  "sentence": 4,
+  "words": [
+   "pays",
+   "power",
+   "plants"
+  ],
+  "text": "pays power plants",
+  "start": 11.3667,
+  "end": 12.4,
+  "word_start": 11.38,
+  "word_end": 12.4,
+  "start_frame": 341,
+  "end_frame": 372,
+  "aligned_words": [
+   {
+    "text": "pays",
+    "start": 11.38,
+    "end": 11.6,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "power",
+    "start": 11.6,
+    "end": 12.02,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "plants",
+    "start": 12.02,
+    "end": 12.4,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 11.3329,
+  "prev_end": 12.6025
+ },
+ {
+  "chunk": 14,
+  "sentence": 4,
+  "words": [
+   "to",
+   "sit",
+   "ready"
+  ],
+  "text": "to sit ready",
+  "start": 12.4,
+  "end": 13.3333,
+  "word_start": 12.4,
+  "word_end": 13.34,
+  "start_frame": 372,
+  "end_frame": 400,
+  "aligned_words": [
+   {
+    "text": "to",
+    "start": 12.4,
+    "end": 12.64,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "sit",
+    "start": 12.64,
+    "end": 12.94,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "ready",
+    "start": 12.94,
+    "end": 13.34,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 12.6025,
+  "prev_end": 13.4943
+ },
+ {
+  "chunk": 15,
+  "sentence": 4,
+  "words": [
+   "and",
+   "spreads",
+   "costs"
+  ],
+  "text": "and spreads costs",
+  "start": 13.3333,
+  "end": 14.6667,
+  "word_start": 13.34,
+  "word_end": 14.68,
+  "start_frame": 400,
+  "end_frame": 440,
+  "aligned_words": [
+   {
+    "text": "and",
+    "start": 13.34,
+    "end": 13.76,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "spreads",
+    "start": 13.76,
+    "end": 14.18,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "costs",
+    "start": 14.18,
+    "end": 14.68,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 13.4943,
+  "prev_end": 14.7639
+ },
+ {
+  "chunk": 16,
+  "sentence": 4,
+  "words": [
+   "across",
+   "the",
+   "grid,"
+  ],
+  "text": "across the grid,",
+  "start": 14.6667,
+  "end": 16.1333,
+  "word_start": 14.68,
+  "word_end": 15.8,
+  "start_frame": 440,
+  "end_frame": 484,
+  "aligned_words": [
+   {
+    "text": "across",
+    "start": 14.68,
+    "end": 15.14,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "the",
+    "start": 15.14,
+    "end": 15.46,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "grid,",
+    "start": 15.46,
+    "end": 15.8,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.3333,
+  "holds_in_pause": true,
+  "prev_start": 14.7639,
+  "prev_end": 15.9428
+ },
+ {
+  "chunk": 17,
+  "sentence": 4,
+  "words": [
+   "including",
+   "your",
+   "bill."
+  ],
+  "text": "including your bill.",
+  "start": 16.1333,
+  "end": 17.5667,
+  "word_start": 16.12,
+  "word_end": 17.26,
+  "start_frame": 484,
+  "end_frame": 527,
+  "aligned_words": [
+   {
+    "text": "including",
+    "start": 16.12,
+    "end": 16.52,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "your",
+    "start": 16.52,
+    "end": 16.9,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "bill.",
+    "start": 16.9,
+    "end": 17.26,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.3067,
+  "holds_in_pause": true,
+  "prev_start": 15.9428,
+  "prev_end": 17.424
+ },
+ {
+  "chunk": 18,
+  "sentence": 5,
+  "words": [
+   "PJM's",
+   "reserve"
+  ],
+  "text": "PJM's reserve",
+  "start": 17.5667,
+  "end": 18.5,
+  "word_start": 17.56,
+  "word_end": 18.5,
+  "start_frame": 527,
+  "end_frame": 555,
+  "aligned_words": [
+   {
+    "text": "PJM's",
+    "start": 17.56,
+    "end": 18.2,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "reserve",
+    "start": 18.2,
+    "end": 18.5,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 17.424,
+  "prev_end": 18.3461
+ },
+ {
+  "chunk": 19,
+  "sentence": 5,
+  "words": [
+   "power",
+   "cost"
+  ],
+  "text": "power cost",
+  "start": 18.5,
+  "end": 19.1667,
+  "word_start": 18.5,
+  "word_end": 19.18,
+  "start_frame": 555,
+  "end_frame": 575,
+  "aligned_words": [
+   {
+    "text": "power",
+    "start": 18.5,
+    "end": 18.9,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "cost",
+    "start": 18.9,
+    "end": 19.18,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 18.3461,
+  "prev_end": 19.0587
+ },
+ {
+  "chunk": 20,
+  "sentence": 5,
+  "words": [
+   "twenty-nine",
+   "dollars"
+  ],
+  "text": "twenty-nine dollars",
+  "start": 19.1667,
+  "end": 20.1333,
+  "word_start": 19.18,
+  "word_end": 20.14,
+  "start_frame": 575,
+  "end_frame": 604,
+  "aligned_words": [
+   {
+    "text": "twenty",
+    "start": 19.18,
+    "end": 19.52,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "nine",
+    "start": 19.52,
+    "end": 19.86,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "dollars",
+    "start": 19.86,
+    "end": 20.14,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 19.0587,
+  "prev_end": 20.3301
+ },
+ {
+  "chunk": 21,
+  "sentence": 5,
+  "words": [
+   "a",
+   "megawatt-day"
+  ],
+  "text": "a megawatt-day",
+  "start": 20.1333,
+  "end": 21.0333,
+  "word_start": 20.14,
+  "word_end": 21.04,
+  "start_frame": 604,
+  "end_frame": 631,
+  "aligned_words": [
+   {
+    "text": "a",
+    "start": 20.14,
+    "end": 20.38,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "megawatt",
+    "start": 20.38,
+    "end": 20.8,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "day",
+    "start": 20.8,
+    "end": 21.04,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 20.3301,
+  "prev_end": 21.2523
+ },
+ {
+  "chunk": 22,
+  "sentence": 5,
+  "words": [
+   "for",
+   "the",
+   "year"
+  ],
+  "text": "for the year",
+  "start": 21.0333,
+  "end": 21.6333,
+  "word_start": 21.04,
+  "word_end": 21.62,
+  "start_frame": 631,
+  "end_frame": 649,
+  "aligned_words": [
+   {
+    "text": "for",
+    "start": 21.04,
+    "end": 21.22,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "the",
+    "start": 21.22,
+    "end": 21.36,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "year",
+    "start": 21.36,
+    "end": 21.62,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0133,
+  "holds_in_pause": false,
+  "prev_start": 21.2523,
+  "prev_end": 22.0766
+ },
+ {
+  "chunk": 23,
+  "sentence": 5,
+  "words": [
+   "starting",
+   "June",
+   "2024."
+  ],
+  "text": "starting June 2024.",
+  "start": 21.6333,
+  "end": 23.5,
+  "word_start": 21.62,
+  "word_end": 23.06,
+  "start_frame": 649,
+  "end_frame": 705,
+  "aligned_words": [
+   {
+    "text": "starting",
+    "start": 21.62,
+    "end": 21.98,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "June",
+    "start": 21.98,
+    "end": 22.36,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "2024.",
+    "start": 22.36,
+    "end": 23.06,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.44,
+  "holds_in_pause": true,
+  "prev_start": 22.0766,
+  "prev_end": 23.376
+ },
+ {
+  "chunk": 24,
+  "sentence": 6,
+  "words": [
+   "But",
+   "the"
+  ],
+  "text": "But the",
+  "start": 23.5,
+  "end": 23.8333,
+  "word_start": 23.5,
+  "word_end": 23.82,
+  "start_frame": 705,
+  "end_frame": 715,
+  "aligned_words": [
+   {
+    "text": "But",
+    "start": 23.5,
+    "end": 23.62,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "the",
+    "start": 23.62,
+    "end": 23.82,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0133,
+  "holds_in_pause": false,
+  "prev_start": 23.376,
+  "prev_end": 23.7786
+ },
+ {
+  "chunk": 25,
+  "sentence": 6,
+  "words": [
+   "latest",
+   "auction"
+  ],
+  "text": "latest auction",
+  "start": 23.8333,
+  "end": 24.5,
+  "word_start": 23.82,
+  "word_end": 24.5,
+  "start_frame": 715,
+  "end_frame": 735,
+  "aligned_words": [
+   {
+    "text": "latest",
+    "start": 23.82,
+    "end": 24.1,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "auction",
+    "start": 24.1,
+    "end": 24.5,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 23.7786,
+  "prev_end": 24.5726
+ },
+ {
+  "chunk": 26,
+  "sentence": 6,
+  "words": [
+   "capped",
+   "at"
+  ],
+  "text": "capped at",
+  "start": 24.5,
+  "end": 25.0,
+  "word_start": 24.5,
+  "word_end": 25.0,
+  "start_frame": 735,
+  "end_frame": 750,
+  "aligned_words": [
+   {
+    "text": "capped",
+    "start": 24.5,
+    "end": 24.82,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "at",
+    "start": 24.82,
+    "end": 25.0,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 24.5726,
+  "prev_end": 25.087
+ },
+ {
+  "chunk": 27,
+  "sentence": 6,
+  "words": [
+   "three",
+   "hundred"
+  ],
+  "text": "three hundred",
+  "start": 25.0,
+  "end": 25.4333,
+  "word_start": 25.0,
+  "word_end": 25.4383,
+  "start_frame": 750,
+  "end_frame": 763,
+  "aligned_words": [
+   {
+    "text": "three",
+    "start": 25.0,
+    "end": 25.1826,
+    "method": "asr-number-expanded-char-split"
+   },
+   {
+    "text": "hundred",
+    "start": 25.1826,
+    "end": 25.4383,
+    "method": "asr-number-expanded-char-split"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 25.087,
+  "prev_end": 25.8251
+ },
+ {
+  "chunk": 28,
+  "sentence": 6,
+  "words": [
+   "thirty-seven",
+   "dollars,"
+  ],
+  "text": "thirty-seven dollars,",
+  "start": 25.4333,
+  "end": 26.3,
+  "word_start": 25.4383,
+  "word_end": 26.2843,
+  "start_frame": 763,
+  "end_frame": 789,
+  "aligned_words": [
+   {
+    "text": "thirty",
+    "start": 25.4383,
+    "end": 25.6574,
+    "method": "asr-number-expanded-char-split"
+   },
+   {
+    "text": "seven",
+    "start": 25.6574,
+    "end": 25.84,
+    "method": "asr-number-expanded-char-split"
+   },
+   {
+    "text": "dollars,",
+    "start": 25.84,
+    "end": 26.2843,
+    "method": "asr-number-expanded-char-split"
+   }
+  ],
+  "hold_after_words_s": 0.0157,
+  "holds_in_pause": false,
+  "prev_start": 25.8251,
+  "prev_end": 26.9434
+ },
+ {
+  "chunk": 29,
+  "sentence": 6,
+  "words": [
+   "eighty-three",
+   "cents"
+  ],
+  "text": "eighty-three cents",
+  "start": 26.3,
+  "end": 27.3,
+  "word_start": 26.2843,
+  "word_end": 27.3,
+  "start_frame": 789,
+  "end_frame": 819,
+  "aligned_words": [
+   {
+    "text": "eighty",
+    "start": 26.2843,
+    "end": 26.6652,
+    "method": "asr-number-expanded-char-split"
+   },
+   {
+    "text": "three",
+    "start": 26.6652,
+    "end": 26.9826,
+    "method": "asr-number-expanded-char-split"
+   },
+   {
+    "text": "cents",
+    "start": 26.9826,
+    "end": 27.3,
+    "method": "asr-number-expanded-char-split"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 26.9434,
+  "prev_end": 27.9052
+ },
+ {
+  "chunk": 30,
+  "sentence": 6,
+  "words": [
+   "a",
+   "megawatt-day."
+  ],
+  "text": "a megawatt-day.",
+  "start": 27.3,
+  "end": 28.9333,
+  "word_start": 27.3,
+  "word_end": 28.56,
+  "start_frame": 819,
+  "end_frame": 868,
+  "aligned_words": [
+   {
+    "text": "a",
+    "start": 27.3,
+    "end": 27.76,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "megawatt",
+    "start": 27.76,
+    "end": 28.26,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "day.",
+    "start": 28.26,
+    "end": 28.56,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.3733,
+  "holds_in_pause": true,
+  "prev_start": 27.9052,
+  "prev_end": 28.688
+ },
+ {
+  "chunk": 31,
+  "sentence": 7,
+  "words": [
+   "PJM's",
+   "independent"
+  ],
+  "text": "PJM's independent",
+  "start": 28.9333,
+  "end": 30.3,
+  "word_start": 28.92,
+  "word_end": 30.3,
+  "start_frame": 868,
+  "end_frame": 909,
+  "aligned_words": [
+   {
+    "text": "PJM's",
+    "start": 28.92,
+    "end": 29.68,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "independent",
+    "start": 29.68,
+    "end": 30.3,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 28.688,
+  "prev_end": 30.0874
+ },
+ {
+  "chunk": 32,
+  "sentence": 7,
+  "words": [
+   "monitor",
+   "estimates"
+  ],
+  "text": "monitor estimates",
+  "start": 30.3,
+  "end": 31.7,
+  "word_start": 30.3,
+  "word_end": 31.7,
+  "start_frame": 909,
+  "end_frame": 951,
+  "aligned_words": [
+   {
+    "text": "monitor",
+    "start": 30.3,
+    "end": 30.96,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "estimates",
+    "start": 30.96,
+    "end": 31.7,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 30.0874,
+  "prev_end": 31.4868
+ },
+ {
+  "chunk": 33,
+  "sentence": 7,
+  "words": [
+   "data",
+   "centers"
+  ],
+  "text": "data centers",
+  "start": 31.7,
+  "end": 32.5333,
+  "word_start": 31.7,
+  "word_end": 32.52,
+  "start_frame": 951,
+  "end_frame": 976,
+  "aligned_words": [
+   {
+    "text": "data",
+    "start": 31.7,
+    "end": 32.06,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "centers",
+    "start": 32.06,
+    "end": 32.52,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0133,
+  "holds_in_pause": false,
+  "prev_start": 31.4868,
+  "prev_end": 32.4794
+ },
+ {
+  "chunk": 34,
+  "sentence": 7,
+  "words": [
+   "added",
+   "twenty-nine"
+  ],
+  "text": "added twenty-nine",
+  "start": 32.5333,
+  "end": 33.7667,
+  "word_start": 32.52,
+  "word_end": 33.76,
+  "start_frame": 976,
+  "end_frame": 1013,
+  "aligned_words": [
+   {
+    "text": "added",
+    "start": 32.52,
+    "end": 32.98,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "twenty",
+    "start": 32.98,
+    "end": 33.448,
+    "method": "asr-number-expanded-char-split"
+   },
+   {
+    "text": "nine",
+    "start": 33.448,
+    "end": 33.76,
+    "method": "asr-number-expanded-char-split"
+   }
+  ],
+  "hold_after_words_s": 0.0067,
+  "holds_in_pause": false,
+  "prev_start": 32.4794,
+  "prev_end": 33.7975
+ },
+ {
+  "chunk": 35,
+  "sentence": 7,
+  "words": [
+   "point",
+   "four"
+  ],
+  "text": "point four",
+  "start": 33.7667,
+  "end": 34.7333,
+  "word_start": 33.76,
+  "word_end": 34.72,
+  "start_frame": 1013,
+  "end_frame": 1042,
+  "aligned_words": [
+   {
+    "text": "point",
+    "start": 33.76,
+    "end": 34.2933,
+    "method": "asr-number-expanded-char-split"
+   },
+   {
+    "text": "four",
+    "start": 34.2933,
+    "end": 34.72,
+    "method": "asr-number-expanded-char-split"
+   }
+  ],
+  "hold_after_words_s": 0.0133,
+  "holds_in_pause": false,
+  "prev_start": 33.7975,
+  "prev_end": 34.6274
+ },
+ {
+  "chunk": 36,
+  "sentence": 7,
+  "words": [
+   "billion",
+   "dollars"
+  ],
+  "text": "billion dollars",
+  "start": 34.7333,
+  "end": 35.8,
+  "word_start": 34.72,
+  "word_end": 35.8089,
+  "start_frame": 1042,
+  "end_frame": 1074,
+  "aligned_words": [
+   {
+    "text": "billion",
+    "start": 34.72,
+    "end": 35.14,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "dollars",
+    "start": 35.14,
+    "end": 35.8089,
+    "method": "interpolated-ASR-deletion-char-split-of-next-asr-word"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 34.6274,
+  "prev_end": 35.864
+ },
+ {
+  "chunk": 37,
+  "sentence": 7,
+  "words": [
+   "to",
+   "capacity",
+   "costs."
+  ],
+  "text": "to capacity costs.",
+  "start": 35.8,
+  "end": 37.4667,
+  "word_start": 35.8089,
+  "word_end": 37.1,
+  "start_frame": 1074,
+  "end_frame": 1124,
+  "aligned_words": [
+   {
+    "text": "to",
+    "start": 35.8089,
+    "end": 36.0,
+    "method": "asr-1to1-after-deletion-split"
+   },
+   {
+    "text": "capacity",
+    "start": 36.0,
+    "end": 36.5,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "costs.",
+    "start": 36.5,
+    "end": 37.1,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.3667,
+  "holds_in_pause": true,
+  "prev_start": 35.864,
+  "prev_end": 37.296
+ },
+ {
+  "chunk": 38,
+  "sentence": 8,
+  "words": [
+   "Then",
+   "a",
+   "law"
+  ],
+  "text": "Then a law",
+  "start": 37.4667,
+  "end": 38.2333,
+  "word_start": 37.48,
+  "word_end": 38.22,
+  "start_frame": 1124,
+  "end_frame": 1147,
+  "aligned_words": [
+   {
+    "text": "Then",
+    "start": 37.48,
+    "end": 37.66,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "a",
+    "start": 37.66,
+    "end": 37.94,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "law",
+    "start": 37.94,
+    "end": 38.22,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0133,
+  "holds_in_pause": false,
+  "prev_start": 37.296,
+  "prev_end": 38.0153
+ },
+ {
+  "chunk": 39,
+  "sentence": 8,
+  "words": [
+   "made",
+   "new"
+  ],
+  "text": "made new",
+  "start": 38.2333,
+  "end": 38.8333,
+  "word_start": 38.22,
+  "word_end": 38.84,
+  "start_frame": 1147,
+  "end_frame": 1165,
+  "aligned_words": [
+   {
+    "text": "made",
+    "start": 38.22,
+    "end": 38.52,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "new",
+    "start": 38.52,
+    "end": 38.84,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 38.0153,
+  "prev_end": 38.6172
+ },
+ {
+  "chunk": 40,
+  "sentence": 8,
+  "words": [
+   "data",
+   "centers"
+  ],
+  "text": "data centers",
+  "start": 38.8333,
+  "end": 39.4667,
+  "word_start": 38.84,
+  "word_end": 39.46,
+  "start_frame": 1165,
+  "end_frame": 1184,
+  "aligned_words": [
+   {
+    "text": "data",
+    "start": 38.84,
+    "end": 39.08,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "centers",
+    "start": 39.08,
+    "end": 39.46,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0067,
+  "holds_in_pause": false,
+  "prev_start": 38.6172,
+  "prev_end": 39.5127
+ },
+ {
+  "chunk": 41,
+  "sentence": 8,
+  "words": [
+   "pay",
+   "for",
+   "their"
+  ],
+  "text": "pay for their",
+  "start": 39.4667,
+  "end": 40.2333,
+  "word_start": 39.46,
+  "word_end": 40.22,
+  "start_frame": 1184,
+  "end_frame": 1207,
+  "aligned_words": [
+   {
+    "text": "pay",
+    "start": 39.46,
+    "end": 39.84,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "for",
+    "start": 39.84,
+    "end": 40.08,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "their",
+    "start": 40.08,
+    "end": 40.22,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0133,
+  "holds_in_pause": false,
+  "prev_start": 39.5127,
+  "prev_end": 40.4522
+ },
+ {
+  "chunk": 42,
+  "sentence": 8,
+  "words": [
+   "own",
+   "grid",
+   "upgrades."
+  ],
+  "text": "own grid upgrades.",
+  "start": 40.2333,
+  "end": 41.9,
+  "word_start": 40.22,
+  "word_end": 41.52,
+  "start_frame": 1207,
+  "end_frame": 1257,
+  "aligned_words": [
+   {
+    "text": "own",
+    "start": 40.22,
+    "end": 40.58,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "grid",
+    "start": 40.58,
+    "end": 40.88,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "upgrades.",
+    "start": 40.88,
+    "end": 41.52,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.38,
+  "holds_in_pause": true,
+  "prev_start": 40.4522,
+  "prev_end": 41.744
+ },
+ {
+  "chunk": 43,
+  "sentence": 9,
+  "words": [
+   "Existing",
+   "bill"
+  ],
+  "text": "Existing bill",
+  "start": 41.9,
+  "end": 42.6667,
+  "word_start": 41.9,
+  "word_end": 42.66,
+  "start_frame": 1257,
+  "end_frame": 1280,
+  "aligned_words": [
+   {
+    "text": "Existing",
+    "start": 41.9,
+    "end": 42.32,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "bill",
+    "start": 42.32,
+    "end": 42.66,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0067,
+  "holds_in_pause": false,
+  "prev_start": 41.744,
+  "prev_end": 42.6086
+ },
+ {
+  "chunk": 44,
+  "sentence": 9,
+  "words": [
+   "costs",
+   "stay",
+   "there."
+  ],
+  "text": "costs stay there.",
+  "start": 42.6667,
+  "end": 44.2,
+  "word_start": 42.66,
+  "word_end": 43.66,
+  "start_frame": 1280,
+  "end_frame": 1326,
+  "aligned_words": [
+   {
+    "text": "costs",
+    "start": 42.66,
+    "end": 42.98,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "stay",
+    "start": 42.98,
+    "end": 43.3,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "there.",
+    "start": 43.3,
+    "end": 43.66,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.54,
+  "holds_in_pause": true,
+  "prev_start": 42.6086,
+  "prev_end": 44.096
+ },
+ {
+  "chunk": 45,
+  "sentence": 10,
+  "words": [
+   "AI",
+   "isn't",
+   "the"
+  ],
+  "text": "AI isn't the",
+  "start": 44.2,
+  "end": 44.9333,
+  "word_start": 44.2,
+  "word_end": 44.94,
+  "start_frame": 1326,
+  "end_frame": 1348,
+  "aligned_words": [
+   {
+    "text": "AI",
+    "start": 44.2,
+    "end": 44.38,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "isn't",
+    "start": 44.38,
+    "end": 44.84,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "the",
+    "start": 44.84,
+    "end": 44.94,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 44.096,
+  "prev_end": 44.7961
+ },
+ {
+  "chunk": 46,
+  "sentence": 10,
+  "words": [
+   "only",
+   "reason"
+  ],
+  "text": "only reason",
+  "start": 44.9333,
+  "end": 45.6667,
+  "word_start": 44.94,
+  "word_end": 45.68,
+  "start_frame": 1348,
+  "end_frame": 1370,
+  "aligned_words": [
+   {
+    "text": "only",
+    "start": 44.94,
+    "end": 45.26,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "reason",
+    "start": 45.26,
+    "end": 45.68,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 44.7961,
+  "prev_end": 45.4607
+ },
+ {
+  "chunk": 47,
+  "sentence": 10,
+  "words": [
+   "your",
+   "bill",
+   "is",
+   "rising,"
+  ],
+  "text": "your bill is rising,",
+  "start": 45.6667,
+  "end": 46.7667,
+  "word_start": 45.68,
+  "word_end": 46.76,
+  "start_frame": 1370,
+  "end_frame": 1403,
+  "aligned_words": [
+   {
+    "text": "your",
+    "start": 45.68,
+    "end": 45.9,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "bill",
+    "start": 45.9,
+    "end": 46.12,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "is",
+    "start": 46.12,
+    "end": 46.28,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "rising,",
+    "start": 46.28,
+    "end": 46.76,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0067,
+  "holds_in_pause": false,
+  "prev_start": 45.4607,
+  "prev_end": 46.5999
+ },
+ {
+  "chunk": 48,
+  "sentence": 10,
+  "words": [
+   "but",
+   "it's",
+   "part",
+   "of",
+   "it"
+  ],
+  "text": "but it's part of it",
+  "start": 46.7667,
+  "end": 47.8333,
+  "word_start": 46.76,
+  "word_end": 47.82,
+  "start_frame": 1403,
+  "end_frame": 1435,
+  "aligned_words": [
+   {
+    "text": "but",
+    "start": 46.76,
+    "end": 47.2,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "it's",
+    "start": 47.2,
+    "end": 47.4,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "part",
+    "start": 47.4,
+    "end": 47.58,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "of",
+    "start": 47.58,
+    "end": 47.7,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "it",
+    "start": 47.7,
+    "end": 47.82,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0133,
+  "holds_in_pause": false,
+  "prev_start": 46.5999,
+  "prev_end": 47.6679
+ },
+ {
+  "chunk": 49,
+  "sentence": 10,
+  "words": [
+   "now,",
+   "and",
+   "you're"
+  ],
+  "text": "now, and you're",
+  "start": 47.8333,
+  "end": 48.6667,
+  "word_start": 47.82,
+  "word_end": 48.66,
+  "start_frame": 1435,
+  "end_frame": 1460,
+  "aligned_words": [
+   {
+    "text": "now,",
+    "start": 47.82,
+    "end": 48.08,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "and",
+    "start": 48.44,
+    "end": 48.48,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "you're",
+    "start": 48.48,
+    "end": 48.66,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0067,
+  "holds_in_pause": false,
+  "prev_start": 47.6679,
+  "prev_end": 48.5341
+ },
+ {
+  "chunk": 50,
+  "sentence": 10,
+  "words": [
+   "paying",
+   "for",
+   "it"
+  ],
+  "text": "paying for it",
+  "start": 48.6667,
+  "end": 49.2333,
+  "word_start": 48.66,
+  "word_end": 49.24,
+  "start_frame": 1460,
+  "end_frame": 1477,
+  "aligned_words": [
+   {
+    "text": "paying",
+    "start": 48.66,
+    "end": 48.84,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "for",
+    "start": 48.84,
+    "end": 49.12,
+    "method": "asr-1to1"
+   },
+   {
+    "text": "it",
+    "start": 49.12,
+    "end": 49.24,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.0,
+  "holds_in_pause": false,
+  "prev_start": 48.5341,
+  "prev_end": 49.2936
+ },
+ {
+  "chunk": 51,
+  "sentence": 10,
+  "words": [
+   "monthly."
+  ],
+  "text": "monthly.",
+  "start": 49.2333,
+  "end": 50.0667,
+  "word_start": 49.24,
+  "word_end": 49.52,
+  "start_frame": 1477,
+  "end_frame": 1502,
+  "aligned_words": [
+   {
+    "text": "monthly.",
+    "start": 49.24,
+    "end": 49.52,
+    "method": "asr-1to1"
+   }
+  ],
+  "hold_after_words_s": 0.5467,
+  "holds_in_pause": true,
+  "prev_start": 49.2936,
+  "prev_end": 50.05
+ }
+]

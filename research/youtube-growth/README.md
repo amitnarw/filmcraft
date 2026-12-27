@@ -4,6 +4,10 @@
 **Scope:** how YouTube distribution works now, what the evidence says about titles, descriptions and thumbnails, what creators are trying on Reddit and BlackHatWorld, and what Contact Sheet should actually do.
 **Sources:** 44 official YouTube pages/videos, 41 independent studies/trade reports, 23 Reddit threads, 26 BlackHatWorld threads — 134 in total. Every link and its use is in [sources.md](sources.md).
 
+> **26 Dec 2026 update - search, AI answers and discovery:** new official-source findings on Google Search AI optimization/grounding, Search Console platform/generative-AI reporting, Bing/Copilot grounding and Bing AI Performance, YouTube metadata/thumbnail rules, and the Film 003 packaging decisions are in [../2026-12-26-search-geo-aeo/README.md](../2026-12-26-search-geo-aeo/README.md) (source IDs SG01-SG21). The 23 Dec dossier below remains the base YouTube-growth record; this update adds to it rather than overwriting it. Key line: on Google Search, AEO/GEO is still SEO; no `llms.txt`/chunking/special-schema hacks, and no guaranteed citations.
+>
+> **26 Dec 2026 update - Film 004 short-form explainer research:** benchmark channels (Zack D. Films, Ricks Clips, Johnny Harris), raw samples, topic/format brief, country RPM/monetisation, 2026 upload-time studies, sound-audition gate and free-asset/Blender-vs-Three.js decision are in [../2026-12-26-film004-shortform/README.md](../2026-12-26-film004-shortform/README.md). This does not alter the 23 Dec distribution record; it adds the Film 004 lane and monetisation context.
+
 > **Read this first if you read only one thing:** YouTube does not have a single algorithm to "switch on". It ranks videos **per viewer, per surface**. A Short earns reach when the right viewer stays past the first seconds, keeps watching, and feels satisfied — inside a context of topic demand, competition and seasonality. The only durable "manipulation" is to understand those inputs and make films that honestly win them. Bought views, bots, pods, re-uploads, misleading metadata and magical thresholds are either folklore or channel risk.
 
 ---

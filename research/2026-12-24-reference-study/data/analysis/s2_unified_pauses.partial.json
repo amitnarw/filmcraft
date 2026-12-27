@@ -1,0 +1,1340 @@
+[
+ {
+  "file": "L10_t1_s2001.wav",
+  "line": "L10",
+  "take": 1,
+  "seed": 2001,
+  "dur_s": 7.36,
+  "asr": "This month a new law says new data centers must pay for their own grid upgrades the costs already in your bill still there",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 24,
+  "asr_words": 24,
+  "pauses_all_ge_018": [
+   {
+    "start": 4.592,
+    "end": 5.008,
+    "mid": 4.8,
+    "dur": 0.416,
+    "after_word": "upgrades",
+    "class": "unpunctuated"
+   },
+   {
+    "start": 6.224,
+    "end": 6.48,
+    "mid": 6.352,
+    "dur": 0.256,
+    "after_word": "bill",
+    "class": "unpunctuated"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 4.592,
+    "end": 5.008,
+    "mid": 4.8,
+    "dur": 0.416,
+    "after_word": "upgrades",
+    "class": "unpunctuated"
+   },
+   {
+    "start": 6.224,
+    "end": 6.48,
+    "mid": 6.352,
+    "dur": 0.256,
+    "after_word": "bill",
+    "class": "unpunctuated"
+   }
+  ],
+  "n_ge_018": 2,
+  "n_ge_025": 2,
+  "pause_rate_025_per_s": 0.272,
+  "pause_max_s": 0.416,
+  "n_unpunctuated_ge_025": 2,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L10_t2_s2002.wav",
+  "line": "L10",
+  "take": 2,
+  "seed": 2002,
+  "dur_s": 8.599,
+  "asr": "This month a new law says new data centers must pay for their own grid upgrades. The costs already in your bill? Still there.",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 24,
+  "asr_words": 24,
+  "pauses_all_ge_018": [
+   {
+    "start": 1.072,
+    "end": 1.632,
+    "mid": 1.352,
+    "dur": 0.56,
+    "after_word": "month",
+    "class": "unpunctuated"
+   },
+   {
+    "start": 5.264,
+    "end": 5.776,
+    "mid": 5.52,
+    "dur": 0.512,
+    "after_word": "upgrades.",
+    "class": "sentence"
+   },
+   {
+    "start": 7.216,
+    "end": 7.712,
+    "mid": 7.464,
+    "dur": 0.496,
+    "after_word": "bill?",
+    "class": "sentence"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 1.072,
+    "end": 1.632,
+    "mid": 1.352,
+    "dur": 0.56,
+    "after_word": "month",
+    "class": "unpunctuated"
+   },
+   {
+    "start": 5.264,
+    "end": 5.776,
+    "mid": 5.52,
+    "dur": 0.512,
+    "after_word": "upgrades.",
+    "class": "sentence"
+   },
+   {
+    "start": 7.216,
+    "end": 7.712,
+    "mid": 7.464,
+    "dur": 0.496,
+    "after_word": "bill?",
+    "class": "sentence"
+   }
+  ],
+  "n_ge_018": 3,
+  "n_ge_025": 3,
+  "pause_rate_025_per_s": 0.349,
+  "pause_max_s": 0.56,
+  "n_unpunctuated_ge_025": 1,
+  "n_sentence_ge_025": 2,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L10_t3_s2003.wav",
+  "line": "L10",
+  "take": 3,
+  "seed": 2003,
+  "dur_s": 7.2,
+  "asr": "this month a new law says new data centers must pay for their own grid upgrades. The costs already in your bill? Still there.",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 24,
+  "asr_words": 24,
+  "pauses_all_ge_018": [
+   {
+    "start": 4.448,
+    "end": 4.72,
+    "mid": 4.584,
+    "dur": 0.272,
+    "after_word": "upgrades.",
+    "class": "sentence"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 4.448,
+    "end": 4.72,
+    "mid": 4.584,
+    "dur": 0.272,
+    "after_word": "upgrades.",
+    "class": "sentence"
+   }
+  ],
+  "n_ge_018": 1,
+  "n_ge_025": 1,
+  "pause_rate_025_per_s": 0.139,
+  "pause_max_s": 0.272,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 1,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L10_t4_s2004.wav",
+  "line": "L10",
+  "take": 4,
+  "seed": 2004,
+  "dur_s": 7.694,
+  "asr": "This month, a new law says new data centers must pay for their own grid upgrades. The costs already in your bill? Still there.",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 24,
+  "asr_words": 24,
+  "pauses_all_ge_018": [
+   {
+    "start": 0.56,
+    "end": 0.88,
+    "mid": 0.72,
+    "dur": 0.32,
+    "after_word": "month,",
+    "class": "comma"
+   },
+   {
+    "start": 4.4,
+    "end": 4.912,
+    "mid": 4.656,
+    "dur": 0.512,
+    "after_word": "upgrades.",
+    "class": "sentence"
+   },
+   {
+    "start": 6.592,
+    "end": 6.816,
+    "mid": 6.704,
+    "dur": 0.224,
+    "after_word": "bill?",
+    "class": "sentence"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 0.56,
+    "end": 0.88,
+    "mid": 0.72,
+    "dur": 0.32,
+    "after_word": "month,",
+    "class": "comma"
+   },
+   {
+    "start": 4.4,
+    "end": 4.912,
+    "mid": 4.656,
+    "dur": 0.512,
+    "after_word": "upgrades.",
+    "class": "sentence"
+   }
+  ],
+  "n_ge_018": 3,
+  "n_ge_025": 2,
+  "pause_rate_025_per_s": 0.26,
+  "pause_max_s": 0.512,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 1,
+  "n_comma_ge_025": 1
+ },
+ {
+  "file": "L11_t1_s2101.wav",
+  "line": "L11",
+  "take": 1,
+  "seed": 2101,
+  "dur_s": 6.24,
+  "asr": "AI isn't the only reason your bill is rising, but it's part of it now, and you're paying for it every month!",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 22,
+  "asr_words": 22,
+  "pauses_all_ge_018": [
+   {
+    "start": 2.672,
+    "end": 3.072,
+    "mid": 2.872,
+    "dur": 0.4,
+    "after_word": "rising,",
+    "class": "comma"
+   },
+   {
+    "start": 4.208,
+    "end": 4.48,
+    "mid": 4.344,
+    "dur": 0.272,
+    "after_word": "now,",
+    "class": "comma"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 2.672,
+    "end": 3.072,
+    "mid": 2.872,
+    "dur": 0.4,
+    "after_word": "rising,",
+    "class": "comma"
+   },
+   {
+    "start": 4.208,
+    "end": 4.48,
+    "mid": 4.344,
+    "dur": 0.272,
+    "after_word": "now,",
+    "class": "comma"
+   }
+  ],
+  "n_ge_018": 2,
+  "n_ge_025": 2,
+  "pause_rate_025_per_s": 0.321,
+  "pause_max_s": 0.4,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 2
+ },
+ {
+  "file": "L11_t2_s2102.wav",
+  "line": "L11",
+  "take": 2,
+  "seed": 2102,
+  "dur_s": 6.388,
+  "asr": "AI isn't the only reason your bill is rising, but it's part of it now, and you're paying for it every month.",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 22,
+  "asr_words": 22,
+  "pauses_all_ge_018": [
+   {
+    "start": 2.624,
+    "end": 3.152,
+    "mid": 2.888,
+    "dur": 0.528,
+    "after_word": "rising,",
+    "class": "comma"
+   },
+   {
+    "start": 4.24,
+    "end": 4.752,
+    "mid": 4.496,
+    "dur": 0.512,
+    "after_word": "now,",
+    "class": "comma"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 2.624,
+    "end": 3.152,
+    "mid": 2.888,
+    "dur": 0.528,
+    "after_word": "rising,",
+    "class": "comma"
+   },
+   {
+    "start": 4.24,
+    "end": 4.752,
+    "mid": 4.496,
+    "dur": 0.512,
+    "after_word": "now,",
+    "class": "comma"
+   }
+  ],
+  "n_ge_018": 2,
+  "n_ge_025": 2,
+  "pause_rate_025_per_s": 0.313,
+  "pause_max_s": 0.528,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 2
+ },
+ {
+  "file": "L11_t3_s2103.wav",
+  "line": "L11",
+  "take": 3,
+  "seed": 2103,
+  "dur_s": 6.4,
+  "asr": "AI isn't the only reason your bill is rising, but it's part of it now, and you're paying for it every month.",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 22,
+  "asr_words": 22,
+  "pauses_all_ge_018": [
+   {
+    "start": 2.544,
+    "end": 2.976,
+    "mid": 2.76,
+    "dur": 0.432,
+    "after_word": "rising,",
+    "class": "comma"
+   },
+   {
+    "start": 4.192,
+    "end": 4.56,
+    "mid": 4.376,
+    "dur": 0.368,
+    "after_word": "now,",
+    "class": "comma"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 2.544,
+    "end": 2.976,
+    "mid": 2.76,
+    "dur": 0.432,
+    "after_word": "rising,",
+    "class": "comma"
+   },
+   {
+    "start": 4.192,
+    "end": 4.56,
+    "mid": 4.376,
+    "dur": 0.368,
+    "after_word": "now,",
+    "class": "comma"
+   }
+  ],
+  "n_ge_018": 2,
+  "n_ge_025": 2,
+  "pause_rate_025_per_s": 0.312,
+  "pause_max_s": 0.432,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 2
+ },
+ {
+  "file": "L11_t4_s2104.wav",
+  "line": "L11",
+  "take": 4,
+  "seed": 2104,
+  "dur_s": 7.04,
+  "asr": "AI isn't the only reason your bill is rising, but it's part of it now, and you're paying for it every month.",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 22,
+  "asr_words": 22,
+  "pauses_all_ge_018": [
+   {
+    "start": 3.328,
+    "end": 3.552,
+    "mid": 3.44,
+    "dur": 0.224,
+    "after_word": "rising,",
+    "class": "comma"
+   }
+  ],
+  "pauses_ge_025": [],
+  "n_ge_018": 1,
+  "n_ge_025": 0,
+  "pause_rate_025_per_s": 0.0,
+  "pause_max_s": 0.224,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L1_t1_s1101.wav",
+  "line": "L1",
+  "take": 1,
+  "seed": 1101,
+  "dur_s": 3.84,
+  "asr": "Your power bill is going up. AI is part of why.",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 11,
+  "asr_words": 11,
+  "pauses_all_ge_018": [
+   {
+    "start": 1.568,
+    "end": 2.032,
+    "mid": 1.8,
+    "dur": 0.464,
+    "after_word": "up.",
+    "class": "sentence"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 1.568,
+    "end": 2.032,
+    "mid": 1.8,
+    "dur": 0.464,
+    "after_word": "up.",
+    "class": "sentence"
+   }
+  ],
+  "n_ge_018": 1,
+  "n_ge_025": 1,
+  "pause_rate_025_per_s": 0.26,
+  "pause_max_s": 0.464,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 1,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L1_t2_s1102.wav",
+  "line": "L1",
+  "take": 2,
+  "seed": 1102,
+  "dur_s": 3.68,
+  "asr": "Your power bill is going up. AI is part of why.",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 11,
+  "asr_words": 11,
+  "pauses_all_ge_018": [
+   {
+    "start": 1.616,
+    "end": 2.128,
+    "mid": 1.872,
+    "dur": 0.512,
+    "after_word": "up.",
+    "class": "sentence"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 1.616,
+    "end": 2.128,
+    "mid": 1.872,
+    "dur": 0.512,
+    "after_word": "up.",
+    "class": "sentence"
+   }
+  ],
+  "n_ge_018": 1,
+  "n_ge_025": 1,
+  "pause_rate_025_per_s": 0.272,
+  "pause_max_s": 0.512,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 1,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L1_t3_s1103.wav",
+  "line": "L1",
+  "take": 3,
+  "seed": 1103,
+  "dur_s": 3.837,
+  "asr": "Your power bill is going up. AI is part of why.",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 11,
+  "asr_words": 11,
+  "pauses_all_ge_018": [
+   {
+    "start": 1.824,
+    "end": 2.32,
+    "mid": 2.072,
+    "dur": 0.496,
+    "after_word": "up.",
+    "class": "sentence"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 1.824,
+    "end": 2.32,
+    "mid": 2.072,
+    "dur": 0.496,
+    "after_word": "up.",
+    "class": "sentence"
+   }
+  ],
+  "n_ge_018": 1,
+  "n_ge_025": 1,
+  "pause_rate_025_per_s": 0.261,
+  "pause_max_s": 0.496,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 1,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L2_t1_s1201.wav",
+  "line": "L2",
+  "take": 1,
+  "seed": 1201,
+  "dur_s": 4.8,
+  "asr": "AI runs in data centers, and data centers use an enormous amount of power.",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 14,
+  "asr_words": 14,
+  "pauses_all_ge_018": [
+   {
+    "start": 1.792,
+    "end": 2.064,
+    "mid": 1.928,
+    "dur": 0.272,
+    "after_word": "centers,",
+    "class": "comma"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 1.792,
+    "end": 2.064,
+    "mid": 1.928,
+    "dur": 0.272,
+    "after_word": "centers,",
+    "class": "comma"
+   }
+  ],
+  "n_ge_018": 1,
+  "n_ge_025": 1,
+  "pause_rate_025_per_s": 0.208,
+  "pause_max_s": 0.272,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 1
+ },
+ {
+  "file": "L2_t2_s1202.wav",
+  "line": "L2",
+  "take": 2,
+  "seed": 1202,
+  "dur_s": 4.48,
+  "asr": "AI runs in data centers, and data centers use an enormous amount of power.",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 14,
+  "asr_words": 14,
+  "pauses_all_ge_018": [],
+  "pauses_ge_025": [],
+  "n_ge_018": 0,
+  "n_ge_025": 0,
+  "pause_rate_025_per_s": 0.0,
+  "pause_max_s": 0.0,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L3_t1_s1301.wav",
+  "line": "L3",
+  "take": 1,
+  "seed": 1301,
+  "dur_s": 3.68,
+  "asr": "They pay for their power. So why does your bill go up?",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 12,
+  "asr_words": 12,
+  "pauses_all_ge_018": [
+   {
+    "start": 1.536,
+    "end": 2.032,
+    "mid": 1.784,
+    "dur": 0.496,
+    "after_word": "power.",
+    "class": "sentence"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 1.536,
+    "end": 2.032,
+    "mid": 1.784,
+    "dur": 0.496,
+    "after_word": "power.",
+    "class": "sentence"
+   }
+  ],
+  "n_ge_018": 1,
+  "n_ge_025": 1,
+  "pause_rate_025_per_s": 0.272,
+  "pause_max_s": 0.496,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 1,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L3_t2_s1302.wav",
+  "line": "L3",
+  "take": 2,
+  "seed": 1302,
+  "dur_s": 3.52,
+  "asr": "They pay for their power. So why does your bill go up?",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 12,
+  "asr_words": 12,
+  "pauses_all_ge_018": [
+   {
+    "start": 1.52,
+    "end": 1.968,
+    "mid": 1.744,
+    "dur": 0.448,
+    "after_word": "power.",
+    "class": "sentence"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 1.52,
+    "end": 1.968,
+    "mid": 1.744,
+    "dur": 0.448,
+    "after_word": "power.",
+    "class": "sentence"
+   }
+  ],
+  "n_ge_018": 1,
+  "n_ge_025": 1,
+  "pause_rate_025_per_s": 0.284,
+  "pause_max_s": 0.448,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 1,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L3_t3_s1303.wav",
+  "line": "L3",
+  "take": 3,
+  "seed": 1303,
+  "dur_s": 2.88,
+  "asr": "They pay for their power. So why does your bill go up?",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 12,
+  "asr_words": 12,
+  "pauses_all_ge_018": [
+   {
+    "start": 1.056,
+    "end": 1.328,
+    "mid": 1.192,
+    "dur": 0.272,
+    "after_word": "power.",
+    "class": "sentence"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 1.056,
+    "end": 1.328,
+    "mid": 1.192,
+    "dur": 0.272,
+    "after_word": "power.",
+    "class": "sentence"
+   }
+  ],
+  "n_ge_018": 1,
+  "n_ge_025": 1,
+  "pause_rate_025_per_s": 0.347,
+  "pause_max_s": 0.272,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 1,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L4_t1_s1401.wav",
+  "line": "L4",
+  "take": 1,
+  "seed": 1401,
+  "dur_s": 2.4,
+  "asr": "because the grid has to be ready for them all the time.",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 12,
+  "asr_words": 12,
+  "pauses_all_ge_018": [],
+  "pauses_ge_025": [],
+  "n_ge_018": 0,
+  "n_ge_025": 0,
+  "pause_rate_025_per_s": 0.0,
+  "pause_max_s": 0.0,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L4_t2_s1402.wav",
+  "line": "L4",
+  "take": 2,
+  "seed": 1402,
+  "dur_s": 3.36,
+  "asr": "Because the grid has to be ready for them all the time",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 12,
+  "asr_words": 12,
+  "pauses_all_ge_018": [],
+  "pauses_ge_025": [],
+  "n_ge_018": 0,
+  "n_ge_025": 0,
+  "pause_rate_025_per_s": 0.0,
+  "pause_max_s": 0.0,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L4_t3_s1403.wav",
+  "line": "L4",
+  "take": 3,
+  "seed": 1403,
+  "dur_s": 3.68,
+  "asr": "Because the grid has to be ready for them all the time.",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 12,
+  "asr_words": 12,
+  "pauses_all_ge_018": [],
+  "pauses_ge_025": [],
+  "n_ge_018": 0,
+  "n_ge_025": 0,
+  "pause_rate_025_per_s": 0.0,
+  "pause_max_s": 0.0,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L5_t1_s1501.wav",
+  "line": "L5",
+  "take": 1,
+  "seed": 1501,
+  "dur_s": 8.32,
+  "asr": "It pays power plants to sit ready and builds bigger lines. It spreads that cost across the grid, including your bill.",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 21,
+  "asr_words": 21,
+  "pauses_all_ge_018": [
+   {
+    "start": 2.208,
+    "end": 2.496,
+    "mid": 2.352,
+    "dur": 0.288,
+    "after_word": "ready",
+    "class": "unpunctuated"
+   },
+   {
+    "start": 4.064,
+    "end": 4.544,
+    "mid": 4.304,
+    "dur": 0.48,
+    "after_word": "lines.",
+    "class": "sentence"
+   },
+   {
+    "start": 6.544,
+    "end": 7.152,
+    "mid": 6.848,
+    "dur": 0.608,
+    "after_word": "grid,",
+    "class": "comma"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 2.208,
+    "end": 2.496,
+    "mid": 2.352,
+    "dur": 0.288,
+    "after_word": "ready",
+    "class": "unpunctuated"
+   },
+   {
+    "start": 4.064,
+    "end": 4.544,
+    "mid": 4.304,
+    "dur": 0.48,
+    "after_word": "lines.",
+    "class": "sentence"
+   },
+   {
+    "start": 6.544,
+    "end": 7.152,
+    "mid": 6.848,
+    "dur": 0.608,
+    "after_word": "grid,",
+    "class": "comma"
+   }
+  ],
+  "n_ge_018": 3,
+  "n_ge_025": 3,
+  "pause_rate_025_per_s": 0.361,
+  "pause_max_s": 0.608,
+  "n_unpunctuated_ge_025": 1,
+  "n_sentence_ge_025": 1,
+  "n_comma_ge_025": 1
+ },
+ {
+  "file": "L5_t2_s1502.wav",
+  "line": "L5",
+  "take": 2,
+  "seed": 1502,
+  "dur_s": 7.2,
+  "asr": "It pays power plants to sit ready and builds bigger lines. It spreads that cost across the grid, including your bill.",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 21,
+  "asr_words": 21,
+  "pauses_all_ge_018": [],
+  "pauses_ge_025": [],
+  "n_ge_018": 0,
+  "n_ge_025": 0,
+  "pause_rate_025_per_s": 0.0,
+  "pause_max_s": 0.0,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L5_t3_s1503.wav",
+  "line": "L5",
+  "take": 3,
+  "seed": 1503,
+  "dur_s": 7.68,
+  "asr": "It pays power plants to sit ready and builds bigger lines. It spreads that cost across the grid, including your bill.",
+  "asr_raw_sim": 1.0,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 21,
+  "asr_words": 21,
+  "pauses_all_ge_018": [
+   {
+    "start": 1.872,
+    "end": 2.16,
+    "mid": 2.016,
+    "dur": 0.288,
+    "after_word": "ready",
+    "class": "unpunctuated"
+   },
+   {
+    "start": 3.44,
+    "end": 3.84,
+    "mid": 3.64,
+    "dur": 0.4,
+    "after_word": "lines.",
+    "class": "sentence"
+   },
+   {
+    "start": 5.936,
+    "end": 6.176,
+    "mid": 6.056,
+    "dur": 0.24,
+    "after_word": "grid,",
+    "class": "comma"
+   },
+   {
+    "start": 6.208,
+    "end": 6.432,
+    "mid": 6.32,
+    "dur": 0.224,
+    "after_word": "grid,",
+    "class": "comma"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 1.872,
+    "end": 2.16,
+    "mid": 2.016,
+    "dur": 0.288,
+    "after_word": "ready",
+    "class": "unpunctuated"
+   },
+   {
+    "start": 3.44,
+    "end": 3.84,
+    "mid": 3.64,
+    "dur": 0.4,
+    "after_word": "lines.",
+    "class": "sentence"
+   }
+  ],
+  "n_ge_018": 4,
+  "n_ge_025": 2,
+  "pause_rate_025_per_s": 0.26,
+  "pause_max_s": 0.4,
+  "n_unpunctuated_ge_025": 1,
+  "n_sentence_ge_025": 1,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L6_t1_s1601.wav",
+  "line": "L6",
+  "take": 1,
+  "seed": 1601,
+  "dur_s": 6.4,
+  "asr": "America's largest grid is called PJM. It covers 13 states and Washington, D.C.",
+  "asr_raw_sim": 0.929,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 14,
+  "asr_words": 14,
+  "pauses_all_ge_018": [
+   {
+    "start": 2.848,
+    "end": 3.136,
+    "mid": 2.992,
+    "dur": 0.288,
+    "after_word": "PJM.",
+    "class": "sentence"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 2.848,
+    "end": 3.136,
+    "mid": 2.992,
+    "dur": 0.288,
+    "after_word": "PJM.",
+    "class": "sentence"
+   }
+  ],
+  "n_ge_018": 1,
+  "n_ge_025": 1,
+  "pause_rate_025_per_s": 0.156,
+  "pause_max_s": 0.288,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 1,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L6_t2_s1602.wav",
+  "line": "L6",
+  "take": 2,
+  "seed": 1602,
+  "dur_s": 6.4,
+  "asr": "America's largest grid is called PJM. It covers 13 states and Washington, D.C.",
+  "asr_raw_sim": 0.929,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 14,
+  "asr_words": 14,
+  "pauses_all_ge_018": [
+   {
+    "start": 2.944,
+    "end": 3.344,
+    "mid": 3.144,
+    "dur": 0.4,
+    "after_word": "PJM.",
+    "class": "sentence"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 2.944,
+    "end": 3.344,
+    "mid": 3.144,
+    "dur": 0.4,
+    "after_word": "PJM.",
+    "class": "sentence"
+   }
+  ],
+  "n_ge_018": 1,
+  "n_ge_025": 1,
+  "pause_rate_025_per_s": 0.156,
+  "pause_max_s": 0.4,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 1,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L7_t1_s1701.wav",
+  "line": "L7",
+  "take": 1,
+  "seed": 1701,
+  "dur_s": 7.04,
+  "asr": "In PJM, reserve power cost $29 a megawatt day for the year, starting June 2024.",
+  "asr_raw_sim": 0.765,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 19,
+  "asr_words": 15,
+  "pauses_all_ge_018": [
+   {
+    "start": 0.976,
+    "end": 1.168,
+    "mid": 1.072,
+    "dur": 0.192,
+    "after_word": "PJM,",
+    "class": "comma"
+   },
+   {
+    "start": 4.832,
+    "end": 5.04,
+    "mid": 4.936,
+    "dur": 0.208,
+    "after_word": "year,",
+    "class": "comma"
+   }
+  ],
+  "pauses_ge_025": [],
+  "n_ge_018": 2,
+  "n_ge_025": 0,
+  "pause_rate_025_per_s": 0.0,
+  "pause_max_s": 0.208,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L7_t2_s1702.wav",
+  "line": "L7",
+  "take": 2,
+  "seed": 1702,
+  "dur_s": 5.92,
+  "asr": "In PJM, reserve power cost $29 a megawatt day for the year, starting June 2024.",
+  "asr_raw_sim": 0.765,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 19,
+  "asr_words": 15,
+  "pauses_all_ge_018": [
+   {
+    "start": 0.656,
+    "end": 1.04,
+    "mid": 0.848,
+    "dur": 0.384,
+    "after_word": "PJM,",
+    "class": "comma"
+   },
+   {
+    "start": 3.888,
+    "end": 4.272,
+    "mid": 4.08,
+    "dur": 0.384,
+    "after_word": "year,",
+    "class": "comma"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 0.656,
+    "end": 1.04,
+    "mid": 0.848,
+    "dur": 0.384,
+    "after_word": "PJM,",
+    "class": "comma"
+   },
+   {
+    "start": 3.888,
+    "end": 4.272,
+    "mid": 4.08,
+    "dur": 0.384,
+    "after_word": "year,",
+    "class": "comma"
+   }
+  ],
+  "n_ge_018": 2,
+  "n_ge_025": 2,
+  "pause_rate_025_per_s": 0.338,
+  "pause_max_s": 0.384,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 2
+ },
+ {
+  "file": "L7_t3_s1703.wav",
+  "line": "L7",
+  "take": 3,
+  "seed": 1703,
+  "dur_s": 6.72,
+  "asr": "In PJM, reserve power cost $29 a megawatt day for the year starting June 2024.",
+  "asr_raw_sim": 0.765,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 19,
+  "asr_words": 15,
+  "pauses_all_ge_018": [],
+  "pauses_ge_025": [],
+  "n_ge_018": 0,
+  "n_ge_025": 0,
+  "pause_rate_025_per_s": 0.0,
+  "pause_max_s": 0.0,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L8_t1_s1801.wav",
+  "line": "L8",
+  "take": 1,
+  "seed": 1801,
+  "dur_s": 6.56,
+  "asr": "This week, the latest auction cleared at the cap, $337.83.",
+  "asr_raw_sim": 0.621,
+  "asr_nonnum_sim": 0.947,
+  "asr_ref_words": 18,
+  "asr_words": 11,
+  "pauses_all_ge_018": [
+   {
+    "start": 2.768,
+    "end": 3.2,
+    "mid": 2.984,
+    "dur": 0.432,
+    "after_word": "cap,",
+    "class": "comma"
+   },
+   {
+    "start": 5.008,
+    "end": 5.2,
+    "mid": 5.104,
+    "dur": 0.192,
+    "after_word": "$337",
+    "class": "unpunctuated"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 2.768,
+    "end": 3.2,
+    "mid": 2.984,
+    "dur": 0.432,
+    "after_word": "cap,",
+    "class": "comma"
+   }
+  ],
+  "n_ge_018": 2,
+  "n_ge_025": 1,
+  "pause_rate_025_per_s": 0.152,
+  "pause_max_s": 0.432,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 1
+ },
+ {
+  "file": "L8_t2_s1802.wav",
+  "line": "L8",
+  "take": 2,
+  "seed": 1802,
+  "dur_s": 6.72,
+  "asr": "This week, the latest auction cleared at the cap, $337.83.",
+  "asr_raw_sim": 0.621,
+  "asr_nonnum_sim": 0.947,
+  "asr_ref_words": 18,
+  "asr_words": 11,
+  "pauses_all_ge_018": [
+   {
+    "start": 0.848,
+    "end": 1.264,
+    "mid": 1.056,
+    "dur": 0.416,
+    "after_word": "week,",
+    "class": "comma"
+   },
+   {
+    "start": 3.2,
+    "end": 3.616,
+    "mid": 3.408,
+    "dur": 0.416,
+    "after_word": "cap,",
+    "class": "comma"
+   },
+   {
+    "start": 5.44,
+    "end": 5.68,
+    "mid": 5.56,
+    "dur": 0.24,
+    "after_word": "$337",
+    "class": "unpunctuated"
+   }
+  ],
+  "pauses_ge_025": [
+   {
+    "start": 0.848,
+    "end": 1.264,
+    "mid": 1.056,
+    "dur": 0.416,
+    "after_word": "week,",
+    "class": "comma"
+   },
+   {
+    "start": 3.2,
+    "end": 3.616,
+    "mid": 3.408,
+    "dur": 0.416,
+    "after_word": "cap,",
+    "class": "comma"
+   }
+  ],
+  "n_ge_018": 3,
+  "n_ge_025": 2,
+  "pause_rate_025_per_s": 0.298,
+  "pause_max_s": 0.416,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 2
+ },
+ {
+  "file": "L8_t3_s1803.wav",
+  "line": "L8",
+  "take": 3,
+  "seed": 1803,
+  "dur_s": 6.24,
+  "asr": "This week, the latest auction cleared at the cap, $337.83.",
+  "asr_raw_sim": 0.621,
+  "asr_nonnum_sim": 0.947,
+  "asr_ref_words": 18,
+  "asr_words": 11,
+  "pauses_all_ge_018": [
+   {
+    "start": 2.896,
+    "end": 3.088,
+    "mid": 2.992,
+    "dur": 0.192,
+    "after_word": "cap,",
+    "class": "comma"
+   }
+  ],
+  "pauses_ge_025": [],
+  "n_ge_018": 1,
+  "n_ge_025": 0,
+  "pause_rate_025_per_s": 0.0,
+  "pause_max_s": 0.192,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L9_t1_s1901.wav",
+  "line": "L9",
+  "take": 1,
+  "seed": 1901,
+  "dur_s": 8.64,
+  "asr": "PJM's Independent Monitor estimates data centers added $29 billion to capacity costs across four earlier auctions.",
+  "asr_raw_sim": 0.882,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 18,
+  "asr_words": 16,
+  "pauses_all_ge_018": [],
+  "pauses_ge_025": [],
+  "n_ge_018": 0,
+  "n_ge_025": 0,
+  "pause_rate_025_per_s": 0.0,
+  "pause_max_s": 0.0,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L9_t2_s1902.wav",
+  "line": "L9",
+  "take": 2,
+  "seed": 1902,
+  "dur_s": 8.8,
+  "asr": "PJM's independent monitor estimates data centers added 29 billion dollars to capacity costs across four earlier auctions.",
+  "asr_raw_sim": 0.914,
+  "asr_nonnum_sim": 1.0,
+  "asr_ref_words": 18,
+  "asr_words": 17,
+  "pauses_all_ge_018": [],
+  "pauses_ge_025": [],
+  "n_ge_018": 0,
+  "n_ge_025": 0,
+  "pause_rate_025_per_s": 0.0,
+  "pause_max_s": 0.0,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 0
+ },
+ {
+  "file": "L9_t3_s1903.wav",
+  "line": "L9",
+  "take": 3,
+  "seed": 1903,
+  "dur_s": 7.04,
+  "asr": "3DJM's independent monitor estimates data centers added 29 billion dollars to capacity costs across four earlier auctions",
+  "asr_raw_sim": 0.857,
+  "asr_nonnum_sim": 0.96,
+  "asr_ref_words": 18,
+  "asr_words": 17,
+  "pauses_all_ge_018": [],
+  "pauses_ge_025": [],
+  "n_ge_018": 0,
+  "n_ge_025": 0,
+  "pause_rate_025_per_s": 0.0,
+  "pause_max_s": 0.0,
+  "n_unpunctuated_ge_025": 0,
+  "n_sentence_ge_025": 0,
+  "n_comma_ge_025": 0
+ }
+]

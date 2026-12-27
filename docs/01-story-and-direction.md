@@ -1,5 +1,7 @@
 # 01 — Story and direction
 
+> **2026-12-25 reference-study update.** For a 35-45 s Short that clones the measured 2026 Zack D. Films format, the dated section at the end of this file supersedes earlier hook, length and structure notes wherever they conflict. Canonical operating summary: [`09-zack-format-bible.md`](09-zack-format-bible.md). Full spec, script draft and gates: [`research/2026-12-24-reference-study/05-synthesis-film003-rebuild-spec.md`](../research/2026-12-24-reference-study/05-synthesis-film003-rebuild-spec.md). The earlier sections remain useful for longer 70-90 s films and Film 002.
+
 ## The shape of a 70–90 s film
 
 | Beat | Time | Job | Test |
@@ -87,3 +89,91 @@ What travels in Dec 2026: personal stakes or a hidden system behind daily life (
 6. Fix order: wrong/missing first, then readability, then timing, then detail.
 
 Full checklist: `docs/08-research-and-visual-anti-slop.md`.
+
+---
+
+## Director's pass (24 Dec 2026)
+
+Source: `research/2026-12-24-cinema-grade/03-directing-and-film-craft.md`. The biggest gap in code-made films is not models or textures; it is **direction as interpretation**: a point of view, a dramatic question and a controlled gap between what the audience knows, what the character wants and what the image shows. Run `skills/director-pass/SKILL.md` after the beat sheet, after the animatic and on the stills.
+
+### The questions a director asks
+
+- **Whose scene is this, and what do they want?** No want, no scene.
+- **What does the audience know that the character doesn't?** Suspense lives in that gap (Hitchcock's bomb under the table). Withholding is a plan, not an accident.
+- **What is withheld, and when is it paid off?** Every beat either plants or pays off.
+- **What is different at the end of the scene?** Write the value change: safe to exposed, mystery to understanding, doubt to trust. If nothing changes, the scene is a slide.
+- **Does the voice say something the image does not?** Ban narration that repeats the picture.
+
+### Scene contract (fill before shot code)
+
+| Block | Whose scene | Want | Obstacle | Audience knows / character doesn't | What turns | Value before -> after |
+|---|---|---|---|---|---|---|
+
+### POV, lens and blocking
+
+- Camera height and focal length belong to the scene's point of view: a child's eye sits low and slightly wide; a watched or powerful subject sits high and compressed on a long lens; an overwhelmed character gets a wide with deep focus. Declare the focal length per shot.
+- **Three frames per beat:** wide (where), POV (what they see), detail (what it means). Not every beat needs all three; know what they are.
+- Move the camera only when a want or reveal motivates it. Otherwise cut, or let the subject move in frame.
+- Objects and characters have eyelines and screen direction. Keep the 180-degree line unless disorientation is deliberate and paid off.
+- At least two depth planes (foreground / midground / background) in every frame.
+
+### Key / fill / colour script
+
+- For each act write the key source and direction (motivated: window, screen, sun, fire, practical), fill level, rim, shadow shape and what changes at the turn.
+- **Colour script:** 2-3 palette states tied to meaning (Film 002: warm kitchen -> cold teal micro world). The shift lands on the turn.
+- A light change lands on the key word or the cut. One accent colour at a time.
+
+### Artifact pass
+
+Pick **5-7 key objects**. Give each provenance, wear/repair (chip, tape, scratch, stain, dust) and one state change that carries a turn. Procedural wear: noise-driven roughness, edge wear, dust, fingerprints, slight asymmetry. Hero objects are lit 3D, never pristine defaults or flat clip art.
+
+### Edit tests
+
+- **Cut on emotion and eye-trace** (Murch: emotion ~51%, story ~23%, rhythm, eye-trace, spatial continuity), not on continuity alone.
+- **Kuleshov pair:** play the key shot against two different neighbours; if the meaning does not change, the shot is weak.
+- **2x cut:** cut a half-length version; whatever still reads is redundant. Record what was lost.
+- **Question / answer:** the next shot answers the question the previous one raised. A new question is allowed only if the old one stays open on purpose.
+
+### Test screening
+
+5-8 outside viewers at animatic or early-shot stage, no explanation before viewing. Ask: what happens next? what did X want? where did you lose interest or get confused? what was the film about in one sentence? what do you remember a day later? Record answers verbatim; fix the most common confusion first.
+
+### Worked film 002 angle (The Five-Second Rule)
+
+Controlling idea: *a rule that feels like hygiene is really a bet on time, and the timer loses.* Whose scene: the viewer's kitchen (cold open, the toast slips) then the floor's point of view (macro, cross-section). Value change: confidence ("five seconds is safe") -> exposure (bacteria transfer in under a second) -> cold clarity ("Bacteria don't count."). The toast, the timer and the droplet are the artifacts; the timer shatters as the state change.
+
+---
+
+## 2026-12-25 reference-study update: measured spoken format
+
+Sources: `research/2026-12-24-reference-study/` studies 01, 02, 04, 05 and audit round 3; summary in [`09-zack-format-bible.md`](09-zack-format-bible.md). Measured `[measured]` unless tagged `[proposal]` or `[interpretation]`. This is the current 2026 format; older "question hook", "short choppy sentences", "sparse narration" and fixed "But at ~10 s" notes do not describe it.
+
+### Opening
+
+- **Cold open in the world at 0.00 s.** Speech starts at 0.00 s in 54/55 narrated clips; no host, no logo or title card. 37/55 (67.3%) open on a statement or action; question openers are 1/55 (1.8%). First sentence resolves at median 5.70 s all-era and 6.39 s in 2026; it is a full concrete sentence, not a slogan.
+- **Frame 0 is the problem already moving** (for Film 003: the bill with its rising line) with a caption by 0.10 s `[proposal from 07]`.
+- "Have you ever wondered", "Imagine" and abstract topic openers are out. A real body question is allowed later (0 or 1 in the film), never as the opening, and it should fall at the end.
+
+### Turns and sentence shape
+
+- Core turns are sentence-initial But, So, Then, Now, You see, Well or Because. Any core turn appears in 41/55 (74.5%), first at median 9.58 s (24.8% runtime); sentence-initial But only 26/55 (47.3%), first at 15.36 s (38.5%); 14/55 have none. 2026 uses 2.38 core turns per clip, 37.7% of sentences; longest turn-free run median 2.
+- **Do not script "But at ~10 s".** Spread 3 to 4 core turns through the runtime; first by 8 s, last at 65% runtime or later, longest turn-free run 3 or fewer (target 2) `[proposal; 05 §4.8]`.
+- **2026 sentences are longer than old Film 003's:** mean 16.7, median 16.0 words, 26.5% over 20 words; short beats are brief. Do not write uniformly choppy lines. House target for a 45 s clone: 10 to 12 sentences, mean 10 to 14 words, at least 3 carriers of 15 or more words, at least 2 short beats of 8 or fewer, final sentence 16 to 22 words `[proposal; 05]`.
+- **Concrete actors do the work.** One fact per sentence, comma-linked clause chains (median 1 comma; 0 semicolons/colons in 381 sentences), pronoun carry-over, no first-person narrator. "You/your" is optional in the reference (26/55 never use it) but carry 3 to 5 tokens through hook/question/sting/landing for Film 003 `[proposal]`.
+- **Numbers are yardsticks.** 60 digit sentences split 51 one / 8 two / 1 three; one numeric idea per sentence; exact figures, units, dates and scope live as large in-world graphics; no invented comparison. Name a new term in the same breath and explain what it does; at most 1 new core concept per sentence `[proposal; 05]`.
+- **Old Film 003 failure was a written-voice block, not the hook:** 85 words (45.9% of the script) in six consecutive sentences s10 to s15, with 0 "you", 0 turns, 0 contractions, 7 number expressions and 8 undefined market terms; a 12-sentence turn-free stretch s7 to s18. Fix with concrete actors (grid, PJM, auction, monitor, law, bill), turns, glossed terms and on-screen numbers, never policy-brief register.
+
+### Ending
+
+- Final sentence starts at median 80.8% runtime, median 19 words; 17/55 open on a core turn word (27 with And/Until, 33 with any connective); about 25 to 29/55 echo sentence 1; 14/55 contain a number; 1/55 is a question. Tail after the last word median 0.56 s.
+- **End on image + final caption and stop.** 0/55 CTA; no closing logo or end card in 25/25 2026 last tiles. Last caption clears 0.33 to 0.80 s before the end in 8/12 frame-level clips and holds in 4/12: pick clear or hold and record it as a house choice `[proposal]`. No serif end line; brand as in-world prop; credit in description.
+- For Film 003: final 21-word sentence starts about 83.5% runtime, calls back to bill/rising/paying, 0.6 s tail `[proposal; 05]`.
+
+### Veritasium borrows (explanation craft only)
+
+Source: study 04 (`30` videos, first 150 s). Borrow: open on a concrete thing/event (27/30 statements, 2 questions); label -> myth -> open question within about 10 s; one role sentence that puts the viewer inside the mechanism; expectation then a short "but/except" break; 2 to 4 physicalized numbers each on a visible anchor; withhold for one concrete beat then pay off short; mix short punches with a 22 to 28-word carrier; plain "so" signposts; one honest hedge and one aside; 2 or 3 placed silences of 0.4 to 0.7 s (not Ver's slow rate); replacement picture and end on the viewer's stake. Do not borrow long-form silent openings, multi-minute withholding, host "I"/field trips, interview openings, sponsors, low-motion lock-offs, cut count, hedge density, missing on-screen text or an unpaid promise. Full list: [`09-zack-format-bible.md`](09-zack-format-bible.md) §6.
+
+### Where to go next
+
+- Operating summary: [`09-zack-format-bible.md`](09-zack-format-bible.md).
+- Film 003 rebuild spec (134-token draft, claim guards, timing, gates): [`research/2026-12-24-reference-study/05-synthesis-film003-rebuild-spec.md`](../research/2026-12-24-reference-study/05-synthesis-film003-rebuild-spec.md); method and caveats: [`00-README.md`](../research/2026-12-24-reference-study/00-README.md).

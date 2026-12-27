@@ -1,0 +1,315 @@
+{
+ "zack": {
+  "n": 56,
+  "duration_s": {
+   "median": 34.67,
+   "p10": 27.01,
+   "p90": 52.52
+  },
+  "words": {
+   "median": 97.5,
+   "p10": 73.5,
+   "p90": 147.5
+  },
+  "wps": {
+   "median": 2.81,
+   "p10": 2.46,
+   "p90": 3.37
+  },
+  "avg_sentence_words": {
+   "median": 15.6,
+   "p10": 11.6,
+   "p90": 21.4
+  },
+  "flesch_kincaid_grade": {
+   "median": 7.2,
+   "p10": 4.5,
+   "p90": 9.9
+  },
+  "f0_median_hz": {
+   "median": 149.6,
+   "p10": 102.9,
+   "p90": 192.0
+  },
+  "f0_range_st": {
+   "median": 14.97,
+   "p10": 8.28,
+   "p90": 18.35
+  },
+  "f0_std_st": {
+   "median": 5.7,
+   "p10": 4.2,
+   "p90": 7.1
+  },
+  "rms_dynamic_db": {
+   "median": 13.4,
+   "p10": 11.4,
+   "p90": 16.5
+  },
+  "pause_rate_per_s": {
+   "median": 0.254,
+   "p10": 0.15,
+   "p90": 0.387
+  },
+  "cuts_per_min": {
+   "median": 6.6,
+   "p10": 3.1,
+   "p90": 11.0
+  },
+  "median_shot_s": {
+   "median": 5.5,
+   "p10": 3.12,
+   "p90": 12.07
+  },
+  "motion_mean_px": {
+   "median": 4.51,
+   "p10": 1.71,
+   "p90": 5.81
+  },
+  "brightness": {
+   "median": 106.2,
+   "p10": 74.4,
+   "p90": 156.4
+  },
+  "contrast": {
+   "median": 47.7,
+   "p10": 40.6,
+   "p90": 54.1
+  },
+  "saturation": {
+   "median": 92.8,
+   "p10": 60.8,
+   "p90": 139.2
+  },
+  "colorfulness": {
+   "median": 46.2,
+   "p10": 27.3,
+   "p90": 86.3
+  },
+  "warmcool": {
+   "median": -0.002,
+   "p10": -0.462,
+   "p90": 0.381
+  },
+  "edge_density": {
+   "median": 0.0839,
+   "p10": 0.0563,
+   "p90": 0.1119
+  },
+  "openers": {
+   "statement": {
+    "n": 38,
+    "pct": 67.9,
+    "median_views": 10180694.0
+   },
+   "if": {
+    "n": 6,
+    "pct": 10.7,
+    "median_views": 13785733.0
+   },
+   "you": {
+    "n": 4,
+    "pct": 7.1,
+    "median_views": 4057178.0
+   },
+   "have_you_ever": {
+    "n": 3,
+    "pct": 5.4,
+    "median_views": 27889348.0
+   },
+   "when": {
+    "n": 3,
+    "pct": 5.4,
+    "median_views": 9006871.0
+   },
+   "question_word": {
+    "n": 1,
+    "pct": 1.8,
+    "median_views": 33152929.0
+   },
+   "imagine": {
+    "n": 1,
+    "pct": 1.8,
+    "median_views": 5847392.0
+   }
+  },
+  "correlations_with_views": {
+   "f0_range_st": {
+    "rho": -0.382,
+    "p": 0.0037,
+    "n": 56
+   },
+   "motion_mean_px": {
+    "rho": -0.318,
+    "p": 0.0168,
+    "n": 56
+   },
+   "cuts_per_min": {
+    "rho": 0.304,
+    "p": 0.0226,
+    "n": 56
+   },
+   "avg_sentence_words": {
+    "rho": -0.278,
+    "p": 0.0379,
+    "n": 56
+   },
+   "contrast": {
+    "rho": -0.217,
+    "p": 0.1075,
+    "n": 56
+   },
+   "duration_s": {
+    "rho": -0.196,
+    "p": 0.1482,
+    "n": 56
+   },
+   "words": {
+    "rho": -0.173,
+    "p": 0.2027,
+    "n": 56
+   },
+   "f0_median_hz": {
+    "rho": -0.115,
+    "p": 0.3968,
+    "n": 56
+   },
+   "wps": {
+    "rho": -0.051,
+    "p": 0.7065,
+    "n": 56
+   },
+   "colorfulness": {
+    "rho": -0.034,
+    "p": 0.8008,
+    "n": 56
+   },
+   "brightness": {
+    "rho": -0.013,
+    "p": 0.9227,
+    "n": 56
+   }
+  }
+ },
+ "ver": {
+  "n": 30,
+  "duration_s": {
+   "median": 150.0,
+   "p10": 150.0,
+   "p90": 150.0
+  },
+  "words": {
+   "median": 402.0,
+   "p10": 335.9,
+   "p90": 458.4
+  },
+  "wps": {
+   "median": 2.71,
+   "p10": 2.34,
+   "p90": 3.11
+  },
+  "avg_sentence_words": {
+   "median": 15.6,
+   "p10": 10.3,
+   "p90": 22.3
+  },
+  "flesch_kincaid_grade": {
+   "median": 7.0,
+   "p10": 5.5,
+   "p90": 9.2
+  },
+  "f0_median_hz": {
+   "median": 132.7,
+   "p10": 118.4,
+   "p90": 155.7
+  },
+  "f0_range_st": {
+   "median": 16.65,
+   "p10": 11.09,
+   "p90": 19.62
+  },
+  "f0_std_st": {
+   "median": 5.82,
+   "p10": 4.75,
+   "p90": 7.32
+  },
+  "rms_dynamic_db": {
+   "median": 19.9,
+   "p10": 15.8,
+   "p90": 22.9
+  },
+  "pause_rate_per_s": {
+   "median": 0.374,
+   "p10": 0.236,
+   "p90": 0.465
+  },
+  "cuts_per_min": {
+   "median": 7.6,
+   "p10": 5.5,
+   "p90": 10.1
+  },
+  "median_shot_s": {
+   "median": 4.75,
+   "p10": 2.75,
+   "p90": 7.01
+  },
+  "motion_mean_px": {
+   "median": 1.27,
+   "p10": 0.67,
+   "p90": 2.46
+  },
+  "brightness": {
+   "median": 85.7,
+   "p10": 55.4,
+   "p90": 118.6
+  },
+  "contrast": {
+   "median": 48.5,
+   "p10": 34.0,
+   "p90": 58.5
+  },
+  "saturation": {
+   "median": 75.7,
+   "p10": 55.1,
+   "p90": 124.4
+  },
+  "colorfulness": {
+   "median": 32.2,
+   "p10": 21.4,
+   "p90": 42.4
+  },
+  "warmcool": {
+   "median": 0.107,
+   "p10": -0.398,
+   "p90": 0.336
+  },
+  "edge_density": {
+   "median": 0.1274,
+   "p10": 0.088,
+   "p90": 0.1765
+  },
+  "openers": {
+   "statement": {
+    "n": 27,
+    "pct": 90.0,
+    "median_views": 9815972.0
+   },
+   "you": {
+    "n": 1,
+    "pct": 3.3,
+    "median_views": 39054621.0
+   },
+   "imagine": {
+    "n": 1,
+    "pct": 3.3,
+    "median_views": 38665972.0
+   },
+   "question_word": {
+    "n": 1,
+    "pct": 3.3,
+    "median_views": 38510453.0
+   }
+  },
+  "correlations_with_views": {}
+ }
+}

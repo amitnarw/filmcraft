@@ -1,0 +1,60 @@
+{
+ "zack": {
+  "n": 56,
+  "years": {
+   "2022": 15,
+   "2023": 3,
+   "2024": 7,
+   "2025": 6,
+   "2026": 25
+  },
+  "missing": [],
+  "issues": [
+   [
+    "fRB508Qj3eQ",
+    "suspicious f0 65.0 Hz (possible non-speech)"
+   ],
+   [
+    "fRB508Qj3eQ",
+    "very few words (5)"
+   ]
+  ],
+  "contact_sheets": 87
+ },
+ "ver": {
+  "n": 30,
+  "years": {
+   "2011": 2,
+   "2012": 5,
+   "2013": 4,
+   "2019": 3,
+   "2020": 1,
+   "2021": 3,
+   "2022": 2,
+   "2024": 2,
+   "2026": 7
+  },
+  "missing": [],
+  "issues": [
+   [
+    "KfODG5REyss",
+    "missing view_count"
+   ],
+   [
+    "KfODG5REyss",
+    "missing title"
+   ]
+  ],
+  "contact_sheets": 87
+ },
+ "notes": [
+  "ver-01.md",
+  "ver-02.md",
+  "ver-03.md",
+  "zack-01.md",
+  "zack-02.md",
+  "zack-03.md",
+  "zack-04.md",
+  "zack-05.md"
+ ]
+}

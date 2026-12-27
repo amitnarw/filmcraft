@@ -1,0 +1,2590 @@
+{
+ "target_bands_2026": {
+  "f0_median_hz": {
+   "p10": 125.91,
+   "median": 154.2,
+   "p90": 175.35,
+   "n": 24
+  },
+  "f0_range_st": {
+   "p10": 13.82,
+   "median": 15.57,
+   "p90": 18.401,
+   "n": 24
+  },
+  "f0_std_st": {
+   "p10": 5.399,
+   "median": 5.955,
+   "p90": 6.977,
+   "n": 24
+  },
+  "wps": {
+   "p10": 2.666,
+   "median": 2.845,
+   "p90": 3.096,
+   "n": 24
+  },
+  "rms_dynamic_db": {
+   "p10": 12.59,
+   "median": 14.2,
+   "p90": 16.47,
+   "n": 24
+  },
+  "pause_rate_p25_per_s": {
+   "p10": 0.188,
+   "median": 0.261,
+   "p90": 0.311,
+   "n": 24
+  },
+  "pause_max_s": {
+   "p10": 0.44,
+   "median": 0.57,
+   "p90": 0.722,
+   "n": 24
+  },
+  "speech_density": {
+   "p10": 0.977,
+   "median": 0.984,
+   "p90": 0.988,
+   "n": 24
+  },
+  "avg_word_dur_s": {
+   "p10": 0.323,
+   "median": 0.351,
+   "p90": 0.375,
+   "n": 24
+  },
+  "avg_sentence_words": {
+   "p10": 13.49,
+   "median": 16.15,
+   "p90": 22.69,
+   "n": 24
+  }
+ },
+ "matched_sentence_bands_2026": {
+  "f0_range_st": {
+   "n": 103,
+   "p10": 7.83,
+   "median": 12.62,
+   "p90": 16.11
+  },
+  "f0_std_st": {
+   "n": 103,
+   "p10": 3.8,
+   "median": 5.19,
+   "p90": 6.28
+  },
+  "f0_median_hz": {
+   "n": 103,
+   "p10": 121.58,
+   "median": 149.3,
+   "p90": 200.16
+  },
+  "dur_s": {
+   "n": 103,
+   "p10": 4.4,
+   "median": 6.08,
+   "p90": 8.94
+  }
+ },
+ "matched_sentences": [
+  {
+   "id": "2n5x7gSqNYE",
+   "sent_idx": 0,
+   "dur_s": 6.16,
+   "n_words": 18,
+   "f0_median_hz": 159.2,
+   "f0_range_st": 14.19,
+   "f0_std_st": 5.49
+  },
+  {
+   "id": "2n5x7gSqNYE",
+   "sent_idx": 1,
+   "dur_s": 5.14,
+   "n_words": 15,
+   "f0_median_hz": 121.3,
+   "f0_range_st": 7.57,
+   "f0_std_st": 3.04
+  },
+  {
+   "id": "2n5x7gSqNYE",
+   "sent_idx": 2,
+   "dur_s": 6.04,
+   "n_words": 20,
+   "f0_median_hz": 163.8,
+   "f0_range_st": 12.6,
+   "f0_std_st": 5.44
+  },
+  {
+   "id": "2n5x7gSqNYE",
+   "sent_idx": 3,
+   "dur_s": 6.18,
+   "n_words": 21,
+   "f0_median_hz": 183.3,
+   "f0_range_st": 14.92,
+   "f0_std_st": 5.97
+  },
+  {
+   "id": "2n5x7gSqNYE",
+   "sent_idx": 4,
+   "dur_s": 8.28,
+   "n_words": 23,
+   "f0_median_hz": 198.2,
+   "f0_range_st": 13.68,
+   "f0_std_st": 5.23
+  },
+  {
+   "id": "5hmhXdPHfW8",
+   "sent_idx": 1,
+   "dur_s": 7.6,
+   "n_words": 23,
+   "f0_median_hz": 111.3,
+   "f0_range_st": 7.87,
+   "f0_std_st": 4.13
+  },
+  {
+   "id": "5hmhXdPHfW8",
+   "sent_idx": 4,
+   "dur_s": 5.72,
+   "n_words": 19,
+   "f0_median_hz": 135.6,
+   "f0_range_st": 13.58,
+   "f0_std_st": 5.04
+  },
+  {
+   "id": "5hmhXdPHfW8",
+   "sent_idx": 6,
+   "dur_s": 7.64,
+   "n_words": 23,
+   "f0_median_hz": 237.0,
+   "f0_range_st": 3.9,
+   "f0_std_st": 1.94
+  },
+  {
+   "id": "68QZgeWnMYo",
+   "sent_idx": 0,
+   "dur_s": 6.36,
+   "n_words": 21,
+   "f0_median_hz": 140.9,
+   "f0_range_st": 15.02,
+   "f0_std_st": 5.33
+  },
+  {
+   "id": "68QZgeWnMYo",
+   "sent_idx": 1,
+   "dur_s": 4.46,
+   "n_words": 18,
+   "f0_median_hz": 123.4,
+   "f0_range_st": 5.73,
+   "f0_std_st": 5.0
+  },
+  {
+   "id": "68QZgeWnMYo",
+   "sent_idx": 2,
+   "dur_s": 6.42,
+   "n_words": 25,
+   "f0_median_hz": 126.8,
+   "f0_range_st": 16.96,
+   "f0_std_st": 6.32
+  },
+  {
+   "id": "68QZgeWnMYo",
+   "sent_idx": 3,
+   "dur_s": 5.54,
+   "n_words": 16,
+   "f0_median_hz": 130.4,
+   "f0_range_st": 12.17,
+   "f0_std_st": 5.06
+  },
+  {
+   "id": "68QZgeWnMYo",
+   "sent_idx": 4,
+   "dur_s": 6.8,
+   "n_words": 25,
+   "f0_median_hz": 148.5,
+   "f0_range_st": 14.92,
+   "f0_std_st": 6.01
+  },
+  {
+   "id": "8H_kI3jisUc",
+   "sent_idx": 0,
+   "dur_s": 5.7,
+   "n_words": 16,
+   "f0_median_hz": 200.5,
+   "f0_range_st": 13.03,
+   "f0_std_st": 5.7
+  },
+  {
+   "id": "8H_kI3jisUc",
+   "sent_idx": 1,
+   "dur_s": 4.42,
+   "n_words": 12,
+   "f0_median_hz": 179.6,
+   "f0_range_st": 13.17,
+   "f0_std_st": 5.17
+  },
+  {
+   "id": "8H_kI3jisUc",
+   "sent_idx": 4,
+   "dur_s": 8.78,
+   "n_words": 26,
+   "f0_median_hz": 143.5,
+   "f0_range_st": 9.57,
+   "f0_std_st": 4.81
+  },
+  {
+   "id": "8H_kI3jisUc",
+   "sent_idx": 5,
+   "dur_s": 6.0,
+   "n_words": 17,
+   "f0_median_hz": 180.7,
+   "f0_range_st": 11.7,
+   "f0_std_st": 4.71
+  },
+  {
+   "id": "8H_kI3jisUc",
+   "sent_idx": 7,
+   "dur_s": 6.68,
+   "n_words": 18,
+   "f0_median_hz": 156.4,
+   "f0_range_st": 13.46,
+   "f0_std_st": 4.85
+  },
+  {
+   "id": "8H_kI3jisUc",
+   "sent_idx": 8,
+   "dur_s": 6.06,
+   "n_words": 18,
+   "f0_median_hz": 137.7,
+   "f0_range_st": 12.08,
+   "f0_std_st": 4.71
+  },
+  {
+   "id": "aMG9oMNiRXg",
+   "sent_idx": 0,
+   "dur_s": 7.86,
+   "n_words": 20,
+   "f0_median_hz": 214.9,
+   "f0_range_st": 16.24,
+   "f0_std_st": 6.66
+  },
+  {
+   "id": "aMG9oMNiRXg",
+   "sent_idx": 2,
+   "dur_s": 5.04,
+   "n_words": 16,
+   "f0_median_hz": 179.6,
+   "f0_range_st": 12.54,
+   "f0_std_st": 4.57
+  },
+  {
+   "id": "aMG9oMNiRXg",
+   "sent_idx": 3,
+   "dur_s": 3.92,
+   "n_words": 12,
+   "f0_median_hz": 179.6,
+   "f0_range_st": 12.98,
+   "f0_std_st": 4.51
+  },
+  {
+   "id": "aMG9oMNiRXg",
+   "sent_idx": 5,
+   "dur_s": 6.36,
+   "n_words": 26,
+   "f0_median_hz": 169.1,
+   "f0_range_st": 14.62,
+   "f0_std_st": 5.73
+  },
+  {
+   "id": "aqI-PuWGJi0",
+   "sent_idx": 0,
+   "dur_s": 5.94,
+   "n_words": 21,
+   "f0_median_hz": 177.6,
+   "f0_range_st": 17.15,
+   "f0_std_st": 6.77
+  },
+  {
+   "id": "aqI-PuWGJi0",
+   "sent_idx": 1,
+   "dur_s": 9.18,
+   "n_words": 31,
+   "f0_median_hz": 148.5,
+   "f0_range_st": 14.78,
+   "f0_std_st": 5.57
+  },
+  {
+   "id": "aqI-PuWGJi0",
+   "sent_idx": 3,
+   "dur_s": 14.1,
+   "n_words": 40,
+   "f0_median_hz": 161.9,
+   "f0_range_st": 14.65,
+   "f0_std_st": 5.57
+  },
+  {
+   "id": "bxVmMexAjII",
+   "sent_idx": 0,
+   "dur_s": 6.42,
+   "n_words": 17,
+   "f0_median_hz": 176.6,
+   "f0_range_st": 14.18,
+   "f0_std_st": 5.41
+  },
+  {
+   "id": "bxVmMexAjII",
+   "sent_idx": 1,
+   "dur_s": 3.92,
+   "n_words": 11,
+   "f0_median_hz": 201.6,
+   "f0_range_st": 7.68,
+   "f0_std_st": 3.59
+  },
+  {
+   "id": "bxVmMexAjII",
+   "sent_idx": 4,
+   "dur_s": 5.3,
+   "n_words": 14,
+   "f0_median_hz": 136.2,
+   "f0_range_st": 12.62,
+   "f0_std_st": 5.81
+  },
+  {
+   "id": "bxVmMexAjII",
+   "sent_idx": 5,
+   "dur_s": 9.0,
+   "n_words": 28,
+   "f0_median_hz": 162.8,
+   "f0_range_st": 11.97,
+   "f0_std_st": 4.44
+  },
+  {
+   "id": "bxVmMexAjII",
+   "sent_idx": 6,
+   "dur_s": 6.36,
+   "n_words": 21,
+   "f0_median_hz": 135.8,
+   "f0_range_st": 12.14,
+   "f0_std_st": 5.02
+  },
+  {
+   "id": "bxVmMexAjII",
+   "sent_idx": 7,
+   "dur_s": 7.22,
+   "n_words": 17,
+   "f0_median_hz": 155.5,
+   "f0_range_st": 10.11,
+   "f0_std_st": 4.81
+  },
+  {
+   "id": "bxVmMexAjII",
+   "sent_idx": 8,
+   "dur_s": 4.6,
+   "n_words": 14,
+   "f0_median_hz": 138.5,
+   "f0_range_st": 14.29,
+   "f0_std_st": 6.21
+  },
+  {
+   "id": "E3eEJiceNrY",
+   "sent_idx": 0,
+   "dur_s": 7.18,
+   "n_words": 21,
+   "f0_median_hz": 167.6,
+   "f0_range_st": 8.68,
+   "f0_std_st": 4.73
+  },
+  {
+   "id": "E3eEJiceNrY",
+   "sent_idx": 1,
+   "dur_s": 8.7,
+   "n_words": 24,
+   "f0_median_hz": 144.2,
+   "f0_range_st": 15.06,
+   "f0_std_st": 6.5
+  },
+  {
+   "id": "E3eEJiceNrY",
+   "sent_idx": 4,
+   "dur_s": 6.3,
+   "n_words": 19,
+   "f0_median_hz": 179.6,
+   "f0_range_st": 11.02,
+   "f0_std_st": 5.26
+  },
+  {
+   "id": "E3eEJiceNrY",
+   "sent_idx": 5,
+   "dur_s": 7.78,
+   "n_words": 22,
+   "f0_median_hz": 175.6,
+   "f0_range_st": 14.9,
+   "f0_std_st": 5.46
+  },
+  {
+   "id": "f4maj812xzQ",
+   "sent_idx": 0,
+   "dur_s": 4.8,
+   "n_words": 17,
+   "f0_median_hz": 114.2,
+   "f0_range_st": 25.17,
+   "f0_std_st": 9.14
+  },
+  {
+   "id": "f4maj812xzQ",
+   "sent_idx": 2,
+   "dur_s": 10.16,
+   "n_words": 37,
+   "f0_median_hz": 97.2,
+   "f0_range_st": 14.66,
+   "f0_std_st": 7.58
+  },
+  {
+   "id": "f4maj812xzQ",
+   "sent_idx": 3,
+   "dur_s": 4.88,
+   "n_words": 18,
+   "f0_median_hz": 137.2,
+   "f0_range_st": 6.92,
+   "f0_std_st": 4.52
+  },
+  {
+   "id": "GwgYkoaKcGI",
+   "sent_idx": 0,
+   "dur_s": 9.22,
+   "n_words": 29,
+   "f0_median_hz": 149.3,
+   "f0_range_st": 14.11,
+   "f0_std_st": 5.57
+  },
+  {
+   "id": "GwgYkoaKcGI",
+   "sent_idx": 1,
+   "dur_s": 3.58,
+   "n_words": 12,
+   "f0_median_hz": 135.6,
+   "f0_range_st": 12.12,
+   "f0_std_st": 5.21
+  },
+  {
+   "id": "GwgYkoaKcGI",
+   "sent_idx": 3,
+   "dur_s": 6.08,
+   "n_words": 18,
+   "f0_median_hz": 161.7,
+   "f0_range_st": 11.05,
+   "f0_std_st": 4.29
+  },
+  {
+   "id": "GwgYkoaKcGI",
+   "sent_idx": 6,
+   "dur_s": 4.7,
+   "n_words": 10,
+   "f0_median_hz": 138.5,
+   "f0_range_st": 16.43,
+   "f0_std_st": 6.18
+  },
+  {
+   "id": "GwgYkoaKcGI",
+   "sent_idx": 7,
+   "dur_s": 5.28,
+   "n_words": 17,
+   "f0_median_hz": 130.8,
+   "f0_range_st": 10.26,
+   "f0_std_st": 5.12
+  },
+  {
+   "id": "HPz6XuudIVo",
+   "sent_idx": 0,
+   "dur_s": 6.6,
+   "n_words": 20,
+   "f0_median_hz": 165.7,
+   "f0_range_st": 10.66,
+   "f0_std_st": 4.7
+  },
+  {
+   "id": "IqXzCiuX2ck",
+   "sent_idx": 0,
+   "dur_s": 8.94,
+   "n_words": 31,
+   "f0_median_hz": 139.3,
+   "f0_range_st": 14.08,
+   "f0_std_st": 5.37
+  },
+  {
+   "id": "IqXzCiuX2ck",
+   "sent_idx": 1,
+   "dur_s": 6.6,
+   "n_words": 21,
+   "f0_median_hz": 182.2,
+   "f0_range_st": 12.75,
+   "f0_std_st": 5.19
+  },
+  {
+   "id": "IqXzCiuX2ck",
+   "sent_idx": 2,
+   "dur_s": 4.4,
+   "n_words": 14,
+   "f0_median_hz": 162.8,
+   "f0_range_st": 16.38,
+   "f0_std_st": 6.42
+  },
+  {
+   "id": "IqXzCiuX2ck",
+   "sent_idx": 3,
+   "dur_s": 6.92,
+   "n_words": 21,
+   "f0_median_hz": 158.2,
+   "f0_range_st": 14.9,
+   "f0_std_st": 5.69
+  },
+  {
+   "id": "ku7gilLtrM8",
+   "sent_idx": 1,
+   "dur_s": 5.96,
+   "n_words": 14,
+   "f0_median_hz": 157.8,
+   "f0_range_st": 11.63,
+   "f0_std_st": 4.69
+  },
+  {
+   "id": "ku7gilLtrM8",
+   "sent_idx": 4,
+   "dur_s": 5.78,
+   "n_words": 15,
+   "f0_median_hz": 138.9,
+   "f0_range_st": 12.32,
+   "f0_std_st": 5.59
+  },
+  {
+   "id": "ku7gilLtrM8",
+   "sent_idx": 5,
+   "dur_s": 5.14,
+   "n_words": 14,
+   "f0_median_hz": 198.8,
+   "f0_range_st": 15.1,
+   "f0_std_st": 5.84
+  },
+  {
+   "id": "ku7gilLtrM8",
+   "sent_idx": 6,
+   "dur_s": 4.84,
+   "n_words": 13,
+   "f0_median_hz": 158.2,
+   "f0_range_st": 13.35,
+   "f0_std_st": 5.23
+  },
+  {
+   "id": "ku7gilLtrM8",
+   "sent_idx": 7,
+   "dur_s": 3.98,
+   "n_words": 14,
+   "f0_median_hz": 182.8,
+   "f0_range_st": 12.5,
+   "f0_std_st": 5.66
+  },
+  {
+   "id": "ku7gilLtrM8",
+   "sent_idx": 8,
+   "dur_s": 6.5,
+   "n_words": 17,
+   "f0_median_hz": 133.2,
+   "f0_range_st": 8.96,
+   "f0_std_st": 4.28
+  },
+  {
+   "id": "ku7gilLtrM8",
+   "sent_idx": 9,
+   "dur_s": 5.46,
+   "n_words": 20,
+   "f0_median_hz": 109.7,
+   "f0_range_st": 7.82,
+   "f0_std_st": 3.58
+  },
+  {
+   "id": "l5sMyR89wBE",
+   "sent_idx": 0,
+   "dur_s": 9.48,
+   "n_words": 24,
+   "f0_median_hz": 211.2,
+   "f0_range_st": 15.74,
+   "f0_std_st": 6.22
+  },
+  {
+   "id": "l5sMyR89wBE",
+   "sent_idx": 1,
+   "dur_s": 4.24,
+   "n_words": 12,
+   "f0_median_hz": 208.2,
+   "f0_range_st": 11.29,
+   "f0_std_st": 4.42
+  },
+  {
+   "id": "l5sMyR89wBE",
+   "sent_idx": 2,
+   "dur_s": 8.36,
+   "n_words": 25,
+   "f0_median_hz": 212.5,
+   "f0_range_st": 7.51,
+   "f0_std_st": 3.52
+  },
+  {
+   "id": "l5sMyR89wBE",
+   "sent_idx": 3,
+   "dur_s": 7.28,
+   "n_words": 21,
+   "f0_median_hz": 193.1,
+   "f0_range_st": 13.73,
+   "f0_std_st": 5.05
+  },
+  {
+   "id": "l5sMyR89wBE",
+   "sent_idx": 4,
+   "dur_s": 5.96,
+   "n_words": 19,
+   "f0_median_hz": 135.4,
+   "f0_range_st": 10.83,
+   "f0_std_st": 4.33
+  },
+  {
+   "id": "l6wc3_g3phc",
+   "sent_idx": 0,
+   "dur_s": 7.26,
+   "n_words": 21,
+   "f0_median_hz": 200.5,
+   "f0_range_st": 17.36,
+   "f0_std_st": 6.02
+  },
+  {
+   "id": "l6wc3_g3phc",
+   "sent_idx": 1,
+   "dur_s": 4.76,
+   "n_words": 14,
+   "f0_median_hz": 116.5,
+   "f0_range_st": 21.0,
+   "f0_std_st": 7.83
+  },
+  {
+   "id": "ltCg_3LlvkU",
+   "sent_idx": 0,
+   "dur_s": 5.22,
+   "n_words": 14,
+   "f0_median_hz": 114.5,
+   "f0_range_st": 11.33,
+   "f0_std_st": 4.2
+  },
+  {
+   "id": "ltCg_3LlvkU",
+   "sent_idx": 1,
+   "dur_s": 7.14,
+   "n_words": 20,
+   "f0_median_hz": 111.2,
+   "f0_range_st": 12.64,
+   "f0_std_st": 4.25
+  },
+  {
+   "id": "ltCg_3LlvkU",
+   "sent_idx": 2,
+   "dur_s": 4.42,
+   "n_words": 13,
+   "f0_median_hz": 148.1,
+   "f0_range_st": 16.02,
+   "f0_std_st": 6.29
+  },
+  {
+   "id": "ltCg_3LlvkU",
+   "sent_idx": 3,
+   "dur_s": 3.96,
+   "n_words": 13,
+   "f0_median_hz": 124.5,
+   "f0_range_st": 10.84,
+   "f0_std_st": 4.59
+  },
+  {
+   "id": "ltCg_3LlvkU",
+   "sent_idx": 5,
+   "dur_s": 8.38,
+   "n_words": 22,
+   "f0_median_hz": 137.7,
+   "f0_range_st": 16.82,
+   "f0_std_st": 6.57
+  },
+  {
+   "id": "mCQOfy300tw",
+   "sent_idx": 2,
+   "dur_s": 4.52,
+   "n_words": 18,
+   "f0_median_hz": 159.3,
+   "f0_range_st": 10.89,
+   "f0_std_st": 4.35
+  },
+  {
+   "id": "mCQOfy300tw",
+   "sent_idx": 4,
+   "dur_s": 5.16,
+   "n_words": 15,
+   "f0_median_hz": 74.4,
+   "f0_range_st": 12.65,
+   "f0_std_st": 5.45
+  },
+  {
+   "id": "mCQOfy300tw",
+   "sent_idx": 6,
+   "dur_s": 9.36,
+   "n_words": 25,
+   "f0_median_hz": 175.5,
+   "f0_range_st": 12.57,
+   "f0_std_st": 4.94
+  },
+  {
+   "id": "N0YLXIQ9wVI",
+   "sent_idx": 0,
+   "dur_s": 6.94,
+   "n_words": 21,
+   "f0_median_hz": 166.7,
+   "f0_range_st": 12.6,
+   "f0_std_st": 4.6
+  },
+  {
+   "id": "N0YLXIQ9wVI",
+   "sent_idx": 1,
+   "dur_s": 5.92,
+   "n_words": 17,
+   "f0_median_hz": 216.1,
+   "f0_range_st": 16.12,
+   "f0_std_st": 5.34
+  },
+  {
+   "id": "N0YLXIQ9wVI",
+   "sent_idx": 5,
+   "dur_s": 4.7,
+   "n_words": 14,
+   "f0_median_hz": 123.8,
+   "f0_range_st": 6.7,
+   "f0_std_st": 2.78
+  },
+  {
+   "id": "nPMfBDL6FN8",
+   "sent_idx": 0,
+   "dur_s": 7.92,
+   "n_words": 19,
+   "f0_median_hz": 139.3,
+   "f0_range_st": 10.13,
+   "f0_std_st": 4.14
+  },
+  {
+   "id": "nPMfBDL6FN8",
+   "sent_idx": 1,
+   "dur_s": 5.8,
+   "n_words": 17,
+   "f0_median_hz": 140.9,
+   "f0_range_st": 13.18,
+   "f0_std_st": 5.28
+  },
+  {
+   "id": "nPMfBDL6FN8",
+   "sent_idx": 2,
+   "dur_s": 8.84,
+   "n_words": 32,
+   "f0_median_hz": 127.0,
+   "f0_range_st": 16.08,
+   "f0_std_st": 6.72
+  },
+  {
+   "id": "nPMfBDL6FN8",
+   "sent_idx": 3,
+   "dur_s": 10.68,
+   "n_words": 28,
+   "f0_median_hz": 130.0,
+   "f0_range_st": 11.81,
+   "f0_std_st": 5.27
+  },
+  {
+   "id": "rQ64SjmogKg",
+   "sent_idx": 0,
+   "dur_s": 4.0,
+   "n_words": 12,
+   "f0_median_hz": 123.4,
+   "f0_range_st": 9.13,
+   "f0_std_st": 3.95
+  },
+  {
+   "id": "rQ64SjmogKg",
+   "sent_idx": 1,
+   "dur_s": 4.6,
+   "n_words": 13,
+   "f0_median_hz": 122.7,
+   "f0_range_st": 7.33,
+   "f0_std_st": 3.28
+  },
+  {
+   "id": "rQ64SjmogKg",
+   "sent_idx": 2,
+   "dur_s": 4.42,
+   "n_words": 14,
+   "f0_median_hz": 147.6,
+   "f0_range_st": 13.04,
+   "f0_std_st": 5.67
+  },
+  {
+   "id": "rQ64SjmogKg",
+   "sent_idx": 5,
+   "dur_s": 4.56,
+   "n_words": 13,
+   "f0_median_hz": 159.1,
+   "f0_range_st": 8.94,
+   "f0_std_st": 3.75
+  },
+  {
+   "id": "rQ64SjmogKg",
+   "sent_idx": 6,
+   "dur_s": 4.32,
+   "n_words": 16,
+   "f0_median_hz": 130.8,
+   "f0_range_st": 11.97,
+   "f0_std_st": 5.13
+  },
+  {
+   "id": "rQ64SjmogKg",
+   "sent_idx": 8,
+   "dur_s": 8.68,
+   "n_words": 23,
+   "f0_median_hz": 118.2,
+   "f0_range_st": 8.4,
+   "f0_std_st": 3.78
+  },
+  {
+   "id": "ubVMxzXaCcY",
+   "sent_idx": 0,
+   "dur_s": 6.42,
+   "n_words": 20,
+   "f0_median_hz": 123.0,
+   "f0_range_st": 14.43,
+   "f0_std_st": 5.77
+  },
+  {
+   "id": "ubVMxzXaCcY",
+   "sent_idx": 1,
+   "dur_s": 4.16,
+   "n_words": 14,
+   "f0_median_hz": 175.5,
+   "f0_range_st": 12.29,
+   "f0_std_st": 5.19
+  },
+  {
+   "id": "ubVMxzXaCcY",
+   "sent_idx": 3,
+   "dur_s": 13.56,
+   "n_words": 38,
+   "f0_median_hz": 177.6,
+   "f0_range_st": 15.96,
+   "f0_std_st": 6.24
+  },
+  {
+   "id": "Wan3zZ2efH0",
+   "sent_idx": 0,
+   "dur_s": 7.08,
+   "n_words": 21,
+   "f0_median_hz": 151.9,
+   "f0_range_st": 13.45,
+   "f0_std_st": 4.98
+  },
+  {
+   "id": "Wan3zZ2efH0",
+   "sent_idx": 1,
+   "dur_s": 5.3,
+   "n_words": 15,
+   "f0_median_hz": 128.5,
+   "f0_range_st": 13.3,
+   "f0_std_st": 5.66
+  },
+  {
+   "id": "Wan3zZ2efH0",
+   "sent_idx": 4,
+   "dur_s": 4.1,
+   "n_words": 12,
+   "f0_median_hz": 143.8,
+   "f0_range_st": 12.56,
+   "f0_std_st": 4.85
+  },
+  {
+   "id": "Wan3zZ2efH0",
+   "sent_idx": 6,
+   "dur_s": 5.5,
+   "n_words": 16,
+   "f0_median_hz": 146.4,
+   "f0_range_st": 9.85,
+   "f0_std_st": 3.88
+  },
+  {
+   "id": "Wan3zZ2efH0",
+   "sent_idx": 8,
+   "dur_s": 4.68,
+   "n_words": 14,
+   "f0_median_hz": 154.6,
+   "f0_range_st": 11.76,
+   "f0_std_st": 5.1
+  },
+  {
+   "id": "Wan3zZ2efH0",
+   "sent_idx": 10,
+   "dur_s": 7.06,
+   "n_words": 18,
+   "f0_median_hz": 160.0,
+   "f0_range_st": 10.62,
+   "f0_std_st": 4.51
+  },
+  {
+   "id": "Wan3zZ2efH0",
+   "sent_idx": 11,
+   "dur_s": 6.4,
+   "n_words": 17,
+   "f0_median_hz": 125.9,
+   "f0_range_st": 9.65,
+   "f0_std_st": 4.18
+  },
+  {
+   "id": "XJdpCq0ZOLo",
+   "sent_idx": 0,
+   "dur_s": 5.02,
+   "n_words": 15,
+   "f0_median_hz": 158.3,
+   "f0_range_st": 14.93,
+   "f0_std_st": 5.95
+  },
+  {
+   "id": "XJdpCq0ZOLo",
+   "sent_idx": 1,
+   "dur_s": 8.56,
+   "n_words": 24,
+   "f0_median_hz": 153.7,
+   "f0_range_st": 12.13,
+   "f0_std_st": 4.63
+  },
+  {
+   "id": "XJdpCq0ZOLo",
+   "sent_idx": 2,
+   "dur_s": 6.54,
+   "n_words": 18,
+   "f0_median_hz": 159.1,
+   "f0_range_st": 16.2,
+   "f0_std_st": 5.49
+  },
+  {
+   "id": "XJdpCq0ZOLo",
+   "sent_idx": 4,
+   "dur_s": 13.64,
+   "n_words": 38,
+   "f0_median_hz": 135.4,
+   "f0_range_st": 15.9,
+   "f0_std_st": 5.94
+  },
+  {
+   "id": "zHEC3ojOCA0",
+   "sent_idx": 0,
+   "dur_s": 4.5,
+   "n_words": 15,
+   "f0_median_hz": 229.0,
+   "f0_range_st": 15.73,
+   "f0_std_st": 6.02
+  },
+  {
+   "id": "zHEC3ojOCA0",
+   "sent_idx": 1,
+   "dur_s": 8.12,
+   "n_words": 24,
+   "f0_median_hz": 137.1,
+   "f0_range_st": 13.93,
+   "f0_std_st": 5.96
+  },
+  {
+   "id": "zHEC3ojOCA0",
+   "sent_idx": 2,
+   "dur_s": 5.06,
+   "n_words": 12,
+   "f0_median_hz": 119.2,
+   "f0_range_st": 7.1,
+   "f0_std_st": 2.87
+  },
+  {
+   "id": "zHEC3ojOCA0",
+   "sent_idx": 5,
+   "dur_s": 8.94,
+   "n_words": 24,
+   "f0_median_hz": 239.8,
+   "f0_range_st": 7.07,
+   "f0_std_st": 3.12
+  }
+ ],
+ "chosen_lines": [
+  {
+   "id": "L1",
+   "text": "Your power bill is going up. AI is part of why.",
+   "style": "calm, direct, telling you something you already suspected, slightly dry",
+   "take": 3,
+   "seed": 1103,
+   "dur_s": 3.84,
+   "words": 11,
+   "wps": 2.86,
+   "wps_in": true,
+   "f0_median_hz": 100.8,
+   "f0_in": false,
+   "f0_dev_st": -7.4,
+   "f0_range_st": 12.38,
+   "f0_range_in": false,
+   "f0_std_st": 3.84,
+   "f0_std_in": false,
+   "rms_dynamic_db": 14.3,
+   "rms_dyn_in": true,
+   "pauses_s": [
+    0.51
+   ],
+   "pause_count": 1,
+   "tts_aligned_pauses": [
+    2.057
+   ],
+   "tts_detected_pauses": [
+    2.057
+   ],
+   "tts_pause_align_err": 0.279,
+   "tts_reason": "auto: 2.87 wps, pause align err 0.28s, peak -9.78 dBFS",
+   "pyin_null": false,
+   "f0_range_matched_in": true,
+   "f0_std_matched_in": true
+  },
+  {
+   "id": "L2",
+   "text": "AI runs in data centers, and data centers use an enormous amount of power.",
+   "style": "patient, explaining, matter of fact",
+   "take": 1,
+   "seed": 1201,
+   "dur_s": 4.8,
+   "words": 14,
+   "wps": 2.92,
+   "wps_in": true,
+   "f0_median_hz": 159.6,
+   "f0_in": true,
+   "f0_dev_st": 0.6,
+   "f0_range_st": 10.79,
+   "f0_range_in": false,
+   "f0_std_st": 4.11,
+   "f0_std_in": false,
+   "rms_dynamic_db": 13.7,
+   "rms_dyn_in": true,
+   "pauses_s": [
+    0.3
+   ],
+   "pause_count": 1,
+   "tts_aligned_pauses": [],
+   "tts_detected_pauses": [
+    1.918
+   ],
+   "tts_pause_align_err": 0.0,
+   "tts_reason": "auto: 2.92 wps, pause align err 0.00s, peak -7.77 dBFS",
+   "pyin_null": false,
+   "f0_range_matched_in": true,
+   "f0_std_matched_in": true
+  },
+  {
+   "id": "L3",
+   "text": "They pay for their power. So why does your bill go up?",
+   "style": "matter of fact, then a real question, a little wry",
+   "take": 1,
+   "seed": 1301,
+   "dur_s": 3.68,
+   "words": 12,
+   "wps": 3.26,
+   "wps_in": false,
+   "f0_median_hz": 104.4,
+   "f0_in": false,
+   "f0_dev_st": -6.8,
+   "f0_range_st": 9.18,
+   "f0_range_in": false,
+   "f0_std_st": 3.54,
+   "f0_std_in": false,
+   "rms_dynamic_db": 18.6,
+   "rms_dyn_in": false,
+   "pauses_s": [
+    0.53
+   ],
+   "pause_count": 1,
+   "tts_aligned_pauses": [
+    1.76
+   ],
+   "tts_detected_pauses": [
+    1.76
+   ],
+   "tts_pause_align_err": 0.024,
+   "tts_reason": "auto: 3.26 wps, pause align err 0.02s, peak -16.65 dBFS",
+   "pyin_null": false,
+   "f0_range_matched_in": true,
+   "f0_std_matched_in": false
+  },
+  {
+   "id": "L4",
+   "text": "Because the grid has to be ready for them all the time.",
+   "style": "quiet certainty, explaining the catch, slower at the end",
+   "take": 3,
+   "seed": 1403,
+   "dur_s": 3.68,
+   "words": 12,
+   "wps": 3.26,
+   "wps_in": false,
+   "f0_median_hz": null,
+   "f0_in": null,
+   "f0_dev_st": null,
+   "f0_range_st": null,
+   "f0_range_in": null,
+   "f0_std_st": null,
+   "f0_std_in": null,
+   "rms_dynamic_db": 19.0,
+   "rms_dyn_in": false,
+   "pauses_s": [],
+   "pause_count": 0,
+   "tts_aligned_pauses": [],
+   "tts_detected_pauses": [
+    2.417
+   ],
+   "tts_pause_align_err": 0.0,
+   "tts_reason": "auto: 3.26 wps, pause align err 0.00s, peak -14.87 dBFS",
+   "pyin_null": true,
+   "f0_range_matched_in": null,
+   "f0_std_matched_in": null
+  },
+  {
+   "id": "L5",
+   "text": "It pays power plants to sit ready, and builds bigger lines. It spreads that cost across the grid. Including your bill.",
+   "style": "calm, listing real things, then lower and slower on 'Including your bill'",
+   "take": 1,
+   "seed": 1501,
+   "dur_s": 8.32,
+   "words": 21,
+   "wps": 2.52,
+   "wps_in": false,
+   "f0_median_hz": 117.2,
+   "f0_in": false,
+   "f0_dev_st": -4.7,
+   "f0_range_st": 7.38,
+   "f0_range_in": false,
+   "f0_std_st": 2.79,
+   "f0_std_in": false,
+   "rms_dynamic_db": 16.5,
+   "rms_dyn_in": false,
+   "pauses_s": [
+    0.48,
+    0.62
+   ],
+   "pause_count": 2,
+   "tts_aligned_pauses": [
+    4.289,
+    6.833
+   ],
+   "tts_detected_pauses": [
+    2.38,
+    4.289,
+    6.833
+   ],
+   "tts_pause_align_err": 0.11,
+   "tts_reason": "auto: 2.52 wps, pause align err 0.11s, peak -8.31 dBFS",
+   "pyin_null": false,
+   "f0_range_matched_in": false,
+   "f0_std_matched_in": false
+  },
+  {
+   "id": "L6",
+   "text": "America's largest grid is called PJM. It covers thirteen states and Washington D.C.",
+   "style": "plain, factual, neither proud nor smug",
+   "take": 1,
+   "seed": 1601,
+   "dur_s": 6.4,
+   "words": 14,
+   "wps": 2.19,
+   "wps_in": false,
+   "f0_median_hz": 131.9,
+   "f0_in": true,
+   "f0_dev_st": -2.7,
+   "f0_range_st": 3.41,
+   "f0_range_in": false,
+   "f0_std_st": 1.36,
+   "f0_std_in": false,
+   "rms_dynamic_db": 13.4,
+   "rms_dyn_in": true,
+   "pauses_s": [],
+   "pause_count": 0,
+   "tts_aligned_pauses": [
+    2.919
+   ],
+   "tts_detected_pauses": [
+    2.919
+   ],
+   "tts_pause_align_err": 0.031,
+   "tts_reason": "auto: 2.03 wps, pause align err 0.03s, peak -12.32 dBFS",
+   "pyin_null": false,
+   "f0_range_matched_in": false,
+   "f0_std_matched_in": false
+  },
+  {
+   "id": "L7",
+   "text": "In PJM, reserve power cost twenty-nine dollars a megawatt-day for the year starting June twenty twenty-four.",
+   "style": "flat, measured, like reading a number from a document",
+   "take": 3,
+   "seed": 1703,
+   "dur_s": 6.72,
+   "words": 19,
+   "wps": 2.83,
+   "wps_in": true,
+   "f0_median_hz": 217.4,
+   "f0_in": false,
+   "f0_dev_st": 5.9,
+   "f0_range_st": 5.88,
+   "f0_range_in": false,
+   "f0_std_st": 2.39,
+   "f0_std_in": false,
+   "rms_dynamic_db": 11.8,
+   "rms_dyn_in": false,
+   "pauses_s": [],
+   "pause_count": 0,
+   "tts_aligned_pauses": [],
+   "tts_detected_pauses": [],
+   "tts_pause_align_err": 0.0,
+   "tts_reason": "auto: 2.83 wps, pause align err 0.00s, peak -12.77 dBFS",
+   "pyin_null": false,
+   "f0_range_matched_in": false,
+   "f0_std_matched_in": false
+  },
+  {
+   "id": "L8",
+   "text": "This week, the latest auction cleared at the cap: three hundred and thirty-seven dollars, eighty-three cents.",
+   "style": "dry, a small pause after 'cap', land on the number without excitement",
+   "take": 3,
+   "seed": 1803,
+   "dur_s": 6.24,
+   "words": 18,
+   "wps": 2.88,
+   "wps_in": true,
+   "f0_median_hz": 269.2,
+   "f0_in": false,
+   "f0_dev_st": 9.6,
+   "f0_range_st": 6.9,
+   "f0_range_in": false,
+   "f0_std_st": 2.31,
+   "f0_std_in": false,
+   "rms_dynamic_db": 17.1,
+   "rms_dyn_in": false,
+   "pauses_s": [
+    0.24
+   ],
+   "pause_count": 1,
+   "tts_aligned_pauses": [],
+   "tts_detected_pauses": [
+    0.724,
+    2.968
+   ],
+   "tts_pause_align_err": 0.0,
+   "tts_reason": "auto: 2.88 wps, pause align err 0.00s, peak -11.12 dBFS",
+   "pyin_null": false,
+   "f0_range_matched_in": false,
+   "f0_std_matched_in": false
+  },
+  {
+   "id": "L9",
+   "text": "PJM's independent monitor estimates data centers added twenty-nine billion dollars to capacity costs across four earlier auctions.",
+   "style": "careful, emphasising that this is an estimate by someone else",
+   "take": 3,
+   "seed": 1903,
+   "dur_s": 7.04,
+   "words": 18,
+   "wps": 2.56,
+   "wps_in": false,
+   "f0_median_hz": 143.4,
+   "f0_in": true,
+   "f0_dev_st": -1.3,
+   "f0_range_st": 9.79,
+   "f0_range_in": false,
+   "f0_std_st": 3.79,
+   "f0_std_in": false,
+   "rms_dynamic_db": 13.1,
+   "rms_dyn_in": true,
+   "pauses_s": [],
+   "pause_count": 0,
+   "tts_aligned_pauses": [],
+   "tts_detected_pauses": [],
+   "tts_pause_align_err": 0.0,
+   "tts_reason": "auto: 2.56 wps, pause align err 0.00s, peak -10.23 dBFS",
+   "pyin_null": false,
+   "f0_range_matched_in": true,
+   "f0_std_matched_in": false
+  },
+  {
+   "id": "L10",
+   "text": "This month, a new law says new data centers must pay for their own grid upgrades. The costs already in your bill? Still there.",
+   "style": "matter of fact for the first sentence, then flat, slower on 'Still there'",
+   "take": 1,
+   "seed": 2001,
+   "dur_s": 7.36,
+   "words": 24,
+   "wps": 3.26,
+   "wps_in": false,
+   "f0_median_hz": 90.3,
+   "f0_in": false,
+   "f0_dev_st": -9.3,
+   "f0_range_st": 5.79,
+   "f0_range_in": false,
+   "f0_std_st": 2.14,
+   "f0_std_in": false,
+   "rms_dynamic_db": 14.6,
+   "rms_dyn_in": true,
+   "pauses_s": [
+    0.19,
+    0.42,
+    0.26
+   ],
+   "pause_count": 3,
+   "tts_aligned_pauses": [
+    4.79,
+    6.347
+   ],
+   "tts_detected_pauses": [
+    0.976,
+    4.79,
+    6.347
+   ],
+   "tts_pause_align_err": 0.318,
+   "tts_reason": "auto: 3.26 wps, pause align err 0.32s, peak -9.86 dBFS",
+   "pyin_null": false,
+   "f0_range_matched_in": false,
+   "f0_std_matched_in": false
+  },
+  {
+   "id": "L11",
+   "text": "AI isn't the only reason your bill is rising. But it's part of it now. And you're paying for it every month.",
+   "style": "calm, honest, slower on the last words",
+   "take": 3,
+   "seed": 2103,
+   "dur_s": 6.4,
+   "words": 22,
+   "wps": 3.44,
+   "wps_in": false,
+   "f0_median_hz": 112.8,
+   "f0_in": false,
+   "f0_dev_st": -5.4,
+   "f0_range_st": 11.6,
+   "f0_range_in": false,
+   "f0_std_st": 3.9,
+   "f0_std_in": false,
+   "rms_dynamic_db": 14.4,
+   "rms_dyn_in": true,
+   "pauses_s": [
+    0.37
+   ],
+   "pause_count": 1,
+   "tts_aligned_pauses": [
+    2.743,
+    4.362
+   ],
+   "tts_detected_pauses": [
+    2.743,
+    4.362
+   ],
+   "tts_pause_align_err": 0.222,
+   "tts_reason": "auto: 3.44 wps, pause align err 0.22s, peak -12.91 dBFS",
+   "pyin_null": false,
+   "f0_range_matched_in": true,
+   "f0_std_matched_in": true
+  }
+ ],
+ "chosen_summary": {
+  "n_lines": 11,
+  "n_measurable_f0": 10,
+  "n_pyin_null": 1,
+  "f0_min": 90.3,
+  "f0_max": 269.2,
+  "f0_spread_st": 18.91,
+  "f0_within_band": 3,
+  "f0_below_band": 5,
+  "f0_above_band": 2,
+  "f0_spread_st_excl_top2": 9.86,
+  "wps_in": 4,
+  "range_in": 0,
+  "std_in": 0,
+  "rms_dyn_in": 6,
+  "range_matched_in": 5,
+  "std_matched_in": 3,
+  "range_median_st": 8.28,
+  "std_median_st": 3.17,
+  "wps_median": 2.88,
+  "total_dur_s": 64.48,
+  "total_words": 185,
+  "total_pauses": 10,
+  "pause_rate_per_s": 0.155,
+  "max_pause_s": 0.62
+ },
+ "take_summary": {
+  "n_takes": 33,
+  "n_f0_null": 3,
+  "n_in": 7,
+  "n_below": 19,
+  "n_above": 4,
+  "pct_in_of_all": 21.2,
+  "pct_in_of_measurable": 23.3,
+  "pct_outliers_of_measurable": 76.7,
+  "f0_min": 79.1,
+  "f0_max": 273.3,
+  "f0_spread_st": 21.46
+ },
+ "takes_by_line": {
+  "L1": {
+   "style": "calm, direct, telling you something you already suspected, slightly dry",
+   "takes": [
+    {
+     "file": "L1_t1_s1101.wav",
+     "seed": 1101,
+     "f0_median_hz": 91.4,
+     "f0_range_st": 5.99,
+     "f0_std_st": 2.14,
+     "wps": null,
+     "dur_s": 3.84,
+     "rms_dynamic_db": 14.2,
+     "in_band": false,
+     "chosen": false
+    },
+    {
+     "file": "L1_t2_s1102.wav",
+     "seed": 1102,
+     "f0_median_hz": 89.0,
+     "f0_range_st": 2.64,
+     "f0_std_st": 1.21,
+     "wps": null,
+     "dur_s": 3.68,
+     "rms_dynamic_db": 14.8,
+     "in_band": false,
+     "chosen": false
+    },
+    {
+     "file": "L1_t3_s1103.wav",
+     "seed": 1103,
+     "f0_median_hz": 100.8,
+     "f0_range_st": 12.38,
+     "f0_std_st": 3.84,
+     "wps": null,
+     "dur_s": 3.84,
+     "rms_dynamic_db": 14.3,
+     "in_band": false,
+     "chosen": true
+    }
+   ],
+   "f0_min": 89.0,
+   "f0_max": 100.8,
+   "f0_spread_st": 2.16,
+   "n_null": 0,
+   "n_meas": 3,
+   "chosen_f0": 100.8,
+   "chosen_is_max": true,
+   "chosen_is_min": false
+  },
+  "L2": {
+   "style": "patient, explaining, matter of fact",
+   "takes": [
+    {
+     "file": "L2_t1_s1201.wav",
+     "seed": 1201,
+     "f0_median_hz": 159.6,
+     "f0_range_st": 10.79,
+     "f0_std_st": 4.11,
+     "wps": null,
+     "dur_s": 4.8,
+     "rms_dynamic_db": 13.7,
+     "in_band": true,
+     "chosen": true
+    },
+    {
+     "file": "L2_t2_s1202.wav",
+     "seed": 1202,
+     "f0_median_hz": 157.3,
+     "f0_range_st": 13.37,
+     "f0_std_st": 5.25,
+     "wps": null,
+     "dur_s": 4.48,
+     "rms_dynamic_db": 11.4,
+     "in_band": true,
+     "chosen": false
+    }
+   ],
+   "f0_min": 157.3,
+   "f0_max": 159.6,
+   "f0_spread_st": 0.25,
+   "n_null": 0,
+   "n_meas": 2,
+   "chosen_f0": 159.6,
+   "chosen_is_max": true,
+   "chosen_is_min": false
+  },
+  "L3": {
+   "style": "matter of fact, then a real question, a little wry",
+   "takes": [
+    {
+     "file": "L3_t1_s1301.wav",
+     "seed": 1301,
+     "f0_median_hz": 104.4,
+     "f0_range_st": 9.18,
+     "f0_std_st": 3.54,
+     "wps": null,
+     "dur_s": 3.68,
+     "rms_dynamic_db": 18.6,
+     "in_band": false,
+     "chosen": true
+    },
+    {
+     "file": "L3_t2_s1302.wav",
+     "seed": 1302,
+     "f0_median_hz": null,
+     "f0_range_st": null,
+     "f0_std_st": null,
+     "wps": null,
+     "dur_s": 3.52,
+     "rms_dynamic_db": 24.0,
+     "in_band": null,
+     "chosen": false
+    },
+    {
+     "file": "L3_t3_s1303.wav",
+     "seed": 1303,
+     "f0_median_hz": null,
+     "f0_range_st": null,
+     "f0_std_st": null,
+     "wps": null,
+     "dur_s": 2.88,
+     "rms_dynamic_db": 23.4,
+     "in_band": null,
+     "chosen": false
+    }
+   ],
+   "f0_min": 104.4,
+   "f0_max": 104.4,
+   "f0_spread_st": 0.0,
+   "n_null": 2,
+   "n_meas": 1,
+   "chosen_f0": 104.4,
+   "chosen_is_max": true,
+   "chosen_is_min": true
+  },
+  "L4": {
+   "style": "quiet certainty, explaining the catch, slower at the end",
+   "takes": [
+    {
+     "file": "L4_t1_s1401.wav",
+     "seed": 1401,
+     "f0_median_hz": 148.5,
+     "f0_range_st": 6.58,
+     "f0_std_st": 2.7,
+     "wps": null,
+     "dur_s": 2.4,
+     "rms_dynamic_db": 14.6,
+     "in_band": true,
+     "chosen": false
+    },
+    {
+     "file": "L4_t2_s1402.wav",
+     "seed": 1402,
+     "f0_median_hz": 79.1,
+     "f0_range_st": 0.6,
+     "f0_std_st": 0.25,
+     "wps": null,
+     "dur_s": 3.36,
+     "rms_dynamic_db": 13.9,
+     "in_band": false,
+     "chosen": false
+    },
+    {
+     "file": "L4_t3_s1403.wav",
+     "seed": 1403,
+     "f0_median_hz": null,
+     "f0_range_st": null,
+     "f0_std_st": null,
+     "wps": null,
+     "dur_s": 3.68,
+     "rms_dynamic_db": 19.0,
+     "in_band": null,
+     "chosen": true
+    }
+   ],
+   "f0_min": 79.1,
+   "f0_max": 148.5,
+   "f0_spread_st": 10.9,
+   "n_null": 1,
+   "n_meas": 2,
+   "chosen_f0": null,
+   "chosen_is_max": false,
+   "chosen_is_min": false
+  },
+  "L5": {
+   "style": "calm, listing real things, then lower and slower on 'Including your bill'",
+   "takes": [
+    {
+     "file": "L5_t1_s1501.wav",
+     "seed": 1501,
+     "f0_median_hz": 117.2,
+     "f0_range_st": 7.38,
+     "f0_std_st": 2.79,
+     "wps": null,
+     "dur_s": 8.32,
+     "rms_dynamic_db": 16.5,
+     "in_band": false,
+     "chosen": true
+    },
+    {
+     "file": "L5_t2_s1502.wav",
+     "seed": 1502,
+     "f0_median_hz": 125.9,
+     "f0_range_st": 5.92,
+     "f0_std_st": 2.43,
+     "wps": null,
+     "dur_s": 7.2,
+     "rms_dynamic_db": 21.7,
+     "in_band": false,
+     "chosen": false
+    },
+    {
+     "file": "L5_t3_s1503.wav",
+     "seed": 1503,
+     "f0_median_hz": 111.2,
+     "f0_range_st": 7.1,
+     "f0_std_st": 2.69,
+     "wps": null,
+     "dur_s": 7.68,
+     "rms_dynamic_db": 17.8,
+     "in_band": false,
+     "chosen": false
+    }
+   ],
+   "f0_min": 111.2,
+   "f0_max": 125.9,
+   "f0_spread_st": 2.15,
+   "n_null": 0,
+   "n_meas": 3,
+   "chosen_f0": 117.2,
+   "chosen_is_max": false,
+   "chosen_is_min": false
+  },
+  "L6": {
+   "style": "plain, factual, neither proud nor smug",
+   "takes": [
+    {
+     "file": "L6_t1_s1601.wav",
+     "seed": 1601,
+     "f0_median_hz": 131.9,
+     "f0_range_st": 3.41,
+     "f0_std_st": 1.36,
+     "wps": null,
+     "dur_s": 6.4,
+     "rms_dynamic_db": 13.4,
+     "in_band": true,
+     "chosen": true
+    },
+    {
+     "file": "L6_t2_s1602.wav",
+     "seed": 1602,
+     "f0_median_hz": 102.0,
+     "f0_range_st": 4.6,
+     "f0_std_st": 1.77,
+     "wps": null,
+     "dur_s": 6.4,
+     "rms_dynamic_db": 19.6,
+     "in_band": false,
+     "chosen": false
+    }
+   ],
+   "f0_min": 102.0,
+   "f0_max": 131.9,
+   "f0_spread_st": 4.45,
+   "n_null": 0,
+   "n_meas": 2,
+   "chosen_f0": 131.9,
+   "chosen_is_max": true,
+   "chosen_is_min": false
+  },
+  "L7": {
+   "style": "flat, measured, like reading a number from a document",
+   "takes": [
+    {
+     "file": "L7_t1_s1701.wav",
+     "seed": 1701,
+     "f0_median_hz": 122.7,
+     "f0_range_st": 6.32,
+     "f0_std_st": 2.57,
+     "wps": null,
+     "dur_s": 7.04,
+     "rms_dynamic_db": 12.4,
+     "in_band": false,
+     "chosen": false
+    },
+    {
+     "file": "L7_t2_s1702.wav",
+     "seed": 1702,
+     "f0_median_hz": 88.3,
+     "f0_range_st": 4.6,
+     "f0_std_st": 1.88,
+     "wps": null,
+     "dur_s": 5.92,
+     "rms_dynamic_db": 15.4,
+     "in_band": false,
+     "chosen": false
+    },
+    {
+     "file": "L7_t3_s1703.wav",
+     "seed": 1703,
+     "f0_median_hz": 217.4,
+     "f0_range_st": 5.88,
+     "f0_std_st": 2.39,
+     "wps": null,
+     "dur_s": 6.72,
+     "rms_dynamic_db": 11.8,
+     "in_band": false,
+     "chosen": true
+    }
+   ],
+   "f0_min": 88.3,
+   "f0_max": 217.4,
+   "f0_spread_st": 15.6,
+   "n_null": 0,
+   "n_meas": 3,
+   "chosen_f0": 217.4,
+   "chosen_is_max": true,
+   "chosen_is_min": false
+  },
+  "L8": {
+   "style": "dry, a small pause after 'cap', land on the number without excitement",
+   "takes": [
+    {
+     "file": "L8_t1_s1801.wav",
+     "seed": 1801,
+     "f0_median_hz": 157.3,
+     "f0_range_st": 6.06,
+     "f0_std_st": 2.45,
+     "wps": null,
+     "dur_s": 6.56,
+     "rms_dynamic_db": 17.7,
+     "in_band": true,
+     "chosen": false
+    },
+    {
+     "file": "L8_t2_s1802.wav",
+     "seed": 1802,
+     "f0_median_hz": 115.8,
+     "f0_range_st": 12.02,
+     "f0_std_st": 4.38,
+     "wps": null,
+     "dur_s": 6.72,
+     "rms_dynamic_db": 16.1,
+     "in_band": false,
+     "chosen": false
+    },
+    {
+     "file": "L8_t3_s1803.wav",
+     "seed": 1803,
+     "f0_median_hz": 269.2,
+     "f0_range_st": 6.9,
+     "f0_std_st": 2.31,
+     "wps": null,
+     "dur_s": 6.24,
+     "rms_dynamic_db": 17.1,
+     "in_band": false,
+     "chosen": true
+    }
+   ],
+   "f0_min": 115.8,
+   "f0_max": 269.2,
+   "f0_spread_st": 14.6,
+   "n_null": 0,
+   "n_meas": 3,
+   "chosen_f0": 269.2,
+   "chosen_is_max": true,
+   "chosen_is_min": false
+  },
+  "L9": {
+   "style": "careful, emphasising that this is an estimate by someone else",
+   "takes": [
+    {
+     "file": "L9_t1_s1901.wav",
+     "seed": 1901,
+     "f0_median_hz": 192.5,
+     "f0_range_st": 8.4,
+     "f0_std_st": 3.13,
+     "wps": null,
+     "dur_s": 8.64,
+     "rms_dynamic_db": 11.4,
+     "in_band": false,
+     "chosen": false
+    },
+    {
+     "file": "L9_t2_s1902.wav",
+     "seed": 1902,
+     "f0_median_hz": 119.2,
+     "f0_range_st": 6.1,
+     "f0_std_st": 2.44,
+     "wps": null,
+     "dur_s": 8.8,
+     "rms_dynamic_db": 15.0,
+     "in_band": false,
+     "chosen": false
+    },
+    {
+     "file": "L9_t3_s1903.wav",
+     "seed": 1903,
+     "f0_median_hz": 143.4,
+     "f0_range_st": 9.79,
+     "f0_std_st": 3.79,
+     "wps": null,
+     "dur_s": 7.04,
+     "rms_dynamic_db": 13.1,
+     "in_band": true,
+     "chosen": true
+    }
+   ],
+   "f0_min": 119.2,
+   "f0_max": 192.5,
+   "f0_spread_st": 8.3,
+   "n_null": 0,
+   "n_meas": 3,
+   "chosen_f0": 143.4,
+   "chosen_is_max": false,
+   "chosen_is_min": false
+  },
+  "L10": {
+   "style": "matter of fact for the first sentence, then flat, slower on 'Still there'",
+   "takes": [
+    {
+     "file": "L10_t1_s2001.wav",
+     "seed": 2001,
+     "f0_median_hz": 90.3,
+     "f0_range_st": 5.79,
+     "f0_std_st": 2.14,
+     "wps": null,
+     "dur_s": 7.36,
+     "rms_dynamic_db": 14.6,
+     "in_band": false,
+     "chosen": true
+    },
+    {
+     "file": "L10_t2_s2002.wav",
+     "seed": 2002,
+     "f0_median_hz": 101.4,
+     "f0_range_st": 6.38,
+     "f0_std_st": 2.92,
+     "wps": null,
+     "dur_s": 8.6,
+     "rms_dynamic_db": 14.5,
+     "in_band": false,
+     "chosen": false
+    },
+    {
+     "file": "L10_t3_s2003.wav",
+     "seed": 2003,
+     "f0_median_hz": 127.0,
+     "f0_range_st": 12.3,
+     "f0_std_st": 4.5,
+     "wps": null,
+     "dur_s": 7.2,
+     "rms_dynamic_db": 20.8,
+     "in_band": true,
+     "chosen": false
+    },
+    {
+     "file": "L10_t4_s2004.wav",
+     "seed": 2004,
+     "f0_median_hz": 111.2,
+     "f0_range_st": 7.62,
+     "f0_std_st": 3.26,
+     "wps": null,
+     "dur_s": 7.69,
+     "rms_dynamic_db": 19.3,
+     "in_band": false,
+     "chosen": false
+    }
+   ],
+   "f0_min": 90.3,
+   "f0_max": 127.0,
+   "f0_spread_st": 5.9,
+   "n_null": 0,
+   "n_meas": 4,
+   "chosen_f0": 90.3,
+   "chosen_is_max": false,
+   "chosen_is_min": true
+  },
+  "L11": {
+   "style": "calm, honest, slower on the last words",
+   "takes": [
+    {
+     "file": "L11_t1_s2101.wav",
+     "seed": 2101,
+     "f0_median_hz": 273.3,
+     "f0_range_st": 1.04,
+     "f0_std_st": 0.65,
+     "wps": null,
+     "dur_s": 6.24,
+     "rms_dynamic_db": 22.6,
+     "in_band": false,
+     "chosen": false
+    },
+    {
+     "file": "L11_t2_s2102.wav",
+     "seed": 2102,
+     "f0_median_hz": 88.8,
+     "f0_range_st": 5.21,
+     "f0_std_st": 2.13,
+     "wps": null,
+     "dur_s": 6.39,
+     "rms_dynamic_db": 14.1,
+     "in_band": false,
+     "chosen": false
+    },
+    {
+     "file": "L11_t3_s2103.wav",
+     "seed": 2103,
+     "f0_median_hz": 112.8,
+     "f0_range_st": 11.6,
+     "f0_std_st": 3.9,
+     "wps": null,
+     "dur_s": 6.4,
+     "rms_dynamic_db": 14.4,
+     "in_band": false,
+     "chosen": true
+    },
+    {
+     "file": "L11_t4_s2104.wav",
+     "seed": 2104,
+     "f0_median_hz": 100.8,
+     "f0_range_st": 10.3,
+     "f0_std_st": 3.72,
+     "wps": null,
+     "dur_s": 7.04,
+     "rms_dynamic_db": 25.7,
+     "in_band": false,
+     "chosen": false
+    }
+   ],
+   "f0_min": 88.8,
+   "f0_max": 273.3,
+   "f0_spread_st": 19.46,
+   "n_null": 0,
+   "n_meas": 4,
+   "chosen_f0": 112.8,
+   "chosen_is_max": false,
+   "chosen_is_min": false
+  }
+ },
+ "all_takes": [
+  {
+   "line": "L10",
+   "file": "L10_t1_s2001.wav",
+   "dur_s": 7.36,
+   "f0_median_hz": 90.3,
+   "f0_p10_hz": 82.2,
+   "f0_p90_hz": 114.9,
+   "f0_range_st": 5.79,
+   "f0_std_st": 2.14,
+   "rms_dynamic_db": 14.6,
+   "pauses_s": [
+    0.19,
+    0.42,
+    0.26
+   ],
+   "pause_max_s": 0.42,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L10",
+   "file": "L10_t2_s2002.wav",
+   "dur_s": 8.6,
+   "f0_median_hz": 101.4,
+   "f0_p10_hz": 86.8,
+   "f0_p90_hz": 125.4,
+   "f0_range_st": 6.38,
+   "f0_std_st": 2.92,
+   "rms_dynamic_db": 14.5,
+   "pauses_s": [
+    0.62,
+    0.53,
+    0.53
+   ],
+   "pause_max_s": 0.62,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L10",
+   "file": "L10_t3_s2003.wav",
+   "dur_s": 7.2,
+   "f0_median_hz": 127.0,
+   "f0_p10_hz": 102.6,
+   "f0_p90_hz": 208.8,
+   "f0_range_st": 12.3,
+   "f0_std_st": 4.5,
+   "rms_dynamic_db": 20.8,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "f0_in": true,
+   "f0_below": false,
+   "f0_above": false
+  },
+  {
+   "line": "L10",
+   "file": "L10_t4_s2004.wav",
+   "dur_s": 7.69,
+   "f0_median_hz": 111.2,
+   "f0_p10_hz": 87.7,
+   "f0_p90_hz": 136.1,
+   "f0_range_st": 7.62,
+   "f0_std_st": 3.26,
+   "rms_dynamic_db": 19.3,
+   "pauses_s": [
+    0.53,
+    0.26
+   ],
+   "pause_max_s": 0.53,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L11",
+   "file": "L11_t1_s2101.wav",
+   "dur_s": 6.24,
+   "f0_median_hz": 273.3,
+   "f0_p10_hz": 265.1,
+   "f0_p90_hz": 281.5,
+   "f0_range_st": 1.04,
+   "f0_std_st": 0.65,
+   "rms_dynamic_db": 22.6,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "f0_in": false,
+   "f0_below": false,
+   "f0_above": true
+  },
+  {
+   "line": "L11",
+   "file": "L11_t2_s2102.wav",
+   "dur_s": 6.39,
+   "f0_median_hz": 88.8,
+   "f0_p10_hz": 72.5,
+   "f0_p90_hz": 98.0,
+   "f0_range_st": 5.21,
+   "f0_std_st": 2.13,
+   "rms_dynamic_db": 14.1,
+   "pauses_s": [
+    0.53
+   ],
+   "pause_max_s": 0.53,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L11",
+   "file": "L11_t3_s2103.wav",
+   "dur_s": 6.4,
+   "f0_median_hz": 112.8,
+   "f0_p10_hz": 76.4,
+   "f0_p90_hz": 149.3,
+   "f0_range_st": 11.6,
+   "f0_std_st": 3.9,
+   "rms_dynamic_db": 14.4,
+   "pauses_s": [
+    0.37
+   ],
+   "pause_max_s": 0.37,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L11",
+   "file": "L11_t4_s2104.wav",
+   "dur_s": 7.04,
+   "f0_median_hz": 100.8,
+   "f0_p10_hz": 79.6,
+   "f0_p90_hz": 144.2,
+   "f0_range_st": 10.3,
+   "f0_std_st": 3.72,
+   "rms_dynamic_db": 25.7,
+   "pauses_s": [
+    0.27
+   ],
+   "pause_max_s": 0.27,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L1",
+   "file": "L1_t1_s1101.wav",
+   "dur_s": 3.84,
+   "f0_median_hz": 91.4,
+   "f0_p10_hz": 72.0,
+   "f0_p90_hz": 101.8,
+   "f0_range_st": 5.99,
+   "f0_std_st": 2.14,
+   "rms_dynamic_db": 14.2,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L1",
+   "file": "L1_t2_s1102.wav",
+   "dur_s": 3.68,
+   "f0_median_hz": 89.0,
+   "f0_p10_hz": 77.7,
+   "f0_p90_hz": 90.5,
+   "f0_range_st": 2.64,
+   "f0_std_st": 1.21,
+   "rms_dynamic_db": 14.8,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L1",
+   "file": "L1_t3_s1103.wav",
+   "dur_s": 3.84,
+   "f0_median_hz": 100.8,
+   "f0_p10_hz": 65.5,
+   "f0_p90_hz": 133.8,
+   "f0_range_st": 12.38,
+   "f0_std_st": 3.84,
+   "rms_dynamic_db": 14.3,
+   "pauses_s": [
+    0.51
+   ],
+   "pause_max_s": 0.51,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L2",
+   "file": "L2_t1_s1201.wav",
+   "dur_s": 4.8,
+   "f0_median_hz": 159.6,
+   "f0_p10_hz": 116.6,
+   "f0_p90_hz": 217.4,
+   "f0_range_st": 10.79,
+   "f0_std_st": 4.11,
+   "rms_dynamic_db": 13.7,
+   "pauses_s": [
+    0.3
+   ],
+   "pause_max_s": 0.3,
+   "f0_in": true,
+   "f0_below": false,
+   "f0_above": false
+  },
+  {
+   "line": "L2",
+   "file": "L2_t2_s1202.wav",
+   "dur_s": 4.48,
+   "f0_median_hz": 157.3,
+   "f0_p10_hz": 106.2,
+   "f0_p90_hz": 229.9,
+   "f0_range_st": 13.37,
+   "f0_std_st": 5.25,
+   "rms_dynamic_db": 11.4,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "f0_in": true,
+   "f0_below": false,
+   "f0_above": false
+  },
+  {
+   "line": "L3",
+   "file": "L3_t1_s1301.wav",
+   "dur_s": 3.68,
+   "f0_median_hz": 104.4,
+   "f0_p10_hz": 74.7,
+   "f0_p90_hz": 126.9,
+   "f0_range_st": 9.18,
+   "f0_std_st": 3.54,
+   "rms_dynamic_db": 18.6,
+   "pauses_s": [
+    0.53
+   ],
+   "pause_max_s": 0.53,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L3",
+   "file": "L3_t2_s1302.wav",
+   "dur_s": 3.52,
+   "f0_median_hz": null,
+   "f0_p10_hz": null,
+   "f0_p90_hz": null,
+   "f0_range_st": null,
+   "f0_std_st": null,
+   "rms_dynamic_db": 24.0,
+   "pauses_s": [
+    0.64
+   ],
+   "pause_max_s": 0.64,
+   "f0_in": null,
+   "f0_below": null,
+   "f0_above": null
+  },
+  {
+   "line": "L3",
+   "file": "L3_t3_s1303.wav",
+   "dur_s": 2.88,
+   "f0_median_hz": null,
+   "f0_p10_hz": null,
+   "f0_p90_hz": null,
+   "f0_range_st": null,
+   "f0_std_st": null,
+   "rms_dynamic_db": 23.4,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "f0_in": null,
+   "f0_below": null,
+   "f0_above": null
+  },
+  {
+   "line": "L4",
+   "file": "L4_t1_s1401.wav",
+   "dur_s": 2.4,
+   "f0_median_hz": 148.5,
+   "f0_p10_hz": 120.6,
+   "f0_p90_hz": 176.4,
+   "f0_range_st": 6.58,
+   "f0_std_st": 2.7,
+   "rms_dynamic_db": 14.6,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "f0_in": true,
+   "f0_below": false,
+   "f0_above": false
+  },
+  {
+   "line": "L4",
+   "file": "L4_t2_s1402.wav",
+   "dur_s": 3.36,
+   "f0_median_hz": 79.1,
+   "f0_p10_hz": 77.7,
+   "f0_p90_hz": 80.5,
+   "f0_range_st": 0.6,
+   "f0_std_st": 0.25,
+   "rms_dynamic_db": 13.9,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L4",
+   "file": "L4_t3_s1403.wav",
+   "dur_s": 3.68,
+   "f0_median_hz": null,
+   "f0_p10_hz": null,
+   "f0_p90_hz": null,
+   "f0_range_st": null,
+   "f0_std_st": null,
+   "rms_dynamic_db": 19.0,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "f0_in": null,
+   "f0_below": null,
+   "f0_above": null
+  },
+  {
+   "line": "L5",
+   "file": "L5_t1_s1501.wav",
+   "dur_s": 8.32,
+   "f0_median_hz": 117.2,
+   "f0_p10_hz": 98.5,
+   "f0_p90_hz": 150.8,
+   "f0_range_st": 7.38,
+   "f0_std_st": 2.79,
+   "rms_dynamic_db": 16.5,
+   "pauses_s": [
+    0.48,
+    0.62
+   ],
+   "pause_max_s": 0.62,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L5",
+   "file": "L5_t2_s1502.wav",
+   "dur_s": 7.2,
+   "f0_median_hz": 125.9,
+   "f0_p10_hz": 105.4,
+   "f0_p90_hz": 148.4,
+   "f0_range_st": 5.92,
+   "f0_std_st": 2.43,
+   "rms_dynamic_db": 21.7,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L5",
+   "file": "L5_t3_s1503.wav",
+   "dur_s": 7.68,
+   "f0_median_hz": 111.2,
+   "f0_p10_hz": 87.8,
+   "f0_p90_hz": 132.3,
+   "f0_range_st": 7.1,
+   "f0_std_st": 2.69,
+   "rms_dynamic_db": 17.8,
+   "pauses_s": [
+    0.4,
+    0.5
+   ],
+   "pause_max_s": 0.5,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L6",
+   "file": "L6_t1_s1601.wav",
+   "dur_s": 6.4,
+   "f0_median_hz": 131.9,
+   "f0_p10_hz": 123.8,
+   "f0_p90_hz": 150.7,
+   "f0_range_st": 3.41,
+   "f0_std_st": 1.36,
+   "rms_dynamic_db": 13.4,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "f0_in": true,
+   "f0_below": false,
+   "f0_above": false
+  },
+  {
+   "line": "L6",
+   "file": "L6_t2_s1602.wav",
+   "dur_s": 6.4,
+   "f0_median_hz": 102.0,
+   "f0_p10_hz": 92.5,
+   "f0_p90_hz": 120.6,
+   "f0_range_st": 4.6,
+   "f0_std_st": 1.77,
+   "rms_dynamic_db": 19.6,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L7",
+   "file": "L7_t1_s1701.wav",
+   "dur_s": 7.04,
+   "f0_median_hz": 122.7,
+   "f0_p10_hz": 105.1,
+   "f0_p90_hz": 151.4,
+   "f0_range_st": 6.32,
+   "f0_std_st": 2.57,
+   "rms_dynamic_db": 12.4,
+   "pauses_s": [
+    0.21
+   ],
+   "pause_max_s": 0.21,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L7",
+   "file": "L7_t2_s1702.wav",
+   "dur_s": 5.92,
+   "f0_median_hz": 88.3,
+   "f0_p10_hz": 79.1,
+   "f0_p90_hz": 103.2,
+   "f0_range_st": 4.6,
+   "f0_std_st": 1.88,
+   "rms_dynamic_db": 15.4,
+   "pauses_s": [
+    0.4
+   ],
+   "pause_max_s": 0.4,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L7",
+   "file": "L7_t3_s1703.wav",
+   "dur_s": 6.72,
+   "f0_median_hz": 217.4,
+   "f0_p10_hz": 177.0,
+   "f0_p90_hz": 248.5,
+   "f0_range_st": 5.88,
+   "f0_std_st": 2.39,
+   "rms_dynamic_db": 11.8,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "f0_in": false,
+   "f0_below": false,
+   "f0_above": true
+  },
+  {
+   "line": "L8",
+   "file": "L8_t1_s1801.wav",
+   "dur_s": 6.56,
+   "f0_median_hz": 157.3,
+   "f0_p10_hz": 127.2,
+   "f0_p90_hz": 180.5,
+   "f0_range_st": 6.06,
+   "f0_std_st": 2.45,
+   "rms_dynamic_db": 17.7,
+   "pauses_s": [
+    0.45,
+    0.19
+   ],
+   "pause_max_s": 0.45,
+   "f0_in": true,
+   "f0_below": false,
+   "f0_above": false
+  },
+  {
+   "line": "L8",
+   "file": "L8_t2_s1802.wav",
+   "dur_s": 6.72,
+   "f0_median_hz": 115.8,
+   "f0_p10_hz": 68.8,
+   "f0_p90_hz": 137.8,
+   "f0_range_st": 12.02,
+   "f0_std_st": 4.38,
+   "rms_dynamic_db": 16.1,
+   "pauses_s": [
+    0.42
+   ],
+   "pause_max_s": 0.42,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L8",
+   "file": "L8_t3_s1803.wav",
+   "dur_s": 6.24,
+   "f0_median_hz": 269.2,
+   "f0_p10_hz": 226.3,
+   "f0_p90_hz": 337.2,
+   "f0_range_st": 6.9,
+   "f0_std_st": 2.31,
+   "rms_dynamic_db": 17.1,
+   "pauses_s": [
+    0.24
+   ],
+   "pause_max_s": 0.24,
+   "f0_in": false,
+   "f0_below": false,
+   "f0_above": true
+  },
+  {
+   "line": "L9",
+   "file": "L9_t1_s1901.wav",
+   "dur_s": 8.64,
+   "f0_median_hz": 192.5,
+   "f0_p10_hz": 137.7,
+   "f0_p90_hz": 223.7,
+   "f0_range_st": 8.4,
+   "f0_std_st": 3.13,
+   "rms_dynamic_db": 11.4,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "f0_in": false,
+   "f0_below": false,
+   "f0_above": true
+  },
+  {
+   "line": "L9",
+   "file": "L9_t2_s1902.wav",
+   "dur_s": 8.8,
+   "f0_median_hz": 119.2,
+   "f0_p10_hz": 103.8,
+   "f0_p90_hz": 147.6,
+   "f0_range_st": 6.1,
+   "f0_std_st": 2.44,
+   "rms_dynamic_db": 15.0,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "f0_in": false,
+   "f0_below": true,
+   "f0_above": false
+  },
+  {
+   "line": "L9",
+   "file": "L9_t3_s1903.wav",
+   "dur_s": 7.04,
+   "f0_median_hz": 143.4,
+   "f0_p10_hz": 110.0,
+   "f0_p90_hz": 193.7,
+   "f0_range_st": 9.79,
+   "f0_std_st": 3.79,
+   "rms_dynamic_db": 13.1,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "f0_in": true,
+   "f0_below": false,
+   "f0_above": false
+  }
+ ],
+ "style_prompt_word_counts": {
+  "L1": 10,
+  "L2": 5,
+  "L3": 10,
+  "L4": 9,
+  "L5": 12,
+  "L6": 6,
+  "L7": 9,
+  "L8": 12,
+  "L9": 10,
+  "L10": 13,
+  "L11": 7
+ },
+ "unique_style_words": 73,
+ "script": {
+  "n_words": 185,
+  "n_sentences": 20,
+  "avg_sentence_words": 9.2,
+  "max_sentence_words": 19,
+  "sentence_word_counts": [
+   6,
+   5,
+   14,
+   5,
+   7,
+   12,
+   11,
+   7,
+   3,
+   6,
+   8,
+   19,
+   18,
+   18,
+   16,
+   6,
+   2,
+   9,
+   6,
+   7
+  ]
+ }
+}

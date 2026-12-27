@@ -1,0 +1,637 @@
+{
+ "chosen": {
+  "L1": {
+   "dur_s": 3.84,
+   "f0_median_hz": 100.8,
+   "f0_p10_hz": 65.5,
+   "f0_p90_hz": 133.8,
+   "f0_range_st": 12.38,
+   "f0_std_st": 3.84,
+   "rms_dynamic_db": 14.3,
+   "pauses_s": [
+    0.51
+   ],
+   "pause_max_s": 0.51,
+   "words": 11,
+   "wps": 2.86,
+   "text": "Your power bill is going up. AI is part of why."
+  },
+  "L2": {
+   "dur_s": 4.8,
+   "f0_median_hz": 159.6,
+   "f0_p10_hz": 116.6,
+   "f0_p90_hz": 217.4,
+   "f0_range_st": 10.79,
+   "f0_std_st": 4.11,
+   "rms_dynamic_db": 13.7,
+   "pauses_s": [
+    0.3
+   ],
+   "pause_max_s": 0.3,
+   "words": 14,
+   "wps": 2.92,
+   "text": "AI runs in data centers, and data centers use an enormous amount of power."
+  },
+  "L3": {
+   "dur_s": 3.68,
+   "f0_median_hz": 104.4,
+   "f0_p10_hz": 74.7,
+   "f0_p90_hz": 126.9,
+   "f0_range_st": 9.18,
+   "f0_std_st": 3.54,
+   "rms_dynamic_db": 18.6,
+   "pauses_s": [
+    0.53
+   ],
+   "pause_max_s": 0.53,
+   "words": 12,
+   "wps": 3.26,
+   "text": "They pay for their power. So why does your bill go up?"
+  },
+  "L4": {
+   "dur_s": 3.68,
+   "f0_median_hz": null,
+   "f0_p10_hz": null,
+   "f0_p90_hz": null,
+   "f0_range_st": null,
+   "f0_std_st": null,
+   "rms_dynamic_db": 19.0,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "words": 12,
+   "wps": 3.26,
+   "text": "Because the grid has to be ready for them all the time."
+  },
+  "L5": {
+   "dur_s": 8.32,
+   "f0_median_hz": 117.2,
+   "f0_p10_hz": 98.5,
+   "f0_p90_hz": 150.8,
+   "f0_range_st": 7.38,
+   "f0_std_st": 2.79,
+   "rms_dynamic_db": 16.5,
+   "pauses_s": [
+    0.48,
+    0.62
+   ],
+   "pause_max_s": 0.62,
+   "words": 21,
+   "wps": 2.52,
+   "text": "It pays power plants to sit ready, and builds bigger lines. It spreads that cost across the grid. Including your bill."
+  },
+  "L6": {
+   "dur_s": 6.4,
+   "f0_median_hz": 131.9,
+   "f0_p10_hz": 123.8,
+   "f0_p90_hz": 150.7,
+   "f0_range_st": 3.41,
+   "f0_std_st": 1.36,
+   "rms_dynamic_db": 13.4,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "words": 14,
+   "wps": 2.19,
+   "text": "America's largest grid is called PJM. It covers thirteen states and Washington D.C."
+  },
+  "L7": {
+   "dur_s": 6.72,
+   "f0_median_hz": 217.4,
+   "f0_p10_hz": 177.0,
+   "f0_p90_hz": 248.5,
+   "f0_range_st": 5.88,
+   "f0_std_st": 2.39,
+   "rms_dynamic_db": 11.8,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "words": 19,
+   "wps": 2.83,
+   "text": "In PJM, reserve power cost twenty-nine dollars a megawatt-day for the year starting June twenty twenty-four."
+  },
+  "L8": {
+   "dur_s": 6.24,
+   "f0_median_hz": 269.2,
+   "f0_p10_hz": 226.3,
+   "f0_p90_hz": 337.2,
+   "f0_range_st": 6.9,
+   "f0_std_st": 2.31,
+   "rms_dynamic_db": 17.1,
+   "pauses_s": [
+    0.24
+   ],
+   "pause_max_s": 0.24,
+   "words": 18,
+   "wps": 2.88,
+   "text": "This week, the latest auction cleared at the cap: three hundred and thirty-seven dollars, eighty-three cents."
+  },
+  "L9": {
+   "dur_s": 7.04,
+   "f0_median_hz": 143.4,
+   "f0_p10_hz": 110.0,
+   "f0_p90_hz": 193.7,
+   "f0_range_st": 9.79,
+   "f0_std_st": 3.79,
+   "rms_dynamic_db": 13.1,
+   "pauses_s": [],
+   "pause_max_s": 0.0,
+   "words": 18,
+   "wps": 2.56,
+   "text": "PJM's independent monitor estimates data centers added twenty-nine billion dollars to capacity costs across four earlier auctions."
+  },
+  "L10": {
+   "dur_s": 7.36,
+   "f0_median_hz": 90.3,
+   "f0_p10_hz": 82.2,
+   "f0_p90_hz": 114.9,
+   "f0_range_st": 5.79,
+   "f0_std_st": 2.14,
+   "rms_dynamic_db": 14.6,
+   "pauses_s": [
+    0.19,
+    0.42,
+    0.26
+   ],
+   "pause_max_s": 0.42,
+   "words": 24,
+   "wps": 3.26,
+   "text": "This month, a new law says new data centers must pay for their own grid upgrades. The costs already in your bill? Still there."
+  },
+  "L11": {
+   "dur_s": 6.4,
+   "f0_median_hz": 112.8,
+   "f0_p10_hz": 76.4,
+   "f0_p90_hz": 149.3,
+   "f0_range_st": 11.6,
+   "f0_std_st": 3.9,
+   "rms_dynamic_db": 14.4,
+   "pauses_s": [
+    0.37
+   ],
+   "pause_max_s": 0.37,
+   "words": 22,
+   "wps": 3.44,
+   "text": "AI isn't the only reason your bill is rising. But it's part of it now. And you're paying for it every month."
+  }
+ },
+ "takes": {
+  "L10": [
+   {
+    "file": "L10_t1_s2001.wav",
+    "dur_s": 7.36,
+    "f0_median_hz": 90.3,
+    "f0_p10_hz": 82.2,
+    "f0_p90_hz": 114.9,
+    "f0_range_st": 5.79,
+    "f0_std_st": 2.14,
+    "rms_dynamic_db": 14.6,
+    "pauses_s": [
+     0.19,
+     0.42,
+     0.26
+    ],
+    "pause_max_s": 0.42
+   },
+   {
+    "file": "L10_t2_s2002.wav",
+    "dur_s": 8.6,
+    "f0_median_hz": 101.4,
+    "f0_p10_hz": 86.8,
+    "f0_p90_hz": 125.4,
+    "f0_range_st": 6.38,
+    "f0_std_st": 2.92,
+    "rms_dynamic_db": 14.5,
+    "pauses_s": [
+     0.62,
+     0.53,
+     0.53
+    ],
+    "pause_max_s": 0.62
+   },
+   {
+    "file": "L10_t3_s2003.wav",
+    "dur_s": 7.2,
+    "f0_median_hz": 127.0,
+    "f0_p10_hz": 102.6,
+    "f0_p90_hz": 208.8,
+    "f0_range_st": 12.3,
+    "f0_std_st": 4.5,
+    "rms_dynamic_db": 20.8,
+    "pauses_s": [],
+    "pause_max_s": 0.0
+   },
+   {
+    "file": "L10_t4_s2004.wav",
+    "dur_s": 7.69,
+    "f0_median_hz": 111.2,
+    "f0_p10_hz": 87.7,
+    "f0_p90_hz": 136.1,
+    "f0_range_st": 7.62,
+    "f0_std_st": 3.26,
+    "rms_dynamic_db": 19.3,
+    "pauses_s": [
+     0.53,
+     0.26
+    ],
+    "pause_max_s": 0.53
+   }
+  ],
+  "L11": [
+   {
+    "file": "L11_t1_s2101.wav",
+    "dur_s": 6.24,
+    "f0_median_hz": 273.3,
+    "f0_p10_hz": 265.1,
+    "f0_p90_hz": 281.5,
+    "f0_range_st": 1.04,
+    "f0_std_st": 0.65,
+    "rms_dynamic_db": 22.6,
+    "pauses_s": [],
+    "pause_max_s": 0.0
+   },
+   {
+    "file": "L11_t2_s2102.wav",
+    "dur_s": 6.39,
+    "f0_median_hz": 88.8,
+    "f0_p10_hz": 72.5,
+    "f0_p90_hz": 98.0,
+    "f0_range_st": 5.21,
+    "f0_std_st": 2.13,
+    "rms_dynamic_db": 14.1,
+    "pauses_s": [
+     0.53
+    ],
+    "pause_max_s": 0.53
+   },
+   {
+    "file": "L11_t3_s2103.wav",
+    "dur_s": 6.4,
+    "f0_median_hz": 112.8,
+    "f0_p10_hz": 76.4,
+    "f0_p90_hz": 149.3,
+    "f0_range_st": 11.6,
+    "f0_std_st": 3.9,
+    "rms_dynamic_db": 14.4,
+    "pauses_s": [
+     0.37
+    ],
+    "pause_max_s": 0.37
+   },
+   {
+    "file": "L11_t4_s2104.wav",
+    "dur_s": 7.04,
+    "f0_median_hz": 100.8,
+    "f0_p10_hz": 79.6,
+    "f0_p90_hz": 144.2,
+    "f0_range_st": 10.3,
+    "f0_std_st": 3.72,
+    "rms_dynamic_db": 25.7,
+    "pauses_s": [
+     0.27
+    ],
+    "pause_max_s": 0.27
+   }
+  ],
+  "L1": [
+   {
+    "file": "L1_t1_s1101.wav",
+    "dur_s": 3.84,
+    "f0_median_hz": 91.4,
+    "f0_p10_hz": 72.0,
+    "f0_p90_hz": 101.8,
+    "f0_range_st": 5.99,
+    "f0_std_st": 2.14,
+    "rms_dynamic_db": 14.2,
+    "pauses_s": [],
+    "pause_max_s": 0.0
+   },
+   {
+    "file": "L1_t2_s1102.wav",
+    "dur_s": 3.68,
+    "f0_median_hz": 89.0,
+    "f0_p10_hz": 77.7,
+    "f0_p90_hz": 90.5,
+    "f0_range_st": 2.64,
+    "f0_std_st": 1.21,
+    "rms_dynamic_db": 14.8,
+    "pauses_s": [],
+    "pause_max_s": 0.0
+   },
+   {
+    "file": "L1_t3_s1103.wav",
+    "dur_s": 3.84,
+    "f0_median_hz": 100.8,
+    "f0_p10_hz": 65.5,
+    "f0_p90_hz": 133.8,
+    "f0_range_st": 12.38,
+    "f0_std_st": 3.84,
+    "rms_dynamic_db": 14.3,
+    "pauses_s": [
+     0.51
+    ],
+    "pause_max_s": 0.51
+   }
+  ],
+  "L2": [
+   {
+    "file": "L2_t1_s1201.wav",
+    "dur_s": 4.8,
+    "f0_median_hz": 159.6,
+    "f0_p10_hz": 116.6,
+    "f0_p90_hz": 217.4,
+    "f0_range_st": 10.79,
+    "f0_std_st": 4.11,
+    "rms_dynamic_db": 13.7,
+    "pauses_s": [
+     0.3
+    ],
+    "pause_max_s": 0.3
+   },
+   {
+    "file": "L2_t2_s1202.wav",
+    "dur_s": 4.48,
+    "f0_median_hz": 157.3,
+    "f0_p10_hz": 106.2,
+    "f0_p90_hz": 229.9,
+    "f0_range_st": 13.37,
+    "f0_std_st": 5.25,
+    "rms_dynamic_db": 11.4,
+    "pauses_s": [],
+    "pause_max_s": 0.0
+   }
+  ],
+  "L3": [
+   {
+    "file": "L3_t1_s1301.wav",
+    "dur_s": 3.68,
+    "f0_median_hz": 104.4,
+    "f0_p10_hz": 74.7,
+    "f0_p90_hz": 126.9,
+    "f0_range_st": 9.18,
+    "f0_std_st": 3.54,
+    "rms_dynamic_db": 18.6,
+    "pauses_s": [
+     0.53
+    ],
+    "pause_max_s": 0.53
+   },
+   {
+    "file": "L3_t2_s1302.wav",
+    "dur_s": 3.52,
+    "f0_median_hz": null,
+    "f0_p10_hz": null,
+    "f0_p90_hz": null,
+    "f0_range_st": null,
+    "f0_std_st": null,
+    "rms_dynamic_db": 24.0,
+    "pauses_s": [
+     0.64
+    ],
+    "pause_max_s": 0.64
+   },
+   {
+    "file": "L3_t3_s1303.wav",
+    "dur_s": 2.88,
+    "f0_median_hz": null,
+    "f0_p10_hz": null,
+    "f0_p90_hz": null,
+    "f0_range_st": null,
+    "f0_std_st": null,
+    "rms_dynamic_db": 23.4,
+    "pauses_s": [],
+    "pause_max_s": 0.0
+   }
+  ],
+  "L4": [
+   {
+    "file": "L4_t1_s1401.wav",
+    "dur_s": 2.4,
+    "f0_median_hz": 148.5,
+    "f0_p10_hz": 120.6,
+    "f0_p90_hz": 176.4,
+    "f0_range_st": 6.58,
+    "f0_std_st": 2.7,
+    "rms_dynamic_db": 14.6,
+    "pauses_s": [],
+    "pause_max_s": 0.0
+   },
+   {
+    "file": "L4_t2_s1402.wav",
+    "dur_s": 3.36,
+    "f0_median_hz": 79.1,
+    "f0_p10_hz": 77.7,
+    "f0_p90_hz": 80.5,
+    "f0_range_st": 0.6,
+    "f0_std_st": 0.25,
+    "rms_dynamic_db": 13.9,
+    "pauses_s": [],
+    "pause_max_s": 0.0
+   },
+   {
+    "file": "L4_t3_s1403.wav",
+    "dur_s": 3.68,
+    "f0_median_hz": null,
+    "f0_p10_hz": null,
+    "f0_p90_hz": null,
+    "f0_range_st": null,
+    "f0_std_st": null,
+    "rms_dynamic_db": 19.0,
+    "pauses_s": [],
+    "pause_max_s": 0.0
+   }
+  ],
+  "L5": [
+   {
+    "file": "L5_t1_s1501.wav",
+    "dur_s": 8.32,
+    "f0_median_hz": 117.2,
+    "f0_p10_hz": 98.5,
+    "f0_p90_hz": 150.8,
+    "f0_range_st": 7.38,
+    "f0_std_st": 2.79,
+    "rms_dynamic_db": 16.5,
+    "pauses_s": [
+     0.48,
+     0.62
+    ],
+    "pause_max_s": 0.62
+   },
+   {
+    "file": "L5_t2_s1502.wav",
+    "dur_s": 7.2,
+    "f0_median_hz": 125.9,
+    "f0_p10_hz": 105.4,
+    "f0_p90_hz": 148.4,
+    "f0_range_st": 5.92,
+    "f0_std_st": 2.43,
+    "rms_dynamic_db": 21.7,
+    "pauses_s": [],
+    "pause_max_s": 0.0
+   },
+   {
+    "file": "L5_t3_s1503.wav",
+    "dur_s": 7.68,
+    "f0_median_hz": 111.2,
+    "f0_p10_hz": 87.8,
+    "f0_p90_hz": 132.3,
+    "f0_range_st": 7.1,
+    "f0_std_st": 2.69,
+    "rms_dynamic_db": 17.8,
+    "pauses_s": [
+     0.4,
+     0.5
+    ],
+    "pause_max_s": 0.5
+   }
+  ],
+  "L6": [
+   {
+    "file": "L6_t1_s1601.wav",
+    "dur_s": 6.4,
+    "f0_median_hz": 131.9,
+    "f0_p10_hz": 123.8,
+    "f0_p90_hz": 150.7,
+    "f0_range_st": 3.41,
+    "f0_std_st": 1.36,
+    "rms_dynamic_db": 13.4,
+    "pauses_s": [],
+    "pause_max_s": 0.0
+   },
+   {
+    "file": "L6_t2_s1602.wav",
+    "dur_s": 6.4,
+    "f0_median_hz": 102.0,
+    "f0_p10_hz": 92.5,
+    "f0_p90_hz": 120.6,
+    "f0_range_st": 4.6,
+    "f0_std_st": 1.77,
+    "rms_dynamic_db": 19.6,
+    "pauses_s": [],
+    "pause_max_s": 0.0
+   }
+  ],
+  "L7": [
+   {
+    "file": "L7_t1_s1701.wav",
+    "dur_s": 7.04,
+    "f0_median_hz": 122.7,
+    "f0_p10_hz": 105.1,
+    "f0_p90_hz": 151.4,
+    "f0_range_st": 6.32,
+    "f0_std_st": 2.57,
+    "rms_dynamic_db": 12.4,
+    "pauses_s": [
+     0.21
+    ],
+    "pause_max_s": 0.21
+   },
+   {
+    "file": "L7_t2_s1702.wav",
+    "dur_s": 5.92,
+    "f0_median_hz": 88.3,
+    "f0_p10_hz": 79.1,
+    "f0_p90_hz": 103.2,
+    "f0_range_st": 4.6,
+    "f0_std_st": 1.88,
+    "rms_dynamic_db": 15.4,
+    "pauses_s": [
+     0.4
+    ],
+    "pause_max_s": 0.4
+   },
+   {
+    "file": "L7_t3_s1703.wav",
+    "dur_s": 6.72,
+    "f0_median_hz": 217.4,
+    "f0_p10_hz": 177.0,
+    "f0_p90_hz": 248.5,
+    "f0_range_st": 5.88,
+    "f0_std_st": 2.39,
+    "rms_dynamic_db": 11.8,
+    "pauses_s": [],
+    "pause_max_s": 0.0
+   }
+  ],
+  "L8": [
+   {
+    "file": "L8_t1_s1801.wav",
+    "dur_s": 6.56,
+    "f0_median_hz": 157.3,
+    "f0_p10_hz": 127.2,
+    "f0_p90_hz": 180.5,
+    "f0_range_st": 6.06,
+    "f0_std_st": 2.45,
+    "rms_dynamic_db": 17.7,
+    "pauses_s": [
+     0.45,
+     0.19
+    ],
+    "pause_max_s": 0.45
+   },
+   {
+    "file": "L8_t2_s1802.wav",
+    "dur_s": 6.72,
+    "f0_median_hz": 115.8,
+    "f0_p10_hz": 68.8,
+    "f0_p90_hz": 137.8,
+    "f0_range_st": 12.02,
+    "f0_std_st": 4.38,
+    "rms_dynamic_db": 16.1,
+    "pauses_s": [
+     0.42
+    ],
+    "pause_max_s": 0.42
+   },
+   {
+    "file": "L8_t3_s1803.wav",
+    "dur_s": 6.24,
+    "f0_median_hz": 269.2,
+    "f0_p10_hz": 226.3,
+    "f0_p90_hz": 337.2,
+    "f0_range_st": 6.9,
+    "f0_std_st": 2.31,
+    "rms_dynamic_db": 17.1,
+    "pauses_s": [
+     0.24
+    ],
+    "pause_max_s": 0.24
+   }
+  ],
+  "L9": [
+   {
+    "file": "L9_t1_s1901.wav",
+    "dur_s": 8.64,
+    "f0_median_hz": 192.5,
+    "f0_p10_hz": 137.7,
+    "f0_p90_hz": 223.7,
+    "f0_range_st": 8.4,
+    "f0_std_st": 3.13,
+    "rms_dynamic_db": 11.4,
+    "pauses_s": [],
+    "pause_max_s": 0.0
+   },
+   {
+    "file": "L9_t2_s1902.wav",
+    "dur_s": 8.8,
+    "f0_median_hz": 119.2,
+    "f0_p10_hz": 103.8,
+    "f0_p90_hz": 147.6,
+    "f0_range_st": 6.1,
+    "f0_std_st": 2.44,
+    "rms_dynamic_db": 15.0,
+    "pauses_s": [],
+    "pause_max_s": 0.0
+   },
+   {
+    "file": "L9_t3_s1903.wav",
+    "dur_s": 7.04,
+    "f0_median_hz": 143.4,
+    "f0_p10_hz": 110.0,
+    "f0_p90_hz": 193.7,
+    "f0_range_st": 9.79,
+    "f0_std_st": 3.79,
+    "rms_dynamic_db": 13.1,
+    "pauses_s": [],
+    "pause_max_s": 0.0
+   }
+  ]
+ }
+}

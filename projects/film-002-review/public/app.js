@@ -217,7 +217,7 @@
     return `<section class="summary-card card-head-wrap">
       <div class="card-head">
         <div><h2>Summary</h2><p class="sub">Round 2 · documented setups · raw audio.</p></div>
-        <span class="mini-pill">Film 002 pick · B2 Qwen Custom Aiden</span>
+        <span class="mini-pill">Film 002 pick · B2 Qwen Custom Aiden + bespoke score v2</span>
       </div>
       <div class="summary-inner">
         <div class="summary-metrics">
@@ -479,7 +479,7 @@
         ? { state: 'todo', title: 'B2 read + mix draft ready to hear', hint: 'Qwen Custom Aiden is selected. Listen to the new read and provisional mix; final approval is still open.' }
         : { state: 'todo', title: 'A voice you like', hint: 'Listen to the voices and tell us your favourite.' },
       { state: sceneOk ? 'done' : 'todo', title: sceneOk ? 'Scene 1 approved' : 'Your OK on Scene 1', hint: sceneOk ? 'Scene 1 is locked.' : 'Watch Scene 1 and approve it or ask for changes.' },
-      { state: 'todo', title: 'New music that fits the story', hint: 'Coming next; the current Cirrus bed is provisional.' },
+      { state: 'todo', title: 'Bespoke score v2 — listen + approve', hint: 'New hand-coded score replaces the rejected Cirrus bed. Listen solo or in the mix; owner approval is still open.' },
       { state: 'todo', title: 'Finished sound mix', hint: 'Mixed and checked on phone, earbuds and laptop.' },
       { state: 'stop', title: 'Ready to upload', hint: 'Not yet. Everything above needs to be finished first.' }
     ];
@@ -515,7 +515,8 @@
         <span class="cmp-dur">${fmt(l.speechSeconds, 1)} s</span>
       </div>`).join('');
     const clips = [
-      data.mixUrl ? `<button class="chip-play fv-primary" type="button" data-play="${esc(data.mixUrl)}" data-title="${esc(data.mixTitle || 'B2 provisional mix')}" data-key="final-mix">${ICONS.play}<span>${esc(data.mixLabel || 'Provisional mix · B2 voice + current bed')}</span></button>` : '',
+      data.mixUrl ? `<button class="chip-play fv-primary" type="button" data-play="${esc(data.mixUrl)}" data-title="${esc(data.mixTitle || 'B2 provisional mix')}" data-key="final-mix">${ICONS.play}<span>${esc(data.mixLabel || 'Provisional mix · B2 voice + bespoke score')}</span></button>` : '',
+      data.scoreUrl ? `<button class="chip-play" type="button" data-play="${esc(data.scoreUrl)}" data-title="${esc(data.scoreTitle || 'Bespoke score v2')}" data-key="final-mix">${ICONS.play}<span>${esc(data.scoreLabel || 'Bespoke score only · 53 s')}</span></button>` : '',
       data.stemUrl ? `<button class="chip-play" type="button" data-play="${esc(data.stemUrl)}" data-title="${esc('B2 voice stem solo · 53 s')}" data-key="final-mix">${ICONS.play}<span>Voice stem solo</span></button>` : ''
     ].join('');
     return `<section class="card final-voice-card" id="final-voice">

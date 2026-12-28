@@ -1,59 +1,53 @@
 # 00 — Principles
 
-Short, firm rules. Everything else in this folder exists to enforce them.
+Short, firm rules for every new Contact Sheet film. The detailed workflow lives in [`18-new-film-playbook.md`](18-new-film-playbook.md) through [`21-craft-rules.md`](21-craft-rules.md).
 
 ## What we are making
-A short film a stranger watches to the end and then shows someone else. Not a "content piece", not a deck, not a dashboard. The test for every frame, every line and every sound: *would this survive in a cinema?*
+
+A short film a stranger watches to the end and then shows someone else. Not a content piece, a deck or a dashboard. Test every frame, line and sound against one question: would this hold up in a cinema, and does it explain one thing clearly?
 
 ## The ten rules
 
-1. **The wheel exists. Find it before you build a wheel.**
-   Before designing a workflow, survey what shipped on X and GitHub in 2026. Adopt the best skill or repo, put it in `skills/vendor/`, credit it, and build only the missing driver. Current list: `docs/06-tools-landscape-2026.md`.
+1. **Use the wheel before building one.** Survey what already shipped locally or under a permissive licence; adopt only what is clean, credited and compatible with the no-paid-API rule.
+2. **No generated pixels.** No AI image or video generation. Picture is hand-coded Three.js/Remotion with licensed free assets where needed.
+3. **No arbitrary caps.** No fixed shot count, agent cap or iteration cap. The story sets the shots; platform limits remain real. New-film format targets are in `docs/18`.
+4. **One idea, child-level words.** A viewer should be able to repeat the explanation at dinner. If a picture carries it, the voice stays quiet.
+5. **Every line answers the line before it.** Write one spoken paragraph, then split it into beats. Keep concrete actors and verbs.
+6. **Pictures, not dashboards.** No HUD chips, frosted cards, neon bars, odometer counters or gradient headlines. In-world explanatory graphics and clean captions are format; taste still governs them.
+7. **Restraint is the luxury signal.** One type moment per beat. One accent colour. Deliberate camera moves and quiet frames.
+8. **Finish every frame like film.** Halation, glow, print curve, grade, lens character and grain. The clean render is the negative; `scripts/finish.py` is the print. New films start from `presets/look-new-standard.json`.
+9. **Sound is half the film.** One consistent human narrator, licensed or recorded music/ambience/foley, a real licence ledger, a human listening gate, and an audio master that measures −14 LUFS ±1 and ≤ −1 dBTP on the decoded delivery.
+10. **Look, name, change, verify.** Test the riskiest beat first. Inspect first/last frames, joins, small text and the 360 px phone view. Check the delivered file by measurement and by the owner's eye and ear.
 
-2. **No generated pixels, ever.**
-   No AI image or video tools. All picture is hand-coded 3D and type (Three.js in Remotion). This is a craft constraint, not a limitation: it is the only way we get deterministic, art-directed frames.
+## How the work proceeds
 
-3. **No caps.**
-   No fixed shot count, no word cap, no duration cap, no agent cap, no iteration cap, no resolution ceiling. The story decides. Add a shot if the film needs one. Hold the last frame if it breathes. Only platform limits (9:16, ≤ 3 min for Shorts) are real.
+- Write the film as two sentences: this happens, so that happens.
+- Lock the claim ledger, script, narrator plan and visual kit before shot code.
+- Prepare the music selection pack and get the owner's choice before scenes are built.
+- Build one 5–12 second scene at a time; deliver its review package; wait for `APPROVED_LOCKED`.
+- On changes, compare matched A/B evidence and re-open affected scenes rather than silently rebuilding the whole film.
+- Finish only after every scene is approved, then run preflight and the owner's final watch/listen/loop test.
 
-4. **Sparse narration, child-level words.**
-   Viewers watch, they don't read. 100–140 words per 70–90 s film. One idea, one thread. If a picture can carry it, the voice stays quiet.
+## Project directory contract
 
-5. **Every line is a reply to the line before it.**
-   Write one paragraph, split into lines. No line starts a new topic. Freeze it with `linter.py`.
+A project created by `scripts/new_film.py` contains:
 
-6. **Pictures, not graphics.**
-   If it looks like a dashboard (chips, cards, bars, counters, gradient words), it is wrong. A light on the Moon's surface beats a bar chart.
-
-7. **Restraint is the luxury signal.**
-   One type moment per beat. One accent colour. Slow camera glides with long ease-in-out. Quiet frames. The research stats behind this are in `docs/03-visual-language.md`.
-
-8. **Finish every frame like film.**
-   Halation, soft glow, print curve, three-zone grade, lens character, animated grain. The clean render is the negative; `scripts/finish.py` is the print.
-
-9. **Sound is half the film.**
-   Licensed orchestral score (Scott Buckley, CC-BY 4.0), edited to the beats. Custom-designed sub booms, risers and room tone, not game-pack SFX. Dialogue chain, 4–5 dB ducking, master to −14 LUFS / −1.2 dBTP.
-
-10. **Look, name, change, verify.**
-    Test the riskiest shot first. Make a workprint early. Inspect the first and last frame, every join, fast motion, small text. Check the delivered file by measurement and by eye.
-
-## How the agents work (adopted from `make-the-film`)
-- Write the whole film as **two sentences**: this happens, so that happens (what is different at the end).
-- **Test the biggest doubt first** (for us: the booster catch and the ship catch reads, the 81 points of light read as 81 launches).
-- Build a **workprint**: all shots, all sound, one clock, rough quality.
-- Then **look, name what a viewer would miss or misread, change the cause, look again**.
-- Finish with **measurement** (duration, loudness, peak, frame checks) and **by eye** (contact sheets from the delivered file).
-
-## Directory contract for every project
-```
+```text
 <project>/
-  script.json            locked script (linted)
-  public/voice/raw/      VoxCPM2 takes + summary.json + pauses.json
-  public/music/          licensed score
-  public/mix.wav         final audio master
-  src/timeline.ts        generated: shots + line timings from measured voice
-  src/shots/             one file per shot
-  audio/build-mix.py     music edit + cues + voice chain + duck + master
-  out/raw/               clean render (1080x1920) and finished 2K + ProRes master
-  out/thumb.jpg  out/publish.md  out/report.json
+  film-brief.json / film-brief.md      draft brief to fill and approve
+  sound-licence-ledger.csv             final music, ambience, foley rights
+  NEW-FILM-CHECKLIST.md                default workflow checklist
+  review/
+    review-log.csv                     one row per scene; owner marks APPROVED_LOCKED
+    scene-config.json                  structured Review-UI config
+    versions/                          saved config snapshots for revert
+    audit-log.jsonl                    Review-UI action log
+    scene-XX-.../                      per-scene clip, stills, NOTES, craft review
+  audio/review/                        cues.json, sound_craft.json, audio_master.json
+  audio/music-candidates/              candidates, demos, ledgers, OWNER-CHOICE.md
+  qa/craft-review/                     final craft packet (metrics.json, report.md, packet.png)
+  qa/ab/                               blind matched A/B outputs
+  out/                                 raw renders and finished deliverables
 ```
+
+Old film directories, presets, renders and notes are not kept in Filmcraft.

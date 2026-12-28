@@ -1,6 +1,6 @@
 # SG source register - search, AI answers and discovery (26 Dec 2026)
 
-**Checked:** 25-26 December 2026 (pages fetched/read; primary source URLs for Film 003 checked separately on 26 Dec 2026).
+**Checked:** 25-26 December 2026 (pages fetched/read; current-film source URLs are checked per project).
 
 **Grades used here**
 
@@ -33,7 +33,7 @@
 | SG18 | YouTube Help - YouTube tools to translate your content | https://support.google.com/youtube/answer/4792576?hl=en | A | Translated metadata may increase reach and discoverability; translated titles/descriptions can appear in search for viewers in other languages; subtitles/captions help accessibility | Checked 26 Dec 2026 |
 | SG19 | YouTube Help - Translate your own video titles & descriptions | https://support.google.com/youtube/answer/6289575?hl=en | A | Studio -> Subtitles -> select video -> Add language -> Title and description -> Add -> Enter translated title/description -> Publish | Checked 26 Dec 2026; any translation should be human-checked for claim accuracy |
 | SG20 | YouTube Help - Video Chapters | https://support.google.com/youtube/answer/9884579?hl=en | A | Owned chapters need at least three timestamps in ascending order starting at 00:00 and a 10 s minimum; transcripts may show chapters | Checked 26 Dec 2026; not recommended for a 51.6 s Short |
-| SG21 | YouTube Help - Disclosing use of GenAI content | https://support.google.com/youtube/answer/14328491?hl=en | A | Creators must disclose realistic AI-generated/altered content (e.g. realistic scene that didn't occur, real person saying/doing something they didn't, altering real footage, AI music as main focus); non-realistic content and minor production assistance are listed as not requiring disclosure; labels/penalties for non-disclosure | Checked 26 Dec 2026; Film 003 is stylised procedural CG, not a realistic synthetic scene; uploader makes the final disclosure call |
+| SG21 | YouTube Help - Disclosing use of GenAI content | https://support.google.com/youtube/answer/14328491?hl=en | A | Creators must disclose realistic AI-generated/altered content (e.g. realistic scene that didn't occur, real person saying/doing something they didn't, altering real footage, AI music as main focus); non-realistic content and minor production assistance are listed as not requiring disclosure; labels/penalties for non-disclosure | Checked 26 Dec 2026; new-standard picture is stylised procedural CG and narration is human; uploader makes the final disclosure call |
 
 ---
 
@@ -44,10 +44,10 @@
 
 ## Not relied on
 
-- Vendor blogs and product marketing claiming exact "AI citation share" percentages for YouTube or social platforms (e.g. AI-visibility vendors), unless independently verifiable and clearly labelled; none are used in Film 003's packaging or claims.
+- Vendor blogs and product marketing claiming exact "AI citation share" percentages for YouTube or social platforms (e.g. AI-visibility vendors), unless independently verifiable and clearly labelled; none are relied on for new-standard packaging or claims.
 - Any `llms.txt`, chunking, FAQ-schema or special-schema "GEO hack" advice.
 - Any claim of guaranteed citations, rankings, traffic or virality.
 
-## Film 003 factual source links (separate from this register)
+## Per-film factual source links
 
-The upload description and pinned comment use primary sources tracked in [../2026-12-24-power-bill/02-sources.md](../2026-12-24-power-bill/02-sources.md) and the claim ledger [../2026-12-24-power-bill/01-claim-ledger.md](../2026-12-24-power-bill/01-claim-ledger.md). Link check on 26 Dec 2026: PJM 22 Dec 2026 release, PJM 2029/2030 results PDF, PJM 2024/2025 results PDF, PJM 30 Jul 2024 release, Monitoring Analytics 2028/29 Part A PDF, Monitoring Analytics Q3 2026 SOM PDF, Congress.gov H.R. 2347 enrolled text and CRS R48553 PDF all returned HTTP 200; the old Utility Dive 23 Dec 2026 link in the pre-refresh description returned 404 and was removed from the upload copy.
+Each film's upload description and pinned comment use primary sources tracked in that project's claim ledger and `film-brief.json`. Re-check every link before posting; dead links are removed or replaced with a verified primary source.

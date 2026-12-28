@@ -1,0 +1,90 @@
+{
+  "project": "film-005",
+  "film_number": 5,
+  "status": "production-ready",
+  "working_title": "REPLACE: short working title",
+  "title": "REPLACE: clean final title",
+  "lane": "ordinary_thing_behaving_strangely",
+  "one_idea": true,
+  "idea_sentence": "REPLACE: one sentence naming the ordinary thing, the strange behaviour and the true mechanism.",
+  "runtime_sec": 52,
+  "visual_stages": 4,
+  "questions_count": 1,
+  "reveal_start_sec": 40,
+  "script": {
+    "words": 165,
+    "primary_sources": 3,
+    "claim_ledger": true,
+    "caveat_count": 0,
+    "policy_estimate_chain": false,
+    "legal_caveat": false
+  },
+  "narrator": {
+    "type": "human",
+    "name": "REPLACE: narrator legal name or credited name",
+    "consistent_channel_voice": true,
+    "approved": true,
+    "placeholder": false,
+    "licence": "REPLACE: written release (worldwide/perpetual Contact Sheet YouTube/social use) + file path"
+  },
+  "visual_wink": {
+    "present": true,
+    "duration_sec": 0.8,
+    "pg": true,
+    "deadpan": true,
+    "tied_to_mechanism": true,
+    "claim_safe": true,
+    "motif": "REPLACE: one silent visual wink tied to the mechanism + amber-dot / cs. motif"
+  },
+  "loop": {
+    "designed": true,
+    "first_last_frame_match": true,
+    "re_frames_opening_line": true,
+    "no_cta": true
+  },
+  "sound": {
+    "licensed_recorded": true,
+    "synth_only": false,
+    "ai_audio": false,
+    "audition": {
+      "music": 8,
+      "ambience": 8,
+      "foley": 7,
+      "mix": 8,
+      "voice": 9,
+      "phone_speaker": true,
+      "earbuds": true,
+      "laptop": true,
+      "owner_signoff": true
+    },
+    "target_lufs": -14.0,
+    "true_peak_dbtp": -1.0
+  },
+  "visuals": {
+    "engine": "three.js",
+    "ai_generated_assets": false,
+    "free_licensed_assets": true,
+    "asset_ledger": true,
+    "blender_role": "none"
+  },
+  "craft": {
+    "modules": ["feel.ts", "motionPost.ts"],
+    "director_intent_recorded": true,
+    "scene_craft_review": true,
+    "full_craft_review_packet": true,
+    "blind_ab_for_look_changes": true,
+    "sound_craft_report": true,
+    "audio_master_gate": true,
+    "notes": "Use only the modules the film needs; all numbers are starting values, advisory until calibrated."
+  },
+  "metadata": {
+    "clean_title": true,
+    "hashtags": ["#ReplaceTopic", "#ReplaceField"],
+    "hashtags_in_title": false,
+    "description_placeholder_note": false,
+    "source_count": 3,
+    "primary_country": "US",
+    "upload_window": "US 7-10pm ET (primary)",
+    "audience_countries": ["US", "AU", "UK", "CA"]
+  }
+}

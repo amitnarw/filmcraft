@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "film_number": 5,
+  "title": "New Contact Sheet film",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "look_tokens": {
+    "palette": "warm-paper-amber-blueprint",
+    "grade": ["neutral", "warm-paper", "blueprint-ink", "amber-noir"],
+    "caption_sizes": ["small", "standard", "large"],
+    "caption_safe_zone": {
+      "x": 0.08,
+      "y": 0.74,
+      "w": 0.84,
+      "h": 0.14
+    }
+  },
+  "scenes": [
+    {
+      "id": "01",
+      "slug": "scene-01",
+      "title": "Scene 01 — replace with the first review block",
+      "start_frame": 0,
+      "end_frame": 300,
+      "handle_frames": 0,
+      "trim": {
+        "in": 0,
+        "out": 0
+      },
+      "visibility": {
+        "captions": true,
+        "labels": true,
+        "arrows": true,
+        "wink": false
+      },
+      "captions": [
+        {
+          "id": "c1",
+          "text": "Replace with the first caption chunk.",
+          "start_frame": 0,
+          "end_frame": 60,
+          "size": "standard",
+          "safe_zone": true
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "Replace with a label or remove it.",
+          "x": 0.5,
+          "y": 0.38,
+          "anchor": "center",
+          "side": "top",
+          "show": true,
+          "leader": true,
+          "opacity": 1
+        }
+      ],
+      "look": {
+        "token": "warm-paper",
+        "opacity": 1,
+        "grain": 0.03,
+        "vignette": 0.2
+      },
+      "music": {
+        "candidate": "A",
+        "cue": "bed",
+        "source_in_sec": 0,
+        "source_out_sec": 10,
+        "crossfade_sec": 0.8,
+        "stems": {
+          "music_db": 0,
+          "ambience_db": -6,
+          "foley_db": -4,
+          "voice_db": 0
+        },
+        "master_target_lufs": -14
+      },
+      "render": {
+        "chunk_key": "scene-01",
+        "dirty_note": ""
+      }
+    }
+  ]
+}

@@ -1,8 +1,1 @@
 film,scene_id,slug,in_sec,out_sec,clip_path,stills_path,status,version,submitted_date,owner_notes,approved_date,locked,reopen_reason
-002,01,window-hook,0.00,11.00,review/scene-01-window-hook/scene-01.mp4,review/scene-01-window-hook/qa/contact-sheet-360.jpg,NOT_STARTED,v1,,, , ,false,
-002,02,three-panes,11.00,18.10,review/scene-02-three-panes/scene-02.mp4,review/scene-02-three-panes/qa/contact-sheet-360.jpg,NOT_STARTED,v1,,, , ,false,
-002,03,no-hole,18.10,22.90,review/scene-03-no-hole/scene-03.mp4,review/scene-03-no-hole/qa/contact-sheet-360.jpg,NOT_STARTED,v1,,, , ,false,
-002,04,pressure-load,22.90,35.10,review/scene-04-pressure-load/scene-04.mp4,review/scene-04-pressure-load/qa/contact-sheet-360.jpg,NOT_STARTED,v1,,, , ,false,
-002,05,bridge,35.10,39.90,review/scene-05-bridge/scene-05.mp4,review/scene-05-bridge/qa/contact-sheet-360.jpg,NOT_STARTED,v1,,, , ,false,
-002,06,reveal-wink,39.90,46.65,review/scene-06-reveal-wink/scene-06.mp4,review/scene-06-reveal-wink/qa/contact-sheet-360.jpg,NOT_STARTED,v1,,, , ,false,
-002,07,idle-fail-loop,46.65,53.00,review/scene-07-idle-fail-loop/scene-07.mp4,review/scene-07-idle-fail-loop/qa/contact-sheet-360.jpg,NOT_STARTED,v1,,, , ,false,

@@ -1,184 +1,74 @@
 # Filmcraft
 
-A personal film studio that lives on disk. Every video project reuses the same hard-won rules, scripts, skills and research so nothing is rediscovered or re-invented. Started 23 Dec 2026 after the first Moon Base film (`moonbase-video/`) was rejected for looking and sounding like default AI output.
+Filmcraft is a local-first, forward-only film studio for **Contact Sheet** short-form explainers: hand-coded Three.js/Remotion picture, a consistent human narrator, licensed or recorded sound, deterministic craft review, and owner-controlled scene and music gates.
 
-## House rules (non-negotiable)
+This workspace contains only the current new-film standard. Old films, old presets, old dossiers and legacy compatibility paths are intentionally not kept here.
 
-1. **No image or video generation.** Picture is 100% hand-coded 3D and motion graphics (Three.js inside Remotion). No AI video, no AI images.
-2. **No artificial caps.** No fixed shot count, word cap, duration cap, agent cap, iteration cap or resolution ceiling. The story decides the shots. Platform limits (Shorts up to 3 min, 9:16) are the only fence.
-3. **Humans don't talk much.** Sparse narration, child-level vocabulary, one idea. Picture and music carry the film. *(Amended 25 Dec 2026 for the 2026 Zack format; see amendments (a).)*
-4. **Every line is linked to the one before it.** Write the script as one continuous spoken paragraph first, then split it into beats.
-5. **Write like a person.** No em dash, no en dash, no "not X but Y", no rule-of-three lists, no inflation phrases, no stock openers, no recap endings. Run `scripts/linter.py` before recording.
-6. **No AI-slop design.** No giant ALL-CAPS headlines, no gradient words, no tracked overlines, no HUD chips, no frosted glass, no neon bars, no stat cards, no odometer counters. One restrained type moment per beat. *(In-world explanatory graphics and the continuous caption track are part of the measured format; taste rules still apply. See amendments (d).)*
-7. **High-budget finish is mandatory.** Clean render → film finishing pass (halation, glow, print curve, grade, lens character, grain) → 2K vertical export + ProRes master. Audio post: dialogue chain, custom-designed cues, CC-BY music, ducking, −14 LUFS master. *(Amended 25 Dec 2026: reference loudness target and native 1080p path; see amendments (c).)*
-8. **Research first, adopt the wheel.** Check what shipped on X and GitHub in 2026 before building anything. Record every adopted skill here with license, stars and date.
-9. **Facts are verified per claim** with a source and date. If a fact changes (e.g. Ship 43 catch), rewrite the line rather than hedging.
-10. **Look at the work.** Stills from every shot, A/B before/after the finish, first/last frames, every join, contact sheets of the final master.
+## Non-negotiable standard
 
-### House rules amendments (2026-12-25)
+1. **Hand-coded picture.** No AI image or video generation. Picture is Three.js inside Remotion; AI-generated visual assets are not allowed.
+2. **One idea, one film.** An ordinary thing, behaving strangely, and the true reason why. Default runtime 45–55 seconds; 60 seconds only when the story earns it.
+3. **One consistent human narrator.** Written consent/licence on file, same channel voice across films, no synthetic or placeholder voice in a new film.
+4. **Licensed or recorded sound.** Music, ambience and foley come from licensed or recorded sources, with a licence ledger and a human listening gate. No AI audio and no synth-only bed by default.
+5. **Owner music choice up front.** Before scenes are built, prepare 3–5 licensed candidates with exact source sections, matched demos and a choice sheet. The owner chooses; only the chosen track enters the final ledger.
+6. **One scene at a time.** Lock the global kit, split the film into 5–12 second blocks, build one scene, deliver its review package, and wait for the owner to mark it `APPROVED_LOCKED` before starting the next.
+7. **Craft review is evidence, not decoration.** Use the deterministic modules in `templates/threejs/`, run `scripts/craft_review.py` packets per scene and on the final film, and use a blind matched A/B for look or feel changes to an approved scene.
+8. **The audio master gate is mandatory.** `scripts/finish.py --audio ...` always runs the bounded audio-master loop. Delivery must measure −14 LUFS ±1 and ≤ −1 dBTP on the decoded file.
+9. **Verify before calling anything finished.** Preflight must pass; the owner still does the final watch, listen and loop test.
+10. **No paid APIs and no hidden shortcuts.** Everything runs locally or on owned hardware. All facts, assets and credits are traceable.
 
-Measured 24–25 Dec 2026 research (`research/2026-12-24-reference-study/`) amends the rules where old wording contradicts the 2026 Zack D. Films format. Where a rule is marked amended, this section wins. Canonical specs: [`docs/09-zack-format-bible.md`](docs/09-zack-format-bible.md) (format bible) and [`research/2026-12-24-reference-study/05-synthesis-film003-rebuild-spec.md`](research/2026-12-24-reference-study/05-synthesis-film003-rebuild-spec.md) (Film 003 rebuild spec). If older docs or skills disagree, these two govern.
-
-- **(a) Narration is steady, not sparse (amends rule 3).** 2026 Zack narration is continuous speech at about 2.8 wps, density target ≥0.90 (aim 0.95), no gap over 0.8 s except two storyboarded 0.4 s pauses. Plain words at about grade 7, one idea per sentence, clause-chained sentences (reference median 16 words; rebuild draft mean 13.4).
-- **(b) Voice: one anchor and one style session.** **Historical for Film 001–003; Film 004+ uses (g): one consistent human narrator.** One clean, consented narrator anchor (6–30 s dry speech, calibrated gates, transcript and consent sidecar) plus one style setting for the whole film. No per-line style prompts, no multiple voices. VoxCPM2 only for historical/legacy prototypes; a later synthetic extension is a consented, owner-approved exception, not the default. Human audition is mandatory before a voice ships.
-- **(c) Delivery and loudness (amends rule 7).** Reference sound target is −11±1 LUFS with a wall-to-wall low/mid bed about 16 dB under speech in pauses, tail 0.55–0.65 s, true peak ≤ −1 dBTP. House −14 LUFS is an exception only when explicitly chosen and labelled. Native 1080p is a valid delivery path (Film 003 v1 precedent, `presets/look-power-bill.json`), not a forced 2K or ProRes master; use 2K/ProRes when the machine and disk allow.
-- **(d) In-world graphics and captions are format, not slop (clarifies rule 6).** Measured 2026 clips carry large in-world explanatory graphics and a continuous caption track from frame 0: 2–3-word direct swaps, 2.2–2.8% glyph fill (2.9–3.2% with outline), centre 77.5–78.4%, white fill with near-black outline and soft shadow. House anti-slop rules still govern taste: no HUD chips, frosted glass, neon bars, odometer counters or gradient headlines; one restrained type moment per beat.
-- **(e) Canonical specs.** `docs/09-zack-format-bible.md` and `research/2026-12-24-reference-study/05-synthesis-film003-rebuild-spec.md` replace older format and voice guidance in this repo where they conflict.
-- **(f) Conversation-first override (25 Dec 2026, owner decision).** When the owner asks for natural human talk, use `skills/natural-talk-pass` first. The "never open with a question", "clause-chained carriers 15-22 words" and measured Zack shape rules in (a) and the 25 Dec 2026 updates do NOT apply; natural question->answer openings, short turns and callbacks win. The banned-slop list and claim gates still apply.
-- **(g) Film 004+ short-form override (26 Dec 2026, owner decision).** For every new film from Film 004 onward, [`docs/18-film004-shortform-playbook.md`](docs/18-film004-shortform-playbook.md), `skills/ordinary-mystery-short/SKILL.md` and `scripts/validate_film004.py` govern. They supersede (a)–(f) and older skills where they conflict: 45–55s "ordinary thing, behaving strangely — and the true reason why" (up to 60s only if earned); one idea, ≤2 questions, reveal held to final 10–15s; one consistent **human narrator** (VoxCPM2 is legacy/consented fallback only, no TTS/proxy in final); one silent PG visual wink with recurring amber-dot/`cs.` motif; frame-1 = last-frame loop; one designed loop; **licensed/recorded music, ambience and foley** instead of homemade synth default (Film 003's 2/10 sound verdict; no un-auditioned cues); human sound audition ≥7/10 on phone/earbuds/laptop is a blocking gate; decoded master ≈−14 LUFS integrated / TP ≤−1 dBTP; Three.js + curated free GLB/HDRIs (Blender only as optional asset converter/baker/hero plate via headless Python, no full pipeline switch now); English (US), US→AU→UK→CA→NZ/IE audience priority; Shorts = reach, long-form/sponsorship = later earnings; clean title with no hashtags and no placeholder-voice note in final. Preflight: `python scripts/validate_film004.py --brief <project>/film004-brief.json --ledger <project>/sound-licence-ledger.csv` must PASS before production/publish. Research: `research/2026-12-26-film004-shortform/`. Films 001 and 003 are published archives; Film 002 remains a pilot and must meet (g) before publishing. *(27 Dec 2026 owner renumber: the launch film previously called Film 004 is now **Film 002 — Why Airplane Windows Have a Tiny Hole**; the old Film 002 Five-Second Rule pilot is retired and not for upload; this playbook and validator still govern all new-standard films from the renumbered Film 002 onward.)*
-- **(h) Scene-by-scene owner review (27 Dec 2026, owner decision).** Do **not** build/render/finish the whole film and then let the owner review the whole thing. Lock the global kit (script, claim ledger, timing, visual/label/caption kit, clean licensed/recorded audio identity, narrator spec), split the film into **5–12 s scene blocks**, build **one scene at a time**, deliver only that scene's review clip + 360 px stills + notes, and wait for the owner's **APPROVED** or change notes before unlocking the next scene. Approved scenes are locked; full assembly/finish/upload QA happens only after every scene is approved. Canonical workflow: [`docs/19-scene-by-scene-review.md`](docs/19-scene-by-scene-review.md); templates: `templates/scene-review/`; applies to every new film from Film 002 onward and any not-yet-uploaded film where feasible. Independent workstreams (claims, script, audio stems, thumbnail concepts, QA scripts) may still run in parallel across subagents, but scene approval gates are sequential. Film 002 baseline preview already exists; its 7 review blocks start at Scene 1 only.
-- **(i) Music selection pack / owner listening gate (27 Dec 2026, owner decision).** At the global-kit stage — before scenes are built — the music supervisor prepares **3–5 licensed candidate cues** (editor's selected pick + alternatives), each with exact source section/timestamps for this film, a level-matched 25–35 s audition demo covering the opening section + reveal-to-tail section, and the exact licence/attribution; plus a short recommendation note. The **owner listens to all demos and chooses** the cue before it is locked into final stems/scenes (`audio/music-candidates/OWNER-CHOICE.md`). Only the chosen track enters the film's final `sound-licence-ledger.csv`; candidate rows stay in the candidate ledger. No AI music/paid APIs/unlicensed previews. Canonical doc: [`docs/20-music-selection-and-review.md`](docs/20-music-selection-and-review.md); templates: `templates/music-review/`. Film 002's *Cirrus* cue is provisional until the owner hears the alternatives pack.
-- **(j) Craft review + deterministic craft modules (27 Dec 2026).** New-standard films use the clean-room craft kit: start from `templates/threejs/` with `frameClock.ts` (`feel.ts` + `motionPost.ts` default; `weather.ts`/`placeDressing.ts` where the subject needs them; reference wiring `craft-integration.example.tsx`); no TAA, velocity reprojection blur, SSR or SSGI; deterministic closed-form functions only. Every scene review package includes a `scripts/craft_review.py` packet (`metrics.json`, `report.md`, `packet.png` ≤8 tiles with burned frame numbers); look/feel changes to an approved scene get a blind matched A/B with `blind/ab-key.json` unopened until the verdict. All numeric thresholds are **starting values/advisory** until calibrated; the owner's eye decides. Canonical: [`docs/21-craft-rules.md`](docs/21-craft-rules.md), `docs/19`. Existing film projects are wired separately.
-- **(k) Sound craft + audio-master default + project preflight (27 Dec 2026).** `scripts/sound_craft.py` checks cue onsets (0..+1 frame late), repeated-take rotation and hit-over-bed (3–6 dB, advisory) from `audio/review/cues.json` → `audio/review/sound_craft.json`. `scripts/finish.py` now runs the audio master gate **by default** whenever `--audio` is passed (bounded candidates; delivery replaced only when decoded ≈−14 LUFS ±1 and TP ≤−1 dBTP); save `audio/review/audio_master.json`. Legacy archives only may use `--no-audio-master` / `--legacy-audio`. New projects scaffold with `python scripts/new_film.py ...`; preflight for new films is `python scripts/validate_film004.py --brief ... --ledger ... --project <project>`, which also checks the craft-review packet, audio-master report, sound-craft report, music pack `OWNER-CHOICE.md` + candidate ledger, and all scene rows `APPROVED_LOCKED` (older archives: `--legacy`). Canonical: [`docs/21-craft-rules.md`](docs/21-craft-rules.md), `docs/18`, `docs/20`; checklist: `templates/film004-shortform/new-film-checklist.md`.
-
-### 26 Dec 2026 publication and Film 004 update
-
-- **Live channel snapshot** (`@contactsheetfilms`, 26 Dec 2026 ~15:24 UTC): 1 subscriber, 2 public uploads, no Film 002. Film 001 (60s, 23 Dec) 457 views / 13 likes / 1 comment. Film 003 (52s, 25 Dec 19:05 UTC) 13 views / 1 like / 0 comments. Owner has published Film 003; its low views are treated as cold-start/prototype feedback, not a verdict on film quality or length.
-- **Film 004 dossier:** [`research/2026-12-26-film004-shortform/`](research/2026-12-26-film004-shortform/README.md) — benchmark channels (Zack D. Films, Ricks Clips, Johnny Harris, adjacent cases), 400-upload Zack sample + 24-video Ricks cluster, hook/loop/visual-wink/pacing evidence, Film 003 diagnosis, Film 004 "ordinary thing, behaving strangely" brief, country/RPM/sponsorship data, 2026 upload-time studies, sound-audition gate and free-asset/Blender-vs-Three.js decision. Raw CSV/JSON data in `data/`.
-- **Owner decisions:** Shorts = reach engine, earnings secondary; use licensed premium-sounding free music/foley/ambience instead of homemade synth sound; one visual wink + recurring amber-dot/`cs.` motif per film; Film 002 is a pilot not the launch; Three.js stays for Film 004, Blender optional later; Sound is a blocking human audition gate (Film 003 sound rated 2/10).
-- **Renumbering note (27 Dec 2026, owner decision):** the launch film previously called Film 004 is now **Film 002 — Why Airplane Windows Have a Tiny Hole** (`C:\Users\Narwal\Desktop\projects\remotion\airplane-window-002\`). The old Film 002 Five-Second Rule pilot is retired and not for upload. The new-standard playbook (`docs/18-film004-shortform-playbook.md`), scene-by-scene review workflow (`docs/19-scene-by-scene-review.md`) and `scripts/validate_film004.py` govern every film from the renumbered Film 002 onward; project notes: `projects/airplane-window-002.md`.
-- **Scene-by-scene review decision (27 Dec 2026):** owner decided every new film is split into 5–12 s scene blocks and built/reviewed **one scene at a time** — deliver scene clip + 360 px stills + notes, owner APPROVED or change notes, then next scene; full assembly/finish only after every scene is approved. Film 002 keeps its current baseline preview and starts owner review at Scene 1 only. See `docs/19-scene-by-scene-review.md` and `templates/scene-review/`.
-- **Music selection decision (27 Dec 2026):** at the start, before locking a cue, provide the owner with the selected cue + 2–4 licensed alternatives, exact source sections/timestamps and level-matched 25–35 s demos covering the film's opening and reveal-to-tail, so the owner can listen and choose the best one from the start. Film 002's *Cirrus* cue is provisional until the alternatives pack is heard. See `docs/20-music-selection-and-review.md` and `templates/music-review/`.
-- **Front-end edit controls (proposal, 27 Dec 2026):** owner proposed editing small chunks in a local front-end UI after the video is created; evaluation/recommendation recorded in research dossier §15.4 — a targeted scene-control panel is the practical route, not a full browser NLE and not the existing WhatIf-only UI/Studio for Film 002 yet. Pending owner decision.
-- **Craft + quality integration (27 Dec 2026):** the 2026-12-27 craft teardown and review-UI/quality research are integrated as the **default new-film standard**, not opt-in: clean-room `templates/threejs/{feel,motionPost,weather,placeDressing}.ts` + `craft-integration.example.tsx` and `docs/21-craft-rules.md`; `scripts/craft_review.py` packets/blind A/B; `scripts/sound_craft.py`; `scripts/audio_master.py` wired as the default `scripts/finish.py` audio path (legacy escape `--no-audio-master`/`--legacy-audio`); `scripts/new_film.py` scaffold; `scripts/validate_film004.py --project` checks craft-review, audio-master, sound-craft, music pack and scene log. Review-UI Phase 1 edit controls remain a separate proposal. Evidence: `research/2026-12-27-craft-teardown/implementation/README.md`.
-
-## Film 003 — screening status at 25 Dec 2026 (pre-publication record; Film 003 has since been published)
-
-| Film | Status | Master / verdict | Open gates |
-|---|---|---|---|
-| **Film 003 · Your power bill is paying for AI (v5)** | **Owner screening READY as draft; public upload BLOCKED** | `projects\remotion\power-bill-v4\out\film003-v5-screening-1080x1920.mp4` — 1080×1920 30 fps CFR, **1548 f / 51.600 s**, 13-shot cut in 13 EDL rows (all 1.000× native; cuts in pauses, gauge cut f716 = S11−0.553 s, cost cut f851 = S13−0.613 s; shot 14 ends film), H.264 High@4.2 + AAC-LC 48 kHz 320 kbps, 21.63 Mbps, **141,639,814 B**, sha256 `2670347cd6d3a64597a6b3242d4c254202a023a7d9a156a846f7cf0afd63d86e` (22:21:56); silent `film003-v5-silent-1080x1920.mp4` 139,536,822 B (sha `2f36caa0…`). QA (`power-bill-v4\qa\QA-FINAL-V5.md`, finalized ~22:45; verify PASS 0 fail/0 warn): **v5 pass-2 REBUILD — MAJOR owner fixes CLOSED**; decoded **−11.15 LUFS / TP −1.64 dBTP / LRA 6.70 PASS** (WAV −11.14/−1.66/6.60); `audio_qa --vo` PASS 0 FAIL / 1 by-design WARN (tail 0.79 s by 0.80 s plan tail), `--words` diag head 0.300 s / tail 0.83 s by design; 18 gaps (6×0.550 s / 12×0.750 s) exact-zero voice + continuous bed; `flash_check` PASS 0/0/0; captions 54 chunks/138 words/19 sentences, first f0, last f1526 (0.733 s clear), blank at all 18 sentence boundaries (12 f inner / 18 f scene, pixel 1238/1238, 0 mismatch), 0 straddling cuts, outgoing blank 12/12, incoming first-frame 10/12 by plan, gauge/cost fully blank; **WARN internal 35/54 chunk switches +0.100 s median lag (plan tiling)**; sync/cuts PASS; gauge `$28.92` f716→`$337.83` f776–850 (0 caption overlaps); caveats shots 11 (ink 40 px = 2.08 % QA / 41 px 2.14 % verify / DOM 42 px 2.19 %) + 12 (36 px = 1.88 % / DOM 42 px 2.19 %), **shot 7 caveat-free**; 0 duplicate frames; hero homes shots 7 + 14 rebuilt with same Rocketbox `Male_Adult_02` man + 3D kitchen; S13 old-line `#b25c51`–`#b26256`; S14 tail avg 0.1549; `transition_qa` FAIL 4 structural gates (14 changes 16.28/min, hard_cut 4, continuous 71.4 %, longest 7.5 s at S11, 0 fades/dissolves) = owner format decision. | Claim-owner sign-off incl. `×11.7` vs `11.68×` (wording unchanged, timing note only); clean consented human anchor + B1–B3 regen + audition (voice TEST-ONLY proxy anchor; B3 121.6 Hz vs B1 158.2/B2 152.8; LRA engineered — dry VO LRA 3.10, limiter max GR 8.73 dB); cold read; owner screening/publish approval (v5 sha `2670347c…`) incl. cut-grammar + internal caption-phase decisions; 8 npm advisories decision. Optional polish deferred until after clean-anchor conform (S10 dark/stretch, S13 old-line/foreground/DC, S14 tail/silhouette, S1 lamp blob/jump, cross-set grade). Docs: `power-bill-v4\OWNER-SCREENING-PACKET.md` (v5), `WAVE2-REPORT.md` (v5 final), `EDIT-PLAN.md` (as-built v5), `LOOKDEV-INDEX.md` (v5), `ORCHESTRATION.md` (v5 board), `audio\AUDIO-REPORT-V5.md`, `assembly\README.md` (v5), `qa\QA-FINAL-V5.md`, `upload-kit\` (v5 captions validated, covers valid). |
-| Film 003 v4 (historical) | Superseded by v5 | `power-bill-v4\out\film003-v4-screening-1080x1920.mp4` — 1408 f / 46.9333 s, 128,879,621 B, sha256 `775f147cb9ee2d40ea87af311e7f20e69803948cbe7e7027f51d7d073480b479`; QA `qa\QA-FINAL.md` (odometer closed, 0 dups, −11.14/−1.42/6.50 PASS; `transition_qa` FAIL 4 gates); kept as archive, all 36 v4 baseline files hash-identical. | Superseded; same human gates routed through v5. |
-
-## Earlier v4 status (25 Dec 2026, evening; historical — superseded by v5)
-
-| Film | Status | Master / verdict | Open gates |
-|---|---|---|---|
-| **Film 003 · Your power bill is paying for AI (v4)** | **Owner screening READY as draft; public upload BLOCKED** | `projects\remotion\power-bill-v4\out\film003-v4-screening-1080x1920.mp4` — 1080×1920 30 fps CFR, 1408 f / 46.9333 s, 14-shot cut (13 EDL rows; shots 7–8 one continuous move), all 1.000× native, H.264 High@4.2 + AAC-LC 48 kHz 320 kbps, 128,879,621 B, sha256 `775f147cb9ee2d40ea87af311e7f20e69803948cbe7e7027f51d7d073480b479`. QA (`power-bill-v4\qa\QA-FINAL.md`): MAJOR odometer closed, 0 duplicate frames, −11.14 LUFS / TP −1.42 dBTP / LRA 6.50 PASS, `audio_qa --vo` PASS 0/0, `flash_check` PASS, captions 54 chunks/138 words PASS, sync 0.000 s; `transition_qa` FAIL 4 gates = owner format decision. | Claim-owner sign-off (incl. `×11.7` vs `11.68×`); clean consented human anchor + B1–B3 regen + audition (voice is TEST-ONLY proxy anchor, LRA engineered); cold read; owner screening/publish approval; 8 npm advisories decision. Optional polish deferred until after clean-anchor conform. Docs: `power-bill-v4\OWNER-SCREENING-PACKET.md`, `WAVE2-REPORT.md`, `VOICE-AUDITION-SHEET.md`, `upload-kit\`, `assembly\README.md`, `qa\QA-FINAL.md`. |
-
-## Folder map
-
-| Path | What is in it |
-|---|---|
-| `docs/` | The studio handbook: principles, story, writing, visual language, post, music, tools, log |
-| `skills/` | Our own reusable agent skills (`<name>/SKILL.md`) + `vendor/` cloned reference skills from GitHub |
-| `scripts/` | Reusable code: `linter.py`, `finish.py` (audio master default), `base_audio.py`, `contact_sheet.py`, `new_film.py`, `craft_review.py`, `audio_master.py`, `sound_craft.py`, `validate_film004.py` |
-| `presets/` | Look presets (`look-lunar-ink.json` 2K with watermark, `look-five-second-rule.json` native 1080p no watermark, `look-power-bill.json` Film 003 native 1080p with watermark), grade tokens |
-| `research/` | Dated research notes with sources |
-| `luts/` | Print-film LUTs (license-checked) |
-| `projects/` | One note per film: path, date, what was learned, final numbers; `projects/remotion/` is the local video-laptop workspace (not in git) |
-| `assets/samples/` | Local only (not in git): CC0 sample libraries, `VSCO-2-CE/` (SFZ branch) and `VCSL/` |
-| `tools/` | Local only (not in git): `sfizz/` 1.2.3 with `bin\Release\sfizz_render.exe` |
-
-## Quick start for a new film
+## Standard workflow
 
 ```powershell
-# 0. NEW-STANDARD FILMS (renumbered Film 002 launch / Film 004+): scaffold from templates (brief, ledgers, review/music/QA folders, checklist)
-python C:\Users\Narwal\Desktop\Filmcraft\scripts\new_film.py --project <project> --film-number 5 --title "Clean title" --working-title "Working title"
-#    fill film004-brief.json + sound-licence-ledger.csv; early check (before project artefacts exist):
-python C:\Users\Narwal\Desktop\Filmcraft\scripts\validate_film004.py --brief <project>\film004-brief.json --ledger <project>\sound-licence-ledger.csv
-# 0b. SCENE-BY-SCENE REVIEW (owner decision 27 Dec 2026): list 5-12s scene blocks in review\review-log.csv, build ONE scene, add craft review packet, deliver clip + 360px stills + notes, wait for owner APPROVED before next scene (docs/19, docs/21)
-python C:\Users\Narwal\Desktop\Filmcraft\scripts\craft_review.py --video <project>\review\scene-01-<slug>\scene-01.mp4 --out <project>\review\scene-01-<slug>\craft-review --brief "<one sentence>" --camera-note "<camera note>" --shots <project>\timeline.json
-# 0c. MUSIC SELECTION PACK (owner decision 27 Dec 2026): scaffold created audio\music-candidates\; prepare 3-5 licensed cues with exact source timestamps + level-matched 25-35s demos + recommendation, owner listens and chooses in OWNER-CHOICE.md before locking the cue (docs/20)
-# 0d. CRAFT MODULES: copy needed templates\threejs\ modules + frameClock.ts into the project (feel.ts + motionPost.ts default; weather.ts/placeDressing.ts as needed; see craft-integration.example.tsx) and record intent in the brief (docs/21)
-# 1. write the script and lint it; new-standard films: record the approved human narrator and audition (no TTS placeholder)
-python C:\Users\Narwal\Desktop\Filmcraft\scripts\linter.py <project>\script.json
-# 2. build the timeline from measured voice durations
-npx tsx <project>\scripts\build-timeline.mts
-# 3. build shots (three.js in Remotion), render clean 1080x1920
-npx tsx <project>\scripts\render.mts
-# 4. licensed/recorded music + ambience + foley + human voice; audition ≥7/10 on phone, earbuds, laptop; fill audio\review\cues.json and run sound craft
-python <project>\audio\build-mix.py
-python C:\Users\Narwal\Desktop\Filmcraft\scripts\sound_craft.py --cues <project>\audio\review\cues.json --json <project>\audio\review\sound_craft.json
-# 5. finish (audio master gate is the DEFAULT when --audio is supplied; save audio_master.json; legacy archives only: --no-audio-master)
-python C:\Users\Narwal\Desktop\Filmcraft\scripts\finish.py --in <project>\out\raw\clean.mp4 --audio <project>\public\mix.wav --out <project>\out\film-2k.mp4 --scale 1440:2560 --preset C:\Users\Narwal\Desktop\Filmcraft\presets\look-lunar-ink.json --prores <project>\out\film-master.mov --report <project>\audio\review\finish-report.json
-#    copy the audioMaster block to audio\review\audio_master.json, or run scripts\audio_master.py --video ... --json audio\review\audio_master.json
-#    native 1080p path is valid (Film 003 v1 precedent; no forced 2K/ProRes):
-#    ...\finish.py --in <project>\out\raw\clean.mp4 --audio <project>\public\mix.wav --out <project>\out\film-1080.mp4 --preset C:\Users\Narwal\Desktop\Filmcraft\presets\look-power-bill.json
-# 6. full-film craft review, QA, contact sheet, publish.md with music credit, then project preflight (after every scene APPROVED_LOCKED):
-python C:\Users\Narwal\Desktop\Filmcraft\scripts\craft_review.py --video <project>\out\film-2k.mp4 --out <project>\qa\craft-review --brief "<one sentence>" --camera-note "<camera note>" --shots <project>\timeline.json
-python C:\Users\Narwal\Desktop\Filmcraft\scripts\validate_film004.py --brief <project>\film004-brief.json --ledger <project>\sound-licence-ledger.csv --project <project>
+# 1. Scaffold a new film (draft brief, ledgers, review/music packs, QA folders)
+python scripts/new_film.py --project <project-dir> --film-number 5 --title "Clean title" --working-title "Working title"
+
+# 2. Prepare the music selection pack, owner choice and locked global kit
+#    (templates/music-review, templates/scene-review, docs/18-20)
+
+# 3. Build one scene at a time, then run the craft review packet
+python scripts/craft_review.py --video review/scene-01/scene-01.mp4 --out review/scene-01/craft-review --brief "<one sentence>" --camera-note "<camera>" --shots <timeline.json>
+
+# 4. Open the local Review-UI (Phase 1) for structured scene controls, preview, versioning, chunk render and QA refresh
+node review-ui/server.cjs --project <project-dir> --port 5180
+
+# 5. Sound craft and final finish (finish always runs the audio master gate when --audio is supplied)
+python scripts/sound_craft.py --cues audio/review/cues.json --json audio/review/sound_craft.json
+python scripts/finish.py --in out/raw/clean.mp4 --audio public/mix.wav --out out/film.mp4 --preset presets/look-new-standard.json --report audio/review/finish-report.json
+
+# 6. Full-film craft review, then preflight
+python scripts/craft_review.py --video out/film.mp4 --out qa/craft-review --brief "<one sentence>" --camera-note "<camera>" --shots <timeline.json>
+python scripts/validate_film.py --brief <project-dir>/film-brief.json --ledger <project-dir>/sound-licence-ledger.csv --project <project-dir>
 ```
 
-Build to the canonical specs: for **new-standard films (renumbered Film 002 launch and Film 004+)** use `docs/18-film004-shortform-playbook.md`, `docs/19-scene-by-scene-review.md`, `docs/20-music-selection-and-review.md`, `docs/21-craft-rules.md`, `skills/ordinary-mystery-short/SKILL.md`, `scripts/new_film.py` and `scripts/validate_film004.py --brief ... --ledger ... --project <project>` (human narrator, licensed/recorded sound, ≈−14 LUFS / TP ≤−1 dBTP, 45–55s, visual wink, loop, scene-by-scene owner review, owner music selection pack, craft review packets/blind A/B, sound craft, default audio master). The older `docs/09-zack-format-bible.md` and `research/2026-12-24-reference-study/05-synthesis-film003-rebuild-spec.md` apply only to Film 003/Zack-clone historical work; its −11±1 LUFS / wall-to-wall synth bed rule is superseded for new films. Native 1080p is a valid delivery path, not a forced 2K/ProRes master.
+Use `node review-ui/server.cjs --help` for the Review-UI options. It is local-only, has no paid API dependencies, serves the structured scene editor from `templates/review-ui/`, saves versioned `review/scene-config.json` snapshots, renders only changed scene chunks through a cache, refreshes QA, supports revert, and writes `review/audit-log.jsonl`.
 
-## House skill list (ours, in `skills/`)
+## Workspace map
 
-| Skill | Use it when |
+| Path | Purpose |
 |---|---|
-| `ordinary-mystery-short` | **Every new Film 004+ / Film 002-onward film** — "ordinary thing behaving strangely" format, human narrator, licensed/recorded sound audition gate, one visual wink, loop ending, scene-by-scene owner review (`docs/19`), music selection pack (`docs/20`), craft review packets/blind A/B + craft modules + sound craft + default audio-master finish and project preflight (`docs/21`); updated 26–27 Dec 2026 |
-| `story-beat-sheet` | Turning facts into a hook → turn → beats → payoff → landing sheet (now with POV/lens and what-turns columns) |
-| `research-fact-ledger` | Building the claim ledger and counter-case before scripting (new 23 Dec 2026) |
-| `human-dialogue-pass` | Rewriting narration so it reads spoken, linked and AI-tell free |
-| `natural-talk-pass` | Conversation-first rewrite when the owner asks for natural human talk: one person explaining to one friend, real question->answer openings, short turns and callbacks; overrides the 25 Dec 2026 Zack shape rules (new 25 Dec 2026, Film 003) |
-| `script-anti-slop` | Second editing pass for one-line closers, fake-deep sayings, forced triads and other AI tells (new 23 Dec 2026) |
-| `director-pass` | Controlling idea, scene contracts, POV/lens, three frames per beat, colour script, artifact pass, Kuleshov pair, 2x cut, test screenings; new films choose from the `templates/threejs/` craft modules (updated 27 Dec 2026) |
-| `voice-performance` | Directing narration. Film 004+: one consistent human narrator, written consent/licence, no placeholder; VoxCPM2 workflow is legacy/consented fallback only |
-| `anti-slop-audit` | Reviewing stills and Film 004+ QA: banned-design list, direction, visual wink + motif, loop seam, human sound audition, clean metadata, craft review packet/blind A/B, sound craft + audio master reports (updated 27 Dec 2026) |
-| `film-finish` | Running finish/audio master. Film 004+: licensed/recorded sound, human narrator, audition ≥7/10, ≈−14 LUFS / TP≤−1 dBTP; audio master gate default in `finish.py` + sound-craft report (historical −11 LUFS only for Film 003 archives; updated 27 Dec 2026) |
-| `music-supervisor` | Choosing/licensing/crediting score. Film 004+: licensed/recorded music, ambience + foley, ledger, human audition, music selection pack/OWNER-CHOICE, sound-craft cues + audio-master gate; old synth-bed rules historical (updated 27 Dec 2026) |
-| `film-scoring` | Original score/stems; Film 004+ explicit exception only, not default; uses samples/recorded sources and audition gate (updated 26 Dec 2026) |
-| `voice-direction` | Recording narration. Film 004+: one consistent human narrator, written consent/licence, no placeholder; VoxCPM2 workflow legacy/consented fallback only (updated 26 Dec 2026) |
-| `skill-authoring` | Writing, validating or A/B-testing a skill: anatomy, trigger descriptions, progressive disclosure, grader/comparator/analyzer review prompts, benchmark pattern (new 25 Dec 2026) |
-| `studio-ui-qa` | Read-only local browser smoke of the custom UI (:5177), API (:5178, GET only) or Remotion Studio using existing `playwright-core` + installed Chrome (new 25 Dec 2026) |
-| `ui-frontend-design` | Anti-default UI taste pass for Studio, `ui/` and publish pages: typography, colour, layout, motion, states, copy (new 25 Dec 2026) |
-| `pdf-research` | Extracting page-cited evidence from research PDFs into the claim ledger with pypdf; untrusted-PDF rule; no assumed Poppler/pdfplumber (new 25 Dec 2026) |
+| `docs/` | Current canonical guides (start with `docs/18-new-film-playbook.md`, `19`, `20`, `21`) |
+| `scripts/` | Python build, review, audio, finishing and validation tools; `review-ui/server.cjs` is the local Review-UI server |
+| `templates/new-film/` | Scaffold templates: brief, ledgers, checklist, cue sheet |
+| `templates/scene-review/`, `templates/music-review/` | Owner review and music-selection templates |
+| `templates/threejs/` | Clean-room deterministic Three.js/Remotion craft modules |
+| `templates/review-ui/` | Structured Review-UI scene-config template |
+| `presets/look-new-standard.json` | Default new-film finishing preset |
+| `skills/` | Agent skills for research, scripting, direction, sound, finishing and UI QA |
+| `research/` | Current research records; old dossiers are not kept |
+| `projects/remotion/` | Remotion toolchain (packages and config; old film content removed) |
 
-## Vendor skills (in `skills/vendor/`, submodules pinned by `.gitmodules`)
+## Core documents
 
-`claude-animated-shorts` (MIT) · `make-the-film` (Apache-2.0) · `video-shotcraft` (Apache-2.0) · `motion-design-skill` (MIT) · `motion-pack` (MIT) · `film-skills` (see repo license) · `humanizer` (MIT, blader) · `world-taste` (MIT, StarKnightt) · `screenwriting-skills` (MIT, jtydhr88; sparse: `sw-dialogue`, `sw-sitcom-comedy`) · `earshot` (MIT, Leonxlnx; env at `projects/remotion/.tts/earshot/.venv`).
-Restored on the dev laptop 24 Dec 2026 with `git submodule update --init`, each at the commit already recorded in git (`.gitmodules` added then).
-Remotion official skills (14) are installed in `projects/remotion/.agents/skills/` (and `projects/remotion/skills-lock.json`).
-Details, stars, licences and decisions: `docs/06-tools-landscape-2026.md` and `research/x-skills-audit-2026-12-23.md`.
-Reference only, not cloned: `doorlessai/explainer-video` (MIT, ~292 MB, 132 code styles + readcheck), `zhuyansen/awesome-claude-video-skills` (directory). HyperFrames and Blender are on the shelf; see `docs/06-tools-landscape-2026.md`.
+- [`docs/18-new-film-playbook.md`](docs/18-new-film-playbook.md) — format, sound, voice, metadata and workflow gates
+- [`docs/19-scene-by-scene-review.md`](docs/19-scene-by-scene-review.md) — sequential owner scene review
+- [`docs/20-music-selection-and-review.md`](docs/20-music-selection-and-review.md) — music pack and owner listening gate
+- [`docs/21-craft-rules.md`](docs/21-craft-rules.md) — craft modules, review tools and audio master gate
 
-## Tool review 25 Dec 2026
+## House rules for agents
 
-Full reports: `research/2026-12-25-tool-review/` (T1–T17; summary/borrow map `T0-tool-borrow-map.md`). Nothing AI or paid was adopted. No new skills vendored; patterns only, clean-room.
-
-| Tool | Licence / status | Verdict for Filmcraft |
-|---|---|---|
-| `artemnovitckii/claude-animation-skills` (`/zach-d-films`) | MIT, 3.8k stars | Partially useful: borrow caption CSS/chunker, `rippleOverlay`/streak/glow/sparks, PMREM pattern. Do not adopt 720p Playwright engine, hard-cut 9-shot recipe, Kokoro/Parakeet voice or −14 LUFS mux. |
-| `joshpocock/explainer-3d` | MIT, 1 star | Reference only: toy-level Blender template plus a separate paid AI route; wrong caption/transition/sound defaults. Optional scripted-Blender pilot only with owner sign-off. |
-| `Anil-matcha/zack-d-films-ai-video-generator` (`zackd-director`) and `VibeCode-Protocol-Suite` (`zack-higgsfield`) | AI/paid: Anil has no LICENSE at HEAD; VibeCode is ISC | Rejected: MuAPI/Veo/nano-banana and Higgsfield/Google Flow paid AI generation. Shot-plan and locked-package ideas only, clean-room. |
-| `rany2/edge-tts` (T11) | LGPL-3.0-only AND MIT (`srt.py` only) | Do not adopt: unofficial Microsoft Edge cloud TTS wrapper, script text leaves machine, ToS ambiguity, not VoxCPM2. Generate drafts with VoxCPM2; ad hoc scratch use only. |
-| `JuneYaooo/rea-video` (T12) | Apache-2.0, 21.7k stars | Partially useful: borrow hard-cut/transition QA cross-check idea and "measured / inferred / needs confirmation" schema; SRT/ASS audit secondary. Reject VLM, paid capsule-cinema/remake and installer; no LUFS and too-coarse caption timing. |
-| `CloudAI-X/threejs-skills` (T13) | MIT, 5.6k stars | Partially useful: condense a filtered r178 API card (materials, lighting, post order, instancing, labels, GLSL, loaders, Common Mistakes) into docs/09 or a Three.js reference. Skip r188/WebGPU-TSL items and don't install as-is. |
-| `bradautomates/claude-video` (T14) | MIT, 24.3k stars | Partially useful: borrow original-caption provenance, PTS-verified frame timestamps, selective sampler, download path validation for `extract.py` future. Do not adopt skill; reject Gemini auto-switch, cloud ASR and WhisperX installer. |
-| `AustinZ21/cinematic-skills` (T15) | MIT, 455 stars | Partially useful: borrow sealed camera-move contract, look-alike pairs and failure checklist for director-pass; port `flash_check.py` (tuned + dark-spike) to QA. Reject AI prompt templates, 2.5D depth pipeline and 4:5/−16 LUFS/static-first defaults. |
-| `anthropics/skills` (T16) | Per-skill Apache-2.0 (no root licence; `doc-coauthoring` unlicensed) | Useful selectively: vendor subset `skill-creator`, `webapp-testing`, `frontend-design`, `pdf` with Apache notice and commit 719bc4d7. Rewrite POSIX/`claude -p` eval runner; adapt webapp-testing for Windows/Playwright-core. Don't install wholesale. |
-| `ComposioHQ/awesome-claude-skills` → `webapp-testing` (T17) | Folder Apache-2.0 © Anthropic (byte-identical re-host of T16); repo no root licence | Partially useful: use T16 official copy; borrow server-lifecycle + recon-then-action patterns for custom-UI smoke only. No Remotion frame-QA value; Windows process-tree kill and no `networkidle`; no adoption. |
-| `zack-history-short.skill` (local package) | No licence | Partially useful: borrow procedural texture toolkit (`tex.js`), post/grade and numpy audio architecture patterns, QA ideas. Reject ElevenLabs/Gemini TTS, Modal cloud, Blender/mocap chain and its old Zack editorial rules. |
-| `OpenMontageInc/OpenMontage` | AGPL-3.0, 90.9k stars | Idea source only: atelier preflight, cue-to-landmark assertions, content QA gate, network-deny guard. Do not install or copy code. |
-| `serbanghita/plan-critique-skills` | MIT, 17 stars | Partially useful: refute-first `CONFIRMED`/`UNVERIFIED` evidence format, decision/waiver log, two-clean-pass stopping rule. Do not install. |
-| `sickn33/agentic-awesome-skills` (`ingest-youtube`) | MIT code, CC BY 4.0 docs | Partially useful: subtitles-first fast path, URL validation, provenance frontmatter, symlink-safe writes. Its punctuation-escaping and timestamp-loss bugs are not adopted. |
-| Adobe Mixamo | Free Adobe ID; licence clean for rendered video | Character runner-up after T10 (T6/T10): best free body-mocap library (114 characters, 2,317 clips, no facial blendshapes, legacy service). Allowed in modified monetised video; never redistribute raw files or use for AI/ML. |
-| Microsoft Rocketbox via `ch-bas/rocketbox-threejs` | MIT avatars and converter; npm v0.3.0 | T10 first character pick for a half-day look test: 115 avatars as GLB, 25 shared clips, 52 ARKit face shapes plus 7 expressions, no login or Blender. Dated mesh and young single-maintainer tooling; trial decision pending, default stays the no-character variant. |
-| T4 alternatives | HyperFrames (Apache-2.0), `claude-animated-shorts` (MIT code), Golden Temple (MIT), `cinematic-3d-video` (MIT) | Watch list for future review; no renderer switch now. HyperFrames and Blender stay on the shelf. |
-
-## Research notes
-
-- `research/2026-12-24-reference-study/`: measured 2026 Zack D. Films format and Veritasium study (24–25 Dec 2026): 56 Zack Shorts, 30 Veritasium videos, 12-clip frame-accurate pass, 12-clip sound pass, VoxCPM2 pilot; 8 docs (00–08), 3 independent audit rounds, verdict PASS WITH MINOR RESIDUAL FIXES (0 unresolved High/Medium research defects; open items are production gates). `05-synthesis-film003-rebuild-spec.md` is the canonical rebuild spec. Film 003 v1 scrapped after owner review; rebuild spec ready.
-- `research/2026-12-25-tool-review/`: tool reviews T1–T17 (T10 character deep dive 25 Dec 2026; Batch 2 T11–T17) and summary/borrow map. Character options: Rocketbox via `rocketbox-threejs` first (MIT, 115 avatars, 25 clips, face expressions), Mixamo Remy runner-up; character trial pending; default stays the no-character variant. Nothing AI or paid adopted; borrow patterns only.
-- `research/2026-12-25-film003-draft-v3/`: pace-trim study for the 134-token 05 draft (25 Dec 2026): 120-token v3 fits 44.50 s only at the 2.784 wps retry pace (45.28 s FAIL at 2.735), requires claim-owner cuts; strict guard-safe floor ~131-132 tokens fails pacing. Not voiced. `research/2026-12-25-voice-pacing-pilot/` holds the 134-token proxy-anchor pilot (2.735 wps / 50.39 s / 17.99 st spread = FAIL pace/spread) and `research/2026-12-25-remotion-bump/` records the blocked 4.0.551 bump (ERESOLVE @types peer conflict, rolled back). The first v2 greybox animatic lives in `projects/remotion/power-bill-v2-animatic/` (50.40 s, 17 stages + 8-9 IRs, 51 captions, temp audio mix in `power-bill-v2-audio/`); character Beats A v2 and C are in `character-looktest/out/`. `research/2026-12-25-film003-signoff/` holds `claim-owner-signoff-sheet.md` (gate 1 tick sheet + runtime decision), `cold-read-packet.md` (gate 5 protocol) and `publish-checklist-remaining.md` (11-step path to upload); `research/2026-12-25-caption-alignment/` holds forced-aligned word timestamps + aligned caption schedule (median caption switch error of current interpolation 0.154 s). Remotion root deps are now 4.0.551 (audit 27 -> 8; smoke render passed; see `research/2026-12-25-remotion-bump/`).
-
-- `skills/natural-talk-pass/` (25 Dec 2026, owner decision): conversation-first dialogue pass (real question->answer opening, short turns, callbacks, everyday words) that overrides the 2026 Zack-format "never open with a question" and 15-22-word carrier rules for Film 003; overrides added to `human-dialogue-pass`, `script-anti-slop`, `docs/02`. Script + research: `research/2026-12-25-film003-conversation-first/`. First **real 3D proof** (`projects/remotion/power-bill-v3-proof/out/proof-final-captioned-1080x1920.mp4`, 19.83 s) was superseded by the **v4 full-3D 14-shot film**, which is now superseded by the **v5 dialogue-paced final** (`projects/remotion/power-bill-v4/out/film003-v5-screening-1080x1920.mp4`, 1548 f / 51.600 s, sha256 `2670347c…d86e`; QA `qa\QA-FINAL-V5.md`); current status and gates are in the Film 003 table above.
-- `research/2026-12-24-power-bill/` — Film 003 dossier (24 Dec 2026): claim ledger for "Your power bill is paying for AI." (PJM 2024/25 and 2029/30 capacity auctions, Monitoring Analytics $29.4B estimate, Public Law 119-155), counter-case, full source URLs.
-- `research/2026-12-24-five-second-rule/` — Film 002 dossier (24 Dec 2026): claim ledger for the five-second rule (Miranda & Schaffner 2016 and related), Zack D. Films format measurements, sources.
-- `research/2026-12-24-cinema-grade/` — cinema-grade dossier (24 Dec 2026): Three.js capability, local TTS landscape, directing/film-craft gaps, code-driven film score, sound design and mix, master sources. Adopted into `skills/director-pass`, `skills/film-scoring` and docs 01/02/03/05/06. **Voice policy: VoxCPM2 only.**
-- `research/youtube-growth/` — 134-source YouTube growth dossier (Dec 2026).
-- `research/2026-12-26-search-geo-aeo/` — SEO/GEO/AEO update (26 Dec 2026): Google/Bing/YouTube official guidance, Search Console/Bing AI measurement, Film 003 metadata refresh, covers.
-- `research/2026-12-26-film004-shortform/` — Film 004 short-form explainer dossier (26 Dec 2026): benchmark channels, raw data tables, topic/format brief, country RPM/monetisation, upload time, sound gate, free assets and Blender-vs-Three.js decision.
-- `research/2026-12-27-craft-teardown/` — craft teardown + rulebook (27 Dec 2026): outside studio/game source analysis, deterministic feel/post/weather/place rules, audio master gate, sound timing, review packets/blind A/B; Filmcraft clean-room implementation evidence in `implementation/README.md` and usage index in `docs/21-craft-rules.md`. `research/2026-12-27-review-ui-and-quality-workflow/` holds the Review Studio options study + 12-item quality OS (Phase 1 edit controls still a proposal).
-- `research/x-skills-audit-2026-12-23.md` — X posts audit, repo verification, VoxCPM2 style control, humanizer, world-taste, earshot, Reddit audience notes, HyperFrames/Blender decision.
-- `docs/08-research-and-visual-anti-slop.md` — claim ledger, show/not-show rules, audio/style checks, slop scorecard.
-- `docs/09-zack-format-bible.md`: canonical 2026 Zack D. Films format guide (new 25 Dec 2026).
-
-## Implementation bundle (25 Dec 2026)
-
-Built from the tool-review borrow map (`research/2026-12-25-tool-review/T0-tool-borrow-map.md`):
-
-- Docs: `docs/11-threejs-0.178-api-card.md`, `docs/12-camera-move-contract.md`, `docs/14-ingest-provenance.md`, `docs/15-sound-qa.md`; `THIRD_PARTY_NOTICES.md`.
-- Scripts: `validate_skill.py`, `flash_check.py`, `transition_qa.py`, `beat_visual_check.py`, `network_guard.py`, `ingest_fast.py`, `ui_smoke.mjs`, `pdf_extract.py`, `audio_qa.py`.
-- Templates: `templates/threejs/` (`frameClock.ts`, `proceduralTextures.ts`, `postPipeline.tsx`, `captionChunker.ts`, `energyFx.tsx`, `README.md`).
-- New skills: `skill-authoring`, `studio-ui-qa`, `ui-frontend-design`, `pdf-research`.
-- Character look test: Rocketbox assets under `assets/characters/rocketbox/` (MIT, local only) and stills at `projects/remotion/character-looktest/out/` (report: `research/2026-12-25-character-look-test/00-README.md`); owner judgement pending.
+- Read `docs/18`–`21` and the relevant skill before changing a film.
+- Never edit or approve a locked scene without recording the reason; only the owner marks `APPROVED_LOCKED`.
+- Never invent facts, licences, audition scores or owner decisions. Placeholders belong only in draft scaffolds.
+- Never bypass the audio master gate, the human narrator rule or the scene gate.
+- Commit explicit filenames only; do not use `git add -A`.

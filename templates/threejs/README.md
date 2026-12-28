@@ -2,9 +2,9 @@
 
 Pattern-only, clean-room modules for hand-coded Three.js + Remotion films (1080×1920, 30 fps, no AI generation, local-only, RTX 3060 6 GB). **Nothing here is wired into an existing project and no packages were installed.** Copy the needed file(s) into a project (for example `<project>/src/three/`) and adjust imports.
 
-Default for every new-standard film (renumbered Film 002 onward / Film 004+, see `docs/18-film004-shortform-playbook.md`, `docs/21-craft-rules.md`): copy `frameClock.ts` plus the craft module(s) the film needs from the **Craft modules** section below, and record director intent in the brief. Existing Film 001–003 archive projects are unchanged.
+Default for every new-standard film (see `docs/18-new-film-playbook.md`, `docs/21-craft-rules.md`): copy `frameClock.ts` plus the craft module(s) the film needs from the **Craft modules** section below, and record director intent in the brief.
 
-| File | What it is | Film 003 need it serves |
+| File | What it is | What it serves |
 |---|---|---|
 | `frameClock.ts` | Frame/time conversion, mulberry32 + seeded jitter/value-noise drift, centred-shutter sub-frame sampling, integer RGBA sub-frame accumulator, cubic/expo/back eases, `snapReframe` cut-free camera snap. | Continuous camera moves + 8 named internal reframes (IR1–IR8) as snaps instead of hard cuts; 4-sub-frame motion blur only on snap windows; stabilised drift (0.3–0.8° heading, 0.5–1% dolly, 0.1–0.3 Hz). |
 | `proceduralTextures.ts` | Seeded CanvasTexture generators + `makePbrSet()` for albedo / roughness / bump: `paperBillTexture`, `glossyPaintedMetalTexture`, `concreteAsphaltTexture`, `woodTexture`, `brushedMetalTexture`, `mapPaperTexture`, `dialFaceTexture`. | Hero bill (fibres, folds, ink lines, red stamp); data-hall rack paint and brushed metal; concrete/asphalt floors; desk + kitchen wood; PJM-style grid map sheet; meter/auction dial face. Canvas-only, zero network assets. |
@@ -24,7 +24,7 @@ Default for every new-standard film (renumbered Film 002 onward / Film 004+, see
 All modules import **only installed packages**: `three`, `react`, `remotion`, `@react-three/fiber`, `@react-three/postprocessing`, `postprocessing`. Relative imports inside the folder: `./frameClock`, `./proceduralTextures`, `./energyFx` (none required by `postPipeline.tsx`).
 
 ```ts
-// after copying the folder to e.g. power-bill/src/three/
+// after copying the folder to e.g. <project>/src/three/
 import { snapReframe, shutterSamples, SubframeAccumulator, smoothJitter, clamp01 } from './three/frameClock';
 import { paperBillTexture, makePbrSet, dialFaceTexture } from './three/proceduralTextures';
 import { PostPipeline, GL_PROPS, POST_CONFIG } from './three/postPipeline';
@@ -43,7 +43,7 @@ Typical use: `PostPipeline` goes inside `<ThreeCanvas width={1080} height={1920}
 
 ## 2026 measured targets implemented
 
-Sources: `research/2026-12-24-reference-study/03-zack-picture-motion.md` (§3.6, §4.2, §5 P0.4/P0.6), and the 30 fps pass (`07`) / build spec (`05`) values it cites.
+Sources: the house 2026 reference study (frame-level motion/captions norms) and the 30 fps pass values it cites.
 
 | Target | Measured 2026 (refs) | House / gate target | Where implemented |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Typical wiring is caller-side: sample `frame` -> derive times -> pass into pure 
 - `tsc --noEmit --strict --target ES2020 --module commonjs --moduleResolution node` on `frameClock.ts` + the four modules: exit 0 (using the local `projects/remotion/node_modules/.bin/tsc`, no package installs).
 - Reference example `craft-integration.example.tsx` also passes strict `tsc --noEmit` when type-checked against the local Remotion deps (`--jsx react-jsx --esModuleInterop --baseUrl projects/remotion/node_modules --typeRoots projects/remotion/node_modules/@types --skipLibCheck`, `--moduleResolution node`): exit 0. It is an example to copy into a project, not wired here.
 - Compiled to CommonJS in a temp folder and exercised with a Node `assert` suite covering determinism, exact-zero settled aberration, flash cap, entrance/hold/exit phases, wind bounds and rain layer ordering, splash kinds, fog/pre-plane, sky size clamp, evidence gaps, suspect ranking/stale marker, camera tolerance, LOD/drop/route helpers: all passed.
-- Not yet rendered inside a film project. A visual A/B on Film 002 and calibration of every starting constant against Filmcraft stills remain open gates; owner eye/ear verdicts remain final.
+- Calibrate starting constants on each new film's stills; owner eye/ear verdicts remain final.
 
 ## API verification notes (checked against installed packages, 25 Dec 2026)
 
@@ -120,4 +120,4 @@ Installed in `projects/remotion`: `three 0.178.0` (`@types/three 0.170.0`), `@re
 - **T5 (`zack-history-short.skill`) has no licence.** Only its *ideas* were reviewed (seeded canvas texture generators, single-pass post, per-frame `frame(t)` purity, half-res DOF/bloom). No source code, naming, constants or assets were copied; everything here is an original clean-room implementation from the review notes and the measured research specs.
 - **T1 (`artemnovitckii/claude-animation-skills`, MIT © 2026 Artem Novitckii)** was read for concepts only (caption sizing/chunking close to the 2026 grammar, additive ripple/streak/glow/sparks ideas, direct caption swaps). No code was copied, so no MIT notice is required; if any future edit does copy or closely adapt T1 code, add its MIT copyright + permission notice to `Filmcraft/THIRD_PARTY_NOTICES.md` and to the file header.
 - Dependencies used at runtime keep their own licences: three (MIT), @react-three/fiber (MIT), @react-three/postprocessing (MIT), postprocessing (Zlib), n8ao (ISC), react (MIT), remotion / @remotion/three (Remotion licence, project dependency). Fonts (Inter/Archivo) are not bundled here.
-- Authored 25 Dec 2026 for Film 003 as a reusable template; review before production use.
+- Reusable new-film template; review and calibrate before production use.

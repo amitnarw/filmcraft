@@ -245,7 +245,7 @@ export function chunkScript(script: string, opts: ChunkOptions = {}): CaptionChu
 /* 3. timing from word timestamps (seconds)                            */
 /* ------------------------------------------------------------------ */
 
-/** VoxCPM2/ASR word alignment row: text plus start/end in seconds on the film timeline. */
+/** Word alignment row (approved human read or caption timing): text plus start/end in seconds on the film timeline. */
 export interface WordTiming {
   text: string;
   start: number;

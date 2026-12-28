@@ -1,7 +1,7 @@
 /**
  * frameClock.ts — deterministic, frame-pure timing helpers for Remotion + Three.js.
  *
- * Film 003 needs (03-zack-picture-motion §5, P0.1/P1.4/P2):
+ * New-film timing needs:
  *   - every scene state is a pure function of the Remotion frame (no clocks, no Math.random);
  *   - fast continuous reframes: cut-free "snap" moves that start hard and settle without a cut;
  *   - short motion-blur bursts on snap windows only (4 sub-frames, 180 deg shutter);
@@ -114,7 +114,7 @@ export const localFrame = (frame: number, sequenceStart: number): number => fram
 
 export interface ShutterOptions {
   fps?: number;
-  /** Sub-frames per output frame. 4 is the Film 003 budget (only on snap windows). */
+  /** Sub-frames per output frame. 4 is the default budget (only on snap windows). */
   samples?: number;
   /** Shutter as a fraction of the frame interval: 0.5 = 180 deg, 0.25 = fast snap. */
   shutter?: number;

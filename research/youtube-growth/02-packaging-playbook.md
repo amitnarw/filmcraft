@@ -1,6 +1,6 @@
 # 02 — Packaging playbook: titles, descriptions, thumbnails
 
-**Scope:** what the evidence as of December 2026 says about packaging a Short for Contact Sheet. This file is about general rules and testable patterns; the Film 001 audit and exact rewrites are in [05-contact-sheet-actions.md](05-contact-sheet-actions.md).
+**Scope:** what the evidence as of December 2026 says about packaging a Short for Contact Sheet. This file is about general rules and testable patterns; apply them through `docs/18-new-film-playbook.md` and the project's `film-brief.json`.
 **Core principle:** packaging has one job — **honestly match the film to the viewer who will stay and be satisfied**. High CTR with low retention or "not interested" is a loss, not a win [YT03][YT15].
 
 ---
@@ -57,7 +57,7 @@ Title studies are noisy and often confounded by niche, channel size and topic. R
 | Pattern | Evidence | Confidence | What it means for us |
 |---|---|---|---|
 | **Clarity beats vague curiosity** | OverseerOS 3,106-video panel: curiosity-signalling titles median **0.92×** baseline, but 2× outliers 27.6 % vs 24.7 %; vague "this/these" 0.78×, revelation words 1.12× [IN08]. Reddit creator added genre words to a vague title: ~400 → ~600 views and longer stays (single case) [RD01]. | C (observational + anecdote) | A concrete promise ("SpaceX caught the whole rocket") is safer than "You won't believe what happened". Curiosity should come from a real gap, not withheld information. |
-| **Shorter titles may help on Shorts; effect is modest** | OverseerOS 18,436 Shorts: 21–40 chars pooled median 53k views vs 81–100 chars 11k, but within-channel comparison only 1.04× and 60 vs 57 channels favoured shorter — channel mix explains most of the gap [IN35]. Trendo 27k: up to 55 chars flat, >55 slips (0.94× 56–70, 0.84× 71+); title pattern effects on Shorts mostly ±5–8 % [IN09]. | C | Aim for **≤55–60 characters when it does not cost clarity**; never cut the subject to hit a number. Film 001's 68 chars work because its first 30 characters are a complete sentence. |
+| **Shorter titles may help on Shorts; effect is modest** | OverseerOS 18,436 Shorts: 21–40 chars pooled median 53k views vs 81–100 chars 11k, but within-channel comparison only 1.04× and 60 vs 57 channels favoured shorter — channel mix explains most of the gap [IN35]. Trendo 27k: up to 55 chars flat, >55 slips (0.94× 56–70, 0.84× 71+); title pattern effects on Shorts mostly ±5–8 % [IN09]. | C | Aim for **≤55–60 characters when it does not cost clarity**; never cut the subject to hit a number. Titles of ~60–68 characters can work when the first 30 characters are a complete sentence. |
 | **Numbers / specificity help some niches** | OverseerOS 32k Shorts: number-led titles 1.19× matched-channel views (n=818); ranking 1.16×; "Why" 1.08×; question 0.96× [IN07]. Thumbsignal 17k paired headlines: a digit helped in 55.8 % of all pairs and 60.9 % of clear pairs [IN36]. AIR Media-Tech: numbers help in science/tech, hurt or neutral in entertainment [IN37]. | C, niche-dependent | For science/tech explainers, a **specific number** (81 launches, 30 days, 2028, 3 days) can add credibility and search value. Do not force a number that isn't the point. |
 | **Question marks are not a lever** | Trendo: Shorts question mark 1.05× vs 0.99× (near noise) [IN09]. Thumbsignal paired headlines: "?" won only 42.3 % of pairs [IN36]. OverseerOS: "Why" 1.08×, "How to" 1.00×, yes/no 0.96× [IN07]. | C | A question is useful only if the answer is genuinely unknown/interesting. Do not add "?" as a habit. |
 | **ALL CAPS / emoji are not a shortcut** | YouTube says limit both [YT10]. Trendo finds CAPS negative and emoji ~0.96× in Shorts [IN09]. Popular Shorts use emoji heavily, but that is descriptive and entertainment-heavy [IN10]. | B/C | Avoid emoji and ALL CAPS as a default; our brand is literary/editorial, not shouty. |
@@ -79,7 +79,7 @@ Three valid variants:
 
 **Avoid:** "You won't believe…", "The truth about…", "This changes everything", generic "AI", "Shorts", episode numbers first, month/year before the idea, vague "this" without a concrete noun.
 
-**Rule for Film 002+:** title and film must share the same promise. If the title says "81 launches", the film must show and source 81 launches. Do not use a newsworthy event in the title unless the film actually explains it [YT24].
+**Rule for every new film:** title and film must share the same promise. If the title states a number or event, the film must show and source it. Do not use a newsworthy event in the title unless the film actually explains it [YT24].
 
 ---
 
@@ -139,7 +139,7 @@ Written, animated and scored in code. [one-line method/transparency if useful].
 - **Where Shorts thumbnails appear:** channel Shorts tab, Home/Explore/Subscriptions shelves, search results, watch history/TV; not the swipe feed [IN11][IN12].
 - **Phone tile crop:** a third-party measurement found every Shorts tile rendered **2:3**, trimming ~150 px off the top and bottom of a 1080×1920 image; the title/view count overlays the bottom quarter on Home/search [IN11]. Treat as a measured layout, not a guaranteed universal crop; verify on a real phone.
 - **16:9 on a vertical video is replaced** by an auto-generated 4:5 thumbnail on Home/Explore/Subs [YT14]. Always upload 9:16.
-- **A/B testing (Test & Compare) is not available for Shorts** [YT15]. **Dynamic Thumbnails are long-form/past-live only** [YT16]. There is no native A/B for Film 001 as a Short.
+- **A/B testing (Test & Compare) is not available for Shorts** [YT15]. **Dynamic Thumbnails are long-form/past-live only** [YT16]. There is no native A/B for a Short.
 
 ### 4.2 What the evidence says about thumbnail design
 
@@ -168,7 +168,7 @@ The data is more contradictory than thumbnail gurus admit. Almost all studies ar
 ### 4.3 Testing thumbnails for Contact Sheet
 
 - **For Shorts:** no native A/B. A before/after thumbnail change is confounded by time, traffic source and seasonality. Only test when tile impressions are large enough to see a difference (channel Shorts tab/search traffic), and change one thing at a time. Most Shorts get most views from the feed, where thumbnails are invisible — so do not expect a thumbnail change to rescue a feed flop [YT32][IN11].
-- **For a long-form cut (future):** use native A/B (up to 3 titles/thumbnails/pairs, watch-time-share winner, up to 2 weeks) [YT15]; titles can be tested separately or paired with thumbnails, and the feature was expanded to multiple titles in Dec 2025 [IN30]. Then Dynamic Thumbnails once eligible (up to 3 thumbs + paired titles, continuous, Home/Watch Next) [YT16]. A 16:9 extended cut of Film 001 is the cleanest way to test packaging scientifically.
+- **For a long-form cut (future):** use native A/B (up to 3 titles/thumbnails/pairs, watch-time-share winner, up to 2 weeks) [YT15]; titles can be tested separately or paired with thumbnails, and the feature was expanded to multiple titles in Dec 2025 [IN30]. Then Dynamic Thumbnails once eligible (up to 3 thumbs + paired titles, continuous, Home/Watch Next) [YT16]. A 16:9 extended cut of a film is the cleanest way to test packaging scientifically.
 - **Practical scoring before upload (no audience needed):** 160 px legibility, 2:3 crop check, grayscale contrast, "what is this about in 2 seconds?" test with 3 people, title/thumbnail coherence.
 
 ---

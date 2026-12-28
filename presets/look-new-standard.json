@@ -1,0 +1,49 @@
+{
+  "halation": {
+    "threshold": 0.62,
+    "radius": 26,
+    "strength": 0.5,
+    "warm": [1.0, 0.36, 0.14],
+    "sharp": 0.35
+  },
+  "glow": {
+    "threshold": 0.55,
+    "radius": 70,
+    "strength": 0.16
+  },
+  "diffusion": {
+    "threshold": 0.4,
+    "radius": 96,
+    "strength": 0.1,
+    "tint": [1.0, 0.94, 0.86]
+  },
+  "curve": {
+    "toe": 0.016,
+    "contrast": 0.3,
+    "shoulder": 0.86,
+    "white": 0.985
+  },
+  "grade": {
+    "saturation": 1.04,
+    "shadowTint": [0.01, 0.004, -0.004],
+    "midTint": [0.004, 0.001, -0.004],
+    "highlightTint": [0.012, 0.005, -0.01],
+    "lift": [0.004, 0.002, 0.0]
+  },
+  "lens": {
+    "chroma": 0.0016,
+    "vignette": 0.2,
+    "vignetteStart": 0.48
+  },
+  "grain": {
+    "strength": 0.03,
+    "size": 1.25,
+    "chroma": 0.35,
+    "shadows": 1.0,
+    "highlights": 0.45,
+    "seed": 20261227
+  },
+  "watermark": {
+    "enabled": false
+  }
+}

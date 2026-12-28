@@ -2,12 +2,12 @@
 """beat_visual_check.py - clean-room cue/beat -> visual-landmark alignment checker.
 
 Idea source (ideas only, no code copied):
-  * T7 (research/2026-12-25-tool-review/T7-openmontage.md): OpenMontage's
+  * OpenMontage (tool review):
     verify_scene_pacing.py idea - walk a timing/step list, assert every
     narration cue has a visual landmark within tolerance, and fail on dead /
     underfilled stretches.  OpenMontage is AGPL-3.0; this is an independent
     implementation for our own timing sheets.
-  * T12 (research/2026-12-25-tool-review/T12-rea-video.md): "measured vs
+  * rea-video (tool review): "measured vs
     inferred" evidence separation; detected change points are measured,
     supplied landmarks are authored markers, and both are reported explicitly.
 
@@ -19,7 +19,7 @@ maximum quiet duration.
 
 Timing-sheet schema (object, or a bare list of beats):
   {
-    "title": "Film 003 timing sheet",          // optional
+    "title": "New film timing sheet",          // optional
     "duration_s": 44.9,                        // optional; inferred if omitted
     "tolerance_s": 0.35,                       // optional default 0.35
     "max_quiet_s": 3.5,                        // optional default 3.5

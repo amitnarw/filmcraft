@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filmcraft Review-UI · Phase 1</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">cs.</span>
+      <div>
+        <h1>Review-UI <span class="phase">Phase 1</span></h1>
+        <p id="project-line" class="muted">Loading project…</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <input id="save-note" type="text" placeholder="Version note (optional)" maxlength="200" aria-label="Version note">
+      <button id="btn-validate" type="button" class="btn">Validate</button>
+      <button id="btn-save" type="button" class="btn primary">Save version</button>
+      <button id="btn-render" type="button" class="btn">Render changed</button>
+      <button id="btn-qa" type="button" class="btn">Refresh QA</button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <main class="layout">
+    <aside class="panel scenes-panel">
+      <div class="panel-head">
+        <h2>Scenes</h2>
+        <button id="btn-add-scene" type="button" class="btn small">+ Scene</button>
+      </div>
+      <div id="scene-list" class="scene-list"></div>
+      <div id="config-summary" class="summary"></div>
+    </aside>
+
+    <section class="panel editor-panel">
+      <div class="panel-head">
+        <h2 id="editor-title">Scene editor</h2>
+        <span id="dirty-flag" class="pill">saved</span>
+      </div>
+      <div id="editor" class="editor"></div>
+    </section>
+
+    <section class="preview-column">
+      <div class="panel preview-panel">
+        <div class="panel-head">
+          <h2>Preview</h2>
+          <span id="renderer-badge" class="pill warn">no renderer</span>
+        </div>
+        <div class="preview-controls">
+          <select id="media-select" aria-label="Preview media"></select>
+          <label class="check"><input id="global-mode" type="checkbox"> full-film time</label>
+        </div>
+        <div class="stage-wrap">
+          <div id="stage" class="stage">
+            <video id="preview-video" hidden playsinline controls></video>
+            <audio id="preview-audio" hidden controls></audio>
+            <img id="preview-image" hidden alt="Selected preview still">
+            <canvas id="overlay-canvas"></canvas>
+            <div id="stage-empty" class="stage-empty">Structured preview: no clip selected. Scrub the frame slider to inspect captions, labels and the safe zone.</div>
+          </div>
+        </div>
+        <div class="scrub-row">
+          <input id="frame-slider" type="range" min="0" max="299" value="0" aria-label="Scene frame">
+          <span id="frame-label" class="mono">frame 0</span>
+        </div>
+        <div id="clip-timeline" class="clip-timeline"></div>
+        <div id="cache-list" class="cache-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Validation &amp; claim warnings</h2></div>
+        <div id="validation-panel" class="validation-panel"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>QA refresh</h2>
+          <span id="qa-overall" class="pill">not run</span>
+        </div>
+        <div id="qa-panel" class="qa-panel"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Versions</h2></div>
+        <div id="versions-panel" class="versions-panel"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Audit log</h2></div>
+        <div id="audit-panel" class="audit-panel"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Local only · 127.0.0.1 · structured JSON edits only · saves snapshots under <code>review/versions/</code> · audit log at <code>review/audit-log.jsonl</code> · no paid APIs
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

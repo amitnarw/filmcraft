@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bounded audio-master gate for Filmcraft deliveries.
 
-The house delivery target for Film 004+ is -14 LUFS integrated (+/-1 LU) with
+The house delivery target for new-standard films is -14 LUFS integrated (+/-1 LU) with
 true peak <= -1 dBTP.  Lossy AAC encoding moves true peak after the lossless
 master is rendered: a WAV that passes can land above -1 dBTP, and lowering the
 WAV ceiling from one encode to the next is not monotonic.  Trimming the lossy

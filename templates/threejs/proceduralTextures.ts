@@ -1,8 +1,8 @@
 /**
- * proceduralTextures.ts — seeded, deterministic CanvasTexture generators for Film 003 sets.
+ * proceduralTextures.ts — seeded, deterministic CanvasTexture generators for new-film sets.
  *
  * Clean-room re-implementation of the *pattern* (seeded canvas PBR-ish maps) noted in the
- * tool review; no code from any reviewed package is copied. Film 003 needs (03 §3.5, §5 P0.2/P1.2):
+ * tool review; no code from any reviewed package is copied. New-film needs:
  *   - hero paper: bill / ledger / permit (fibres, folds, ink rules, red stamp);
  *   - data hall: glossy painted rack panels, brushed metal, concrete/asphalt floor;
  *   - map desk: parchment map with graticule, routes, pins; wood desk;

@@ -3,7 +3,7 @@
  * Filmcraft ui_smoke.mjs - read-only browser smoke test for local web UIs.
  *
  * Usage:
- *   node ui_smoke.mjs [--url http://localhost:5177] [--out <screenshots-dir>]
+ *   node ui_smoke.mjs [--url http://127.0.0.1:5180] [--out <screenshots-dir>]
  *                     [--timeout 15000] [--help]
  *
  * What it does (one page load, no interaction):
@@ -21,7 +21,7 @@
  *     2 = bad arguments / browser launch failure
  *
  * Server lifecycle (NOT managed here - start and stop servers yourself):
- *   - Start the target first (e.g. `npm run server` and `npm run ui`), then
+ *   - Start the target first (e.g. `node review-ui/server.cjs --project <project> --port 5180`), then
  *     wait until an HTTP GET on the expected path returns 200 (a bare TCP
  *     connect can be satisfied by a stale process on the port).
  *   - On Windows, redirect server logs to a file, never an undrained PIPE
@@ -29,9 +29,9 @@
  *   - On Windows, stop the whole process tree with `taskkill /PID <pid> /T /F`
  *     (subprocess terminate()/kill() only kills the shell and can orphan
  *     node/vite/remotion children holding the port).
- *   - The Filmcraft API (:5178) is unauthenticated and CORS-open with real
- *     keys in .env; keep UI smoke runs away from Generate/Retry/Delete/Publish
- *     controls. This script enforces read-only at the network layer and never
+ *   - Review-UI is local-only on 127.0.0.1 with no paid APIs and no keys;
+ *     keep UI smoke runs away from Save/Approve/Delete/Render controls.
+ *     This script enforces read-only at the network layer and never
  *     performs UI actions.
  *
  * Attribution / licence:
@@ -53,11 +53,13 @@ import { existsSync, mkdirSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import process from "node:process";
+import { fileURLToPath } from "node:url";
 
-const DEFAULT_URL = "http://localhost:5177";
+const DEFAULT_URL = "http://127.0.0.1:5180";
 const DEFAULT_TIMEOUT = 15000;
-const REMOTION_PLAYWRIGHT_CORE =
-  "C:/Users/Narwal/Desktop/projects/remotion/package.json";
+const _SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const REMOTION_PLAYWRIGHT_CORE = path.join(
+  _SCRIPT_DIR, "..", "projects", "remotion", "package.json");
 
 const HELP = `Filmcraft ui_smoke.mjs - read-only Playwright smoke test
 

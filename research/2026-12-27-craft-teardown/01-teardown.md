@@ -1,6 +1,9 @@
 # 30. Craft teardown — outside agent-built 3D games, code films and studios, read at source (2026-12-27)
 
-**Status:** research record (desk + source level, 2026-12-26/27). Implements nothing by itself; the build order is [31-craft-adoption-plan.md](31-craft-adoption-plan.md). Applies the tier/licence/decision rules below; a new source is appended, never rewritten.
+> **Historical research record (2026-12-27).** External prototype research kept as provenance; no code from it is used in Filmcraft. Current integrated rules: `docs/21-craft-rules.md` and `implementation/README.md`. File numbers below are the original research numbering.
+
+
+**Status:** research record (desk + source level, 2026-12-26/27). Implements nothing by itself; the build order is [02-adoption-plan.md](02-adoption-plan.md). Applies the tier/licence/decision rules below; a new source is appended, never rewritten.
 
 **Checked:** 2026-12-26 / 2026-12-27.
 **Question:** what from the newest public code-built games, code films and agent studios can raise the production quality of our videos — and what is noise?
@@ -229,7 +232,7 @@ Its README says it carries "hard-won numbers from a shipped three.js pop-up game
 
 ## 6. What is still unverified / open
 
-- No video or game above was actually watched or played by us; frame-level A/B has not been run. That is the experimental half of the research (see `31-craft-adoption-plan.md`, benchmark milestone).
+- No video or game above was actually watched or played by us; frame-level A/B has not been run. That is the experimental half of the research (see `02-adoption-plan.md`, benchmark milestone).
 - `claude.ai/artifact/...` pages are unreadable without a browser; their contents are third-party-reported only.
 - View counts, costs, "one prompt" and time claims are self-reported and unverified.
 - Roofline is a minified bundle only; Sora Drift has no licence; both are ideas-only regardless of verification.
@@ -243,4 +246,4 @@ Its README says it carries "hard-won numbers from a shipped three.js pop-up game
 - **Re-check cadence:** weekly (or when the user sends new links). Add only sources that change a decision; append, never rewrite findings; date every entry.
 - **Checklist for a new source:** (1) what is it; (2) Tier A–D; (3) licence; (4) verified artifact/source link; (5) 3–6 concrete techniques with numbers; (6) what it contradicts; (7) decision it changes in our factory.
 - **Watch list from this pass:** `@theozguratillay`, `@Haruk9an`, `@xikhar`, `@fuzzwaa`, `@chazm_ball`, `@Adidotdev`, `@TokenGremlin`, `@SomnathMhnta`, `@m4lkxx`, `@cryptowluha`; GitHub: `spawnite/arcade`, `xikhar/papercraft`, `xikhar/papertrails`, `MengTo/Skills`, `pcomans/worldkit-harness`, `majidmanzarpour/threejs-game-skills`, `takram-design-engineering/three-geospatial`, `Mesh2Motion`, `nv-tlabs/kimodo`.
-- **Reuse path:** this document becomes `docs/factory/30-craft-teardown.md`; the implementation plan is `docs/factory/31-craft-adoption-plan.md`; add both rows to the table in `docs/factory/README.md`, mention them in `PROGRESS.md` and link from `02-prior-art.md` ("living update").
+- **Reuse path:** this document is the teardown record; the implementation plan is `02-adoption-plan.md`; the integrated rules live in `docs/21-craft-rules.md`, mention them in `PROGRESS.md` and link from `02-prior-art.md` ("living update").

@@ -1,43 +1,43 @@
 ---
 name: studio-ui-qa
-description: Read-only browser smoke checks for the local Filmcraft UI and Remotion Studio on Windows using existing playwright-core and installed Chrome. Use when verifying a UI change renders, routes work, stills preview, or console/network errors appear.
+description: Read-only browser smoke checks for local Filmcraft UIs (Review-UI Phase 1) and Remotion Studio on Windows using already-installed browser tooling. Use when verifying a UI change renders, routes work, previews stills, or console/network errors appear.
 ---
 
 # Studio UI QA
 
-Source: adapted from Anthropic `skills/webapp-testing` (`anthropics/skills`, commit `719bc4d7`, copyright 2026 Anthropic, PBC; Apache-2.0), with the server-lifecycle and recon-then-action patterns; the Composio re-host (T17) added no code. Rewritten for Node/TS and installed Chrome. Do not use Python Playwright or download Chromium.
+Source: adapted from Anthropic `skills/webapp-testing` (`anthropics/skills`, commit `719bc4d7`, copyright 2026 Anthropic, PBC; Apache-2.0), with the server-lifecycle and recon-then-action patterns; the Composio re-host (T17) added no code. Rewritten for local Filmcraft tools and installed Chrome. Do not use Python Playwright or download Chromium.
 
 ## Stack and targets
 
-Repo: `C:\Users\Narwal\Desktop\projects\remotion`. `playwright-core@1.65.1` is already a devDependency and launches installed Chrome with `chromium.launch({ channel: "chrome", headless: true })` in `src/methods/*/renderer.ts`.
+This repository is local-first: Review-UI server (`report-ui` below means `review-ui/`) and the Remotion toolchain in `projects/remotion/` use only what is already installed. Do not install packages for a smoke test.
 
 | Surface | Command / URL | Notes |
 |---|---|---|
-| Custom UI | `npm run ui` -> `http://127.0.0.1:5177` | Vite app in `ui/`; primary smoke target |
-| Express API | `npm run server` -> `http://127.0.0.1:5178` | Open CORS, **no auth**, real `.env` keys; read-only GET only |
-| Remotion Studio | `npm run dev` -> `http://localhost:3000` | Optional, non-gating boot/canvas check |
+| Review-UI Phase 1 | `node review-ui/server.cjs --project <project> --port 5180` → `http://127.0.0.1:5180/` | Primary local UI. Structured scene editor, preview, versions, QA, audit. |
+| Review-UI smoke test | `node review-ui/smoke-test.cjs` | Built-in Node-only API/HTTP test; run this first, no browser needed. |
+| Remotion Studio (if used) | `npm run studio` in `projects/remotion/` → `http://localhost:3000` | Optional preview of the project's compositions; check the actual registered IDs from the project source first. |
 
-Rules: never click Generate/Retry/Delete/Publish/Synthesize. Never call paid or AI APIs. No auth bypass or credential guessing. Do not touch `.env`. For UI checks block non-GET requests at the browser (`page.route('**/*', ...)` abort POST/PUT/PATCH/DELETE) and use dummy env keys when starting the server. Frame-accurate checks stay with `scripts/self-review.ts` / `method-check.ts` / `qa.mts`; this skill is for DOM, routes, console and visual sanity only.
+Rules: never click Save/Approve/Delete/Render/Publish unless the test asks for it. Prefer read-only GETs and dummy temp projects for write tests. Never call paid or AI APIs. No auth bypass or credential guessing. Do not touch `.env`. For browser checks block non-GET requests (`page.route('**/*', ...)`) except against a disposable temp project. Frame-accurate picture and audio checks stay with `scripts/craft_review.py`, `scripts/audio_qa.py`, `scripts/craft_review.py --ab-old/--ab-new`; this skill is for DOM, routes, console and visual sanity only.
 
 ## Server lifecycle (Windows)
 
-- Check the port is free first: `Get-NetTCPConnection -LocalPort 5177 -State Listen -ErrorAction SilentlyContinue`. If occupied, stop and report; never reuse or kill an unknown process. Prefer a test-only port for the API (e.g. `PORT=5278`).
-- Spawn with Node `child_process.spawn`, `shell: true`, `windowsHide: true`, and **redirect stdout/stderr to log files** (never unread `PIPE`; Vite/Studio output fills pipes and deadlocks).
-- Readiness is an HTTP GET returning 200 on the expected path, with a 30 s timeout and logged last error; not a bare TCP connect.
-- In `finally`, kill the whole tree: `taskkill /PID <pid> /T /F` (with `execFile`/`spawnSync`). `child.kill()` orphans `npm`/vite/remotion under cmd.exe.
-- Write logs, screenshots and recon dumps under `out/qa/ui/` (or session temp); never commit them.
+- Check the port is free first: `Get-NetTCPConnection -LocalPort 5180 -State Listen -ErrorAction SilentlyContinue`. If occupied, stop and report; never reuse or kill an unknown process. Use `--port 0` to get an ephemeral port for tests.
+- Review-UI prints one machine-readable line `REVIEW_UI_READY {json}` on stdout when bound. Wait for that line (or do an HTTP GET returning 200 on `/api/health` with a 30 s timeout), not a bare TCP connect.
+- Spawn with Node `child_process.spawn`, `shell: false` for Review-UI, `windowsHide: true`; redirect stdout/stderr to log files instead of leaving pipes unread for long runs.
+- In `finally`, kill the whole tree: `taskkill /PID <pid> /T /F` (with `execFile`/`spawnSync`). `child.kill()` can orphan `npm`/vite/remotion under cmd.exe.
+- Write logs, screenshots and recon dumps under the project's `review/qa/ui/` or session temp; never commit them.
 
 ## Recon, then act
 
-1. Launch Chrome (`channel: "chrome"`, headless). New context at 1080x1920 or 1440x900 as fits the screen. Collect every `console` message, `pageerror`, `requestfailed` and HTTP status >= 400.
-2. Navigate with `waitUntil: "domcontentloaded"` and wait for one explicit app-ready selector (e.g. `main`, `[data-testid=...]`). **Do not use `networkidle`**: Vite HMR, SSE and Studio websockets keep it pending and flaky.
+1. Launch Chrome (`channel: "chrome"`, headless) with existing `playwright-core` only if present in the local toolchain; otherwise use the Node HTTP smoke test (`review-ui/smoke-test.cjs`) as the gate. New context at 1080x1920 or 1440x900 as fits the screen. Collect every `console` message, `pageerror`, `requestfailed` and HTTP status >= 400.
+2. Navigate with `waitUntil: "domcontentloaded"` and wait for one explicit app-ready selector (e.g. `main`, `#editor`, `[data-testid=...]`). Do not use `networkidle`: Remotion Studio websockets and polling keep it pending.
 3. Recon run: screenshot full page, dump visible buttons/links/inputs/roles and text as JSON, inspect the DOM. Use that to choose stable selectors (`getByRole`, label, `data-testid`, visible text). Re-run recon after UI changes; do not guess selectors.
-4. Smoke run: 3-5 read-only flows, e.g. shell renders with no ErrorBoundary, route/tab opens, a run opens and `/media` preview renders, status/log panel appears, a bad id shows a readable error. Wait for explicit visible state, timeouts 10-15 s per step.
-5. Assertions: no `pageerror` or `console.error`; expected headings/controls/states visible; screenshot each key state and a final still. Save failure screenshot + logs to `out/qa/ui/`.
-6. Optional Studio smoke: assert composition list contains `WhatIfVideo` and a canvas exists; report as diagnostic, not a gate.
+4. Smoke run: 3-5 read-only flows, e.g. shell renders with no ErrorBoundary, scene list loads, preview media selector and overlay canvas draw, validation panel updates, versions/QA/audit panels render, a bad config shows a readable error, and the server refuses cross-origin writes.
+5. Assertions: no `pageerror` or `console.error`; expected headings/controls/states visible; no inline user data injected via `innerHTML`; screenshot each key state and a final still. Save failure screenshot + logs to the project's `review/qa/ui/` or temp.
+6. Optional Remotion Studio smoke: assert the expected project composition IDs from the project source load and a canvas exists; report as diagnostic, not a gate.
 
 ## Checks and output
 
 - Report pass/fail per flow with selector used, screenshot path, console/page/network errors and the exact server log tail on startup failure.
-- Visual checks: layout not clipped or overflowing, preview aspect is 9:16, text legible, no stuck loading/empty error state, no default unstyled controls.
-- Keep any harness script under `scripts/` as a small `.mts` run with `npx tsx`, reusing `playwright-core`; no new dependencies unless the owner approves. Clean up browsers and servers in `finally`.
+- Visual checks: layout not clipped or overflowing, preview aspect is 9:16 for vertical films, text legible at 360 px width, no stuck loading/empty error state, no default unstyled controls.
+- Keep any harness script under `scripts/` or `review-ui/` as a small, dependency-free Node `.cjs` script where possible; no new dependencies unless the owner approves. Clean up browsers and servers in `finally`.

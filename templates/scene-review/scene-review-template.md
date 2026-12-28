@@ -10,7 +10,9 @@
 - Review clip: `scene-XX.mp4` (1080×1920, 30 fps, H.264, current audio mix)
 - Phone-scale proof: `qa/contact-sheet-360.jpg`
 - Key stills: `stills/`
+- Craft review packet: `craft-review/metrics.json`, `report.md`, `packet.png` (≤8 tiles, burned frame numbers) — run `scripts/craft_review.py` on the scene clip
 - Baseline / previous version (if any): <path>
+- Blind A/B sheet + key (if this is a look/feel change to an approved scene): `qa/ab/blind/ab-sheet.png` (do not open `ab-key.json` until the verdict is recorded)
 
 ## What changed since last review (or what this scene is)
 
@@ -21,9 +23,10 @@
 - Hook / wonder beat:
 - Mechanism / claim:
 - Captions & labels at 360 px:
-- Audio / noise:
-- Wink / loop if in this scene:
+- Audio / noise (sound-craft onset/take/hit flags if any):
+- Wink / loop if in this scene (loop seam metric):
 - Transition at out-point:
+- Craft review advisory flags (hook lit/moving/readable, seam, brightness dips/flashes; numbers are starting values, owner eye decides):
 
 ## Claim and timing notes
 

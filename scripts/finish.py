@@ -23,6 +23,12 @@ Still mode (A/B check on a single PNG, before on the left, after on the right):
     python finish.py --ab clean.png out.png --set watermark.enabled=true --ab-frame 1500
 
 All strengths live in the preset JSON; pass --key value overrides for tuning.
+
+Audio master gate: for new-standard films (docs/18, docs/21) the pipe mode now
+runs the audio master gate by default whenever --audio is supplied -- the AAC
+delivery is encoded, measured on the decoded file and only replaced when it
+lands -14 LUFS +/-1 and <= -1 dBTP (bounded retries). Legacy archives can pass
+--no-audio-master / --legacy-audio to restore the old direct AAC mux.
 """
 import argparse
 import io
@@ -551,10 +557,12 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--audio")
     ap.add_argument("--audio-offset", type=float, default=0.0)
-    ap.add_argument("--audio-master", action="store_true",
-                    help="opt-in: encode to a temp AAC candidate, measure it, replace only if -14 LUFS +/-1 and <= -1 dBTP (bounded retries)")
+    ap.add_argument("--audio-master", dest="audio_master", action="store_true", default=True,
+                    help="default for new-standard films: encode to a temp AAC candidate, measure it, replace only if -14 LUFS +/-1 and <= -1 dBTP (bounded retries)")
+    ap.add_argument("--no-audio-master", "--legacy-audio", dest="audio_master", action="store_false",
+                    help="legacy escape for archives: encode AAC directly with no audio master gate (do not use for new-standard films)")
     ap.add_argument("--audio-master-attempts", type=int, default=8,
-                    help="max AAC candidate encodes for --audio-master (1-12, default 8)")
+                    help="max AAC candidate encodes for the audio master gate (1-12, default 8)")
     ap.add_argument("--prores")
     ap.add_argument("--scale", default="1440:2560")
     ap.add_argument("--width", type=int, default=1080)

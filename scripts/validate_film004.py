@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -353,6 +354,252 @@ def validate_ledger(path: Path, r: Report) -> None:
                 f"need at least one {typ} asset in ledger")
 
 
+def _load_json_artifact(path: Path, label: str, r: Report) -> dict[str, Any] | None:
+    if not path.exists():
+        r.fail(label + ".exists", f"missing: {path}")
+        return None
+    try:
+        with path.open("r", encoding="utf-8-sig") as f:
+            data = json.load(f)
+    except Exception as e:
+        r.fail(label + ".parse", f"could not parse {path}: {e}")
+        return None
+    if not isinstance(data, dict):
+        r.fail(label + ".type", f"{path}: must be a JSON object")
+        return None
+    r.pass_(label + ".exists", str(path))
+    return data
+
+
+def _first_existing(paths: list[Path]) -> Path:
+    for p in paths:
+        if p.exists():
+            return p
+    return paths[0]
+
+
+def _is_placeholder_cell(text: str) -> bool:
+    s = text.strip()
+    if not s:
+        return True
+    up = s.upper()
+    if "REPLACE" in up or "TBD" in up or "TODO" in up:
+        return True
+    return s.startswith("<") and s.endswith(">")
+
+
+def validate_craft_review(project: Path, r: Report) -> None:
+    """Validate the review packet produced by scripts/craft_review.py.
+
+    Missing or malformed artefacts FAIL. Hook/loop/dip/flash findings are
+    advisory (WARN): they come from uncalibrated starting thresholds and the
+    owner's eye decides.
+    """
+    base = _first_existing([project / "qa" / "craft-review", project / "qa" / "review"])
+    metrics = _load_json_artifact(base / "metrics.json", "craft_review.metrics", r)
+    if metrics is not None:
+        hook = metrics.get("hook") if isinstance(metrics.get("hook"), dict) else {}
+        for key in ("lit", "moving", "readable"):
+            r.check(hook.get(key) is True, f"craft_review.hook.{key}", f"{key}=true (advisory)",
+                    f"hook {key} is not true (advisory starting threshold; owner eye decides)", level="WARN")
+        hflags = hook.get("flags") if isinstance(hook.get("flags"), list) else []
+        r.warn(not hflags, "craft_review.hook.flags", f"hook advisory flags: {hflags}")
+        seam = metrics.get("seam") if isinstance(metrics.get("seam"), dict) else {}
+        r.warn(seam.get("within_normal_motion") is True, "craft_review.seam",
+               "loop seam outside normal frame motion range (advisory; test the loop on a phone)")
+        dips = metrics.get("dips") if isinstance(metrics.get("dips"), dict) else {}
+        for key, label in (("dips_count", "brightness dips"), ("flashes_count", "brightness flashes")):
+            val = dips.get(key, 0)
+            r.warn(val == 0, f"craft_review.{key}", f"{val} {label} flagged (advisory; eye check decides)")
+        shots = metrics.get("shots")
+        r.warn(isinstance(shots, list) and len(shots) >= 1, "craft_review.shots",
+               "no per-shot metrics found; re-run craft_review.py with --shots <timeline.json>")
+        packet = metrics.get("packet") if isinstance(metrics.get("packet"), dict) else {}
+        count = packet.get("image_count")
+        r.check(isinstance(count, int) and count >= 1, "craft_review.packet_images",
+                f"{count} packet image(s)", "craft_review metrics report no packet images")
+        r.warn(isinstance(count, int) and count <= 8, "craft_review.packet_cap",
+               f"packet has {count} images; the review packet cap is 8 (4 blind A/B rows)")
+    pkt = base / "packet.png"
+    r.check(pkt.exists() and pkt.stat().st_size > 0, "craft_review.packet_png",
+            f"{pkt.name} present ({pkt.stat().st_size} B)" if pkt.exists() else "",
+            f"packet.png missing or empty at {pkt}")
+    rep = base / "report.md"
+    r.check(rep.exists() and rep.stat().st_size > 0, "craft_review.report_md",
+            f"{rep.name} present", f"report.md missing or empty at {rep}")
+
+
+def validate_audio_master(project: Path, r: Report) -> None:
+    """Validate the audio master gate report (scripts/audio_master.py --json)."""
+    path = _first_existing([
+        project / "audio" / "review" / "audio_master.json",
+        project / "qa" / "audio_master.json",
+        project / "audio" / "audio_master.json",
+    ])
+    data = _load_json_artifact(path, "audio_master.report", r)
+    if data is None:
+        return
+    # Allow a full `finish.py --report` file to be saved here; the master block is nested.
+    if isinstance(data.get("audioMaster"), dict):
+        data = data["audioMaster"]
+    r.check(data.get("applied") is True, "audio_master.applied",
+            "applied=true", "audio master gate was not applied (no passing AAC candidate)")
+    after = data.get("after") if isinstance(data.get("after"), dict) else {}
+    try:
+        lufs = float(after.get("lufs"))
+        r.check(-15.0 <= lufs <= -13.0, "audio_master.lufs",
+                f"{lufs:.2f} LUFS within -14 +/-1", f"{lufs:.2f} LUFS outside -14 +/-1")
+    except (TypeError, ValueError):
+        r.fail("audio_master.lufs", "after.lufs missing/non-numeric")
+    try:
+        tp = float(after.get("true_peak_dbtp"))
+        r.check(tp <= -1.0, "audio_master.true_peak",
+                f"{tp:.2f} dBTP <= -1", f"{tp:.2f} dBTP; must be <= -1.0 dBTP")
+    except (TypeError, ValueError):
+        r.fail("audio_master.true_peak", "after.true_peak_dbtp missing/non-numeric")
+    attempts = data.get("attempts")
+    r.check(isinstance(attempts, int) and attempts >= 1, "audio_master.attempts",
+            f"{attempts} encode attempt(s)", "attempts missing/invalid")
+
+
+def validate_sound_craft(project: Path, r: Report) -> None:
+    """Validate the sound-craft report (scripts/sound_craft.py --json)."""
+    path = _first_existing([
+        project / "audio" / "review" / "sound_craft.json",
+        project / "qa" / "sound_craft.json",
+        project / "audio" / "sound_craft.json",
+    ])
+    data = _load_json_artifact(path, "sound_craft.report", r)
+    if data is None:
+        return
+    cues = data.get("cues")
+    cue_count = data.get("cue_count", len(cues) if isinstance(cues, list) else 0)
+    r.check(isinstance(cue_count, int) and cue_count >= 1, "sound_craft.cues",
+            f"{cue_count} cue(s) reviewed", "no cues reviewed; fill audio/review/cues.json and run sound_craft.py")
+    flagged = data.get("flagged_cues", 0)
+    r.warn(flagged == 0, "sound_craft.flagged",
+           f"{flagged} sound cue(s) flagged (advisory starting values; ear decides)")
+    r.warn(str(data.get("overall", "")).upper() == "PASS", "sound_craft.overall",
+           f"sound_craft overall={data.get('overall')!r} (advisory); review flagged cues before finishing")
+
+
+def validate_candidate_ledger(path: Path, r: Report) -> None:
+    if not path.exists():
+        r.fail("music_pack.candidate_ledger", f"missing candidate licence ledger: {path}")
+        return
+    try:
+        with path.open("r", encoding="utf-8-sig", newline="") as f:
+            reader = csv.DictReader(f)
+            cols = reader.fieldnames or []
+            missing = [c for c in REQUIRED_LEDGER_COLS if c not in cols]
+            if missing:
+                r.fail("music_pack.candidate_ledger.columns", f"missing columns: {', '.join(missing)}")
+                return
+            rows = list(reader)
+    except Exception as e:
+        r.fail("music_pack.candidate_ledger.read", f"could not read candidate ledger: {e}")
+        return
+    r.check(3 <= len(rows) <= 5, "music_pack.candidate_count",
+            f"{len(rows)} candidate(s) (3-5)", f"{len(rows)} candidate(s); docs/20 requires 3-5 licensed candidates")
+    bad: list[str] = []
+    for i, row in enumerate(rows, 2):
+        rid = (row.get("asset_id") or f"row{i}").strip() or f"row{i}"
+        issues: list[str] = []
+        for c in ("asset_id", "title_or_description", "file_path", "source_url", "creator", "licence", "downloaded_date", "used_in"):
+            if _is_placeholder_cell(row.get(c) or ""):
+                issues.append(f"{c} placeholder/missing")
+        if not is_true_cell(row.get("commercial_use")):
+            issues.append("commercial_use must be true/yes")
+        lic = (row.get("licence") or "").strip().lower()
+        if any(bad_lic in lic for bad_lic in ("non-commercial", "noncommercial", "educational only", "personal use", "personal-use", " cc-nc", "by-nc")):
+            issues.append("licence looks non-commercial/personal-only")
+        if "cc-by" in lic and "cc-by-nc" not in lic and "cc-by-nd" not in lic:
+            if not (row.get("attribution_text") or "").strip() or not is_true_cell(row.get("attribution_required")):
+                issues.append("CC-BY needs attribution_required=true and attribution_text")
+            elif _is_placeholder_cell(row.get("attribution_text") or ""):
+                issues.append("attribution_text is still a placeholder")
+        if issues:
+            bad.append(f"{rid}: " + "; ".join(issues))
+    r.check(not bad, "music_pack.candidate_ledger.rows",
+            f"all {len(rows)} candidate row(s) valid",
+            f"{len(bad)} invalid candidate row(s): " + " | ".join(bad[:4]))
+
+
+def validate_music_pack(project: Path, r: Report) -> None:
+    base = project / "audio" / "music-candidates"
+    r.check(base.is_dir(), "music_pack.dir", str(base), f"missing music selection pack directory: {base}")
+    choice = base / "OWNER-CHOICE.md"
+    if not choice.exists():
+        r.fail("music_pack.owner_choice", f"missing OWNER-CHOICE.md at {choice}")
+    else:
+        text = choice.read_text(encoding="utf-8-sig", errors="replace")
+        status_open = re.search(
+            r"(?im)^\s*(?:[-*]\s*)?(?:\*\*)?(?:owner\s+)?(?:decision|status|choice|chosen\s+candidate)(?:\*\*)?\s*[:=]\s*(?:\*\*)?\s*(OPEN|TBD|PENDING|WAITING)\b",
+            text,
+        )
+        placeholder = re.search(r"<[^>\n]+>", text)
+        ok = bool(text.strip()) and not status_open and not placeholder
+        r.check(ok, "music_pack.owner_choice",
+                "owner choice recorded (not OPEN/placeholder)",
+                "OWNER-CHOICE.md is still OPEN/placeholder; owner must listen to the demos and choose before lock")
+    validate_candidate_ledger(base / "candidate-licence-ledger.csv", r)
+
+
+def validate_scene_log(project: Path, r: Report) -> None:
+    path = project / "review" / "review-log.csv"
+    if not path.exists():
+        r.fail("scene_log.exists", f"missing scene review log: {path}")
+        return
+    try:
+        with path.open("r", encoding="utf-8-sig", newline="") as f:
+            reader = csv.DictReader(f)
+            cols = reader.fieldnames or []
+            missing = [c for c in ("scene_id", "status", "locked") if c not in cols]
+            if missing:
+                r.fail("scene_log.columns", f"missing columns: {', '.join(missing)}")
+                return
+            rows = list(reader)
+    except Exception as e:
+        r.fail("scene_log.read", f"could not read scene review log: {e}")
+        return
+    if len(rows) < 1:
+        r.fail("scene_log.rows", "no scene rows; list every 5-12s review block in review/review-log.csv")
+        return
+    r.pass_("scene_log.rows", f"{len(rows)} scene row(s)")
+    bad: list[str] = []
+    missing_date: list[str] = []
+    seen: set[str] = set()
+    for i, row in enumerate(rows, 2):
+        sid = (row.get("scene_id") or f"row{i}").strip() or f"row{i}"
+        if sid in seen:
+            bad.append(f"scene {sid}: duplicate scene_id")
+        seen.add(sid)
+        status = (row.get("status") or "").strip().upper()
+        if status != "APPROVED_LOCKED":
+            bad.append(f"scene {sid}: status={status or 'missing'} (must be APPROVED_LOCKED)")
+        if not is_true_cell(row.get("locked")):
+            bad.append(f"scene {sid}: locked is not true")
+        if "approved_date" in cols and not (row.get("approved_date") or "").strip():
+            missing_date.append(sid)
+    r.check(not bad, "scene_log.approved",
+            f"all {len(rows)} scene(s) APPROVED_LOCKED + locked",
+            f"{len(bad)} scene log issue(s): " + " | ".join(bad[:6]))
+    r.warn(not missing_date, "scene_log.approved_date",
+           f"approved_date empty for scene(s): {', '.join(missing_date[:8])}")
+
+
+def validate_project(project: Path, r: Report) -> None:
+    if not project.is_dir():
+        r.fail("project.dir", f"project directory not found: {project}")
+        return
+    r.pass_("project.dir", str(project))
+    validate_craft_review(project, r)
+    validate_audio_master(project, r)
+    validate_sound_craft(project, r)
+    validate_music_pack(project, r)
+    validate_scene_log(project, r)
+
+
 def main(argv: list[str] | None = None) -> int:
     # Windows consoles default to cp1252; keep unicode check labels from crashing.
     for stream in (sys.stdout, sys.stderr):
@@ -360,9 +607,11 @@ def main(argv: list[str] | None = None) -> int:
             stream.reconfigure(encoding="utf-8", errors="replace")
         except Exception:
             pass
-    ap = argparse.ArgumentParser(description="Preflight validator for new-standard (Film 002 renumbered launch, Film 004+) short-form briefs and sound licence ledgers.")
+    ap = argparse.ArgumentParser(description="Preflight validator for new-standard (Film 002 renumbered launch, Film 004+) short-form briefs, sound licence ledgers and project artefacts.")
     ap.add_argument("--brief", required=True, help="path to film004-brief.json")
     ap.add_argument("--ledger", required=True, help="path to sound-licence-ledger.csv")
+    ap.add_argument("--project", help="project directory: also validate craft-review packet, audio-master report, sound-craft report, music pack OWNER-CHOICE and scene review log (default check for new films)")
+    ap.add_argument("--legacy", action="store_true", help="skip project-artefact validation (archives such as Film 001-003; also skipped when --project is omitted)")
     ap.add_argument("--json", action="store_true", help="emit JSON report")
     args = ap.parse_args(argv)
 
@@ -379,6 +628,11 @@ def main(argv: list[str] | None = None) -> int:
 
     validate_brief(brief, r)
     validate_ledger(Path(args.ledger), r)
+    if args.project:
+        validate_project(Path(args.project), r)
+    elif not args.legacy:
+        r.add("WARN", "project.artefacts",
+              "not validated: pass --project <project> for new-standard films to check craft review, audio master, sound craft, music OWNER-CHOICE and scene review log")
     overall = r.overall()
     counts = {k: sum(1 for x in r.items if x["level"] == k) for k in ("PASS", "WARN", "FAIL")}
     if args.json:

@@ -1,6 +1,6 @@
 # Film 004+ brief template
 
-Fill this before scripting or shot code. Mirror the `film004-brief.template.json` values and run `python scripts/validate_film004.py --brief <project>/film004-brief.json --ledger <project>/sound-licence-ledger.csv`.
+Fill this before scripting or shot code. Mirror the `film004-brief.template.json` values and run `python scripts/validate_film004.py --brief <project>/film004-brief.json --ledger <project>/sound-licence-ledger.csv --project <project>` (new films; see `new-film-checklist.md`). The `--project` run also checks the craft-review packet, audio-master report, sound-craft report, music pack `OWNER-CHOICE.md` and scene review log.
 
 ## Identity
 
@@ -54,6 +54,7 @@ Fill this before scripting or shot code. Mirror the `film004-brief.template.json
 
 ## Sound
 
+- Music selection pack path + owner choice (`audio/music-candidates/OWNER-CHOICE.md`):
 - Music cue(s) + licence:
 - Ambience layers + licences:
 - Foley events (recorded/licensed) + licences:
@@ -84,8 +85,19 @@ Fill this before scripting or shot code. Mirror the `film004-brief.template.json
 - Target audience countries:
 - Post-upload check at 72h (impressions, traffic source, first-3s swipe, AVD, replays, geography):
 
+## Craft modules and review artefacts (default for new films)
+
+- [ ] Craft modules used (copy from `templates/threejs/` with `frameClock.ts`; director intent recorded): `feel.ts` / `motionPost.ts` / `weather.ts` / `placeDressing.ts` — note which and why:
+- [ ] Per-scene craft review packet (`review/scene-XX-<slug>/craft-review/metrics.json`, `packet.png`, `report.md`) delivered with each scene; advisory flags discussed in `NOTES.md`.
+- [ ] Blind matched A/B (`scripts/craft_review.py --ab-old ... --ab-new ...`) for look/feel changes to an approved scene; key unopened until verdict recorded.
+- [ ] Full-film craft review packet at `qa/craft-review/{metrics.json,packet.png,report.md}`.
+- [ ] Sound craft report at `audio/review/sound_craft.json` (cue sheet `audio/review/cues.json`).
+- [ ] Audio master report at `audio/review/audio_master.json` (`applied: true`, decoded ≈−14 LUFS ±1, TP ≤ −1 dBTP). `scripts/finish.py` runs this gate by default; `--no-audio-master` is the legacy escape only.
+- [ ] Scene review log `review/review-log.csv`: every scene `APPROVED_LOCKED`, locked true, owner-approved.
+- [ ] Music selection pack candidate ledger has 3–5 licensed candidates; `OWNER-CHOICE.md` records the owner's choice (not OPEN/placeholder).
+
 ## Preflight output
 
-- Command run:
+- Command run (`--project <project>` included):
 - Result: PASS / WARN / FAIL
 - Warnings accepted by owner (if any):

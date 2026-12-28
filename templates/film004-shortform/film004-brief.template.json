@@ -67,6 +67,16 @@
     "asset_ledger": true,
     "blender_role": "asset_converter"
   },
+  "craft": {
+    "modules": ["feel.ts", "motionPost.ts", "weather.ts", "placeDressing.ts"],
+    "director_intent_recorded": true,
+    "scene_craft_review": true,
+    "full_craft_review_packet": true,
+    "blind_ab_for_look_changes": true,
+    "sound_craft_report": true,
+    "audio_master_gate": true,
+    "notes": "Use only the modules the film needs; all numbers are starting values, advisory until calibrated."
+  },
   "metadata": {
     "clean_title": true,
     "hashtags": ["#Airplanes", "#Engineering"],

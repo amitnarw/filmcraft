@@ -1,0 +1,17 @@
+{
+  "_note": "Copy to audio/review/cues.json. One entry per picture-anchored sound cue. Optional fields: takes/take_index for repeated-cue rotation, bed_rms_db/hit_rms_db for hit-over-bed. Run scripts/sound_craft.py --cues audio/review/cues.json --json audio/review/sound_craft.json. Thresholds are advisory starting values.",
+  "fps": 30,
+  "cues": [
+    {
+      "name": "cutaway whoosh",
+      "kind": "whoosh",
+      "picture_s": 11.0,
+      "audio_s": 11.02,
+      "takes": 3,
+      "take_index": 0,
+      "bed_rms_db": -26.0,
+      "hit_rms_db": -21.4,
+      "note": "replace with the real cue from the timeline/audio report"
+    }
+  ]
+}

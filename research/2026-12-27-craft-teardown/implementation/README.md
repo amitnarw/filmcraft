@@ -1,6 +1,6 @@
 # Craft teardown - Filmcraft implementation evidence (2026-12-27)
 
-**Scope:** Filmcraft-native, clean-room implementation of the research dossier (no What-If factory source copied). All new scripts and template modules are opt-in; existing project files, including the Film 002 Remotion project, were never edited. Measurements are automated program checks only; no audio was played, and the P7 blind key from the research dossier was not opened.
+**Scope:** Filmcraft-native, clean-room implementation of the research dossier (no What-If factory source copied). As of 2026-12-27 the tools are integrated into the **default new-standard film workflow** (docs, skills, templates, `scripts/new_film.py` scaffold, `scripts/validate_film004.py --project`, and `scripts/finish.py` audio master default with `--no-audio-master`/`--legacy-audio` legacy escape); existing external film projects, including the Film 002 Remotion project, were never edited. Visual modules remain optional per scene by director choice. Measurements are automated program checks only; no audio was played, and the P7 blind key from the research dossier was not opened.
 
 ## 1. Implemented in Filmcraft
 
@@ -8,14 +8,17 @@
 |---|---|---|
 | `scripts/craft_review.py` | Review metrics, 8-image packet, blind A/B, optional audio-onset matching | Film 002 preview analysis + packet + report; synthetic onset test 3/3 matched; blind A/B tool test in temp |
 | `scripts/audio_master.py` | Bounded -14 LUFS +/-1 / true-peak <= -1 dBTP candidate loop | Synthetic clip PASS in 1 attempt; Film 002 preview copy PASS in 1 attempt; `py_compile` clean |
-| `scripts/finish.py` (modified, opt-in only) | `--audio-master`, `--audio-master-attempts`; report JSON includes `audioMaster` | `py_compile` clean; master path delegates to tested `audio_master`; full finish pipe on this machine fails identically with and without the new flag on a synthetic clip because the bundled Remotion ffmpeg lacks a working raw-video pipe path (pre-existing, not introduced here) |
+| `scripts/finish.py` (modified; audio master now default on `--audio`) | Audio master gate default; `--no-audio-master`/`--legacy-audio` legacy escape; `--audio-master-attempts`; report JSON includes `audioMaster` | `py_compile` clean; master path delegates to tested `audio_master`; full finish pipe on this machine fails identically with and without the gate on a synthetic clip because the bundled Remotion ffmpeg lacks a working raw-video pipe path (pre-existing, not introduced here) |
 | `scripts/sound_craft.py` | Onset 0..+1 frame, take rotation, hit-over-bed gain helpers and CLI | Unit self-test + Film 002 two-cue sheet; rotation/hit-over-bed not measurable from existing Film 002 report fields |
 | `templates/threejs/feel.ts` | Hitstop, shake, warm two-frame flash, telegraph, entrance/exit/hold/stagger | strict `tsc --noEmit` exit 0 + node self-test passed |
 | `templates/threejs/motionPost.ts` | Velocity aberration (centre clean), bloom, grain, vignette, grade, selection | same |
 | `templates/threejs/weather.ts` | Shared wind, three-depth rain, splash kinds, fog, reduced-res atmosphere | same |
 | `templates/threejs/placeDressing.ts` | Fidelity ladder, evidence tags, advisory suspects/STALE, camera tolerance, LOD/drop accounting | same |
-| `docs/21-craft-rules.md` | Filmcraft-facing usage/rules/starting-values index | new doc (existing dirty docs untouched) |
-| `templates/threejs/README-craft-modules.md` | Module API and verification notes | new doc (existing template README untouched) |
+| `docs/21-craft-rules.md` | Filmcraft-facing usage/rules/starting-values index | updated to default new-film workflow |
+| `templates/threejs/README.md` + `craft-integration.example.tsx` | Module API, usage and reference Remotion wiring (merged from `README-craft-modules.md`, now a pointer) | documented; example type-checked with the module self-tests |
+| `scripts/new_film.py` | Standard project scaffold (draft brief, ledgers, review/music/QA folders, OPEN OWNER-CHOICE, checklist) | dry-run + scaffold test |
+| `scripts/validate_film004.py --project` | Preflight project-artefact checks (craft review, audio master, sound craft, music pack, scene log) + `--legacy` escape | fixture test: missing artefacts FAIL; valid fixture PASS/WARN |
+| Docs/skills/templates | `docs/18`/`19`/`20`/`21`, `README.md`, 5 skills, `templates/film004-shortform`, `templates/scene-review`, `templates/music-review` | updated to default new-film standard |
 
 ## 2. Film 002 preview - read-only before/after
 
@@ -77,6 +80,7 @@ Emitted CommonJS to a temp folder and ran a Node `assert` suite covering every e
 - Visual template modules are not wired into Film 002 or any current film project; no visual render/A-B of the new modules yet (project files belong to another active session and were deliberately not touched).
 - Starting constants are not calibrated on labelled Filmcraft stills/films; flags remain advisory.
 - No audio listened to by the agent; owner listening/eye verdicts are still final. P7 blind/audio verdict from the research dossier is still pending; `data/p7/blind/ab-key.json` remains unopened/uninterpreted.
-- Existing dirty docs/skills/film projects were not modified or staged.
+- External film projects (including Film 002's Remotion project) remain untouched; the review-UI Phase 1 edit controls remain a separate proposal awaiting owner go-ahead.
+- Integration verification (27 Dec 2026): Python `py_compile` on changed/new scripts, `finish.py --help` shows the audio master default + legacy flags, `new_film.py --dry-run` and a temp scaffold, `validate_film004.py` template control (69 PASS / 1 WARN / 0 FAIL) + temp-project fixture (90 PASS / 0 FAIL when complete; missing/OPEN/bad-master artefacts FAIL as expected), strict `tsc --noEmit` on the templates including `craft-integration.example.tsx` (against local `projects/remotion/node_modules` types: `--jsx react-jsx --esModuleInterop --baseUrl projects/remotion/node_modules --typeRoots projects/remotion/node_modules/@types --skipLibCheck`).
 - Determinism (1-vs-6 tab) blocker from the research benchmark remains unresolved; the new TS modules are pure functions but the Chrome card-HUD capture issue is in the prototype, not addressed here.
 - Full `finish.py` pipe path could not be validated here because the bundled Remotion ffmpeg pipe fails on a synthetic clip identically with and without `--audio-master`; the standalone `audio_master.py` path is tested end-to-end.

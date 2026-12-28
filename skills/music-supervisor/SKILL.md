@@ -6,6 +6,8 @@ description: "Use when choosing, licensing, editing and crediting the score for 
 # Music supervisor
 
 > **Film 004+ override (26 Dec 2026) — this block wins.** For new films use `docs/18-film004-shortform-playbook.md` and `skills/ordinary-mystery-short/SKILL.md`. Default is a **licensed/recorded** cue (Scott Buckley CC-BY / YouTube Audio Library / Pixabay / FMA / human composer) plus **licensed/recorded ambience and foley**, logged in `templates/film004-shortform/sound-licence-ledger.csv`. Master **≈−14 LUFS integrated / TP ≤ −1 dBTP**. Human audition ≥7/10 on phone speaker, earbuds and laptop is a blocking gate. The old −11±1 LUFS, "never dry" wall-to-wall synth bed, and bed-centroid rules below are **historical for Film 003/Zack-format archives only** and do not apply to Film 004+.
+>
+> **27 Dec 2026 music pack + sound-craft/audio-master defaults (docs/20, docs/21):** before scenes, prepare the Music Selection Pack (`audio/music-candidates/`) with 3–5 licensed candidates, candidate licence ledger, exact source timestamps, level-matched 25–35 s demos and recommendation; owner records the choice in `OWNER-CHOICE.md` before lock. After the mix, fill `audio/review/cues.json` and run `scripts/sound_craft.py --json audio/review/sound_craft.json`. Final delivery runs through `scripts/finish.py` (audio master gate by default) and must save `audio/review/audio_master.json` with `applied: true` (decoded −14 LUFS ±1, TP ≤−1 dBTP). `scripts/new_film.py` scaffolds the music pack; `validate_film004.py --project` checks it plus both reports.
 
 Use this for a licensed cue; for an original theme, exact hit sync or stems, use `skills/film-scoring/SKILL.md` (Film 004+: only as an explicit exception with real samples/recorded sources).
 

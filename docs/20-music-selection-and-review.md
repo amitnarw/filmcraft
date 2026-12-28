@@ -33,8 +33,9 @@ Before scene builds begin (during the global-kit lock in `docs/19` §2), the mus
    - selected candidate and 2–3 concrete reasons (tone, pacing, mix compatibility, licence);
    - tradeoffs/risks for each alternative;
    - exact attribution text required for each candidate.
-5. **Owner listening gate:** the owner listens to every demo (laptop, earbuds, phone) and picks one — or rejects all. Record the decision, date and notes in `audio/music-candidates/OWNER-CHOICE.md` (or equivalent). **Do not lock the music into final stems or scene builds before this choice** (a provisional scratch bed is fine for early tests, clearly marked provisional). Only the chosen track goes into the film's final `sound-licence-ledger.csv` / published credits; candidate-only rows remain in the candidate ledger.
+5. **Owner listening gate:** the owner listens to every demo (laptop, earbuds, phone) and picks one — or rejects all. Record the decision, date and notes in `audio/music-candidates/OWNER-CHOICE.md` (or equivalent). **Do not lock the music into final stems or scene builds before this choice** (a provisional scratch bed is fine for early tests, clearly marked provisional). Only the chosen track goes into the film's final `sound-licence-ledger.csv` / published credits; candidate-only rows remain in the candidate ledger. `scripts/new_film.py` scaffolds the pack with `OWNER-CHOICE.md` OPEN and `OWNER-CHOICE.template.md`; `scripts/validate_film004.py --project` requires a recorded non-placeholder choice and 3–5 valid rows in `candidate-licence-ledger.csv` before preflight passes.
 6. If the owner changes the chosen music after scenes are built, only the audio bed and any music-synced rides/demos change; scenes whose picture/transitions/labels depend on music timing are re-checked/re-reviewed per `docs/19`. Film 002's current *Cirrus* mix is provisional until this gate closes.
+7. **After the choice:** the selected cue enters the mix and final ledger; fill `audio/review/cues.json` (including music/ambience/foley hit points, takes and bed/hit RMS where available) and run `scripts/sound_craft.py --json audio/review/sound_craft.json` (onsets 0..+1 frame late, repeated takes rotate, hits 3–6 dB over bed — advisory starting values). Final delivery goes through the default audio master gate in `scripts/finish.py` and must land decoded ≈−14 LUFS ±1 / TP ≤−1 dBTP (`audio/review/audio_master.json`; see `docs/21-craft-rules.md`).
 
 ---
 
@@ -87,7 +88,8 @@ The exact arrangement is editorial; the point is that the owner can hear **the p
 
 - Playbook §6 (sound) + §9 step 4 (global kit).
 - `docs/19-scene-by-scene-review.md`.
-- `templates/music-review/`; `templates/scene-review/`.
+- `templates/music-review/` (incl. `OWNER-CHOICE.template.md`); `templates/scene-review/`; `templates/film004-shortform/sound-cues.template.json`.
+- Craft rules: [`21-craft-rules.md`](21-craft-rules.md) — `scripts/sound_craft.py`, `scripts/audio_master.py`, default audio master in `scripts/finish.py`.
 - Research: `research/2026-12-27-review-ui-and-quality-workflow/README.md`; dossier `research/2026-12-26-film004-shortform/README.md` §14–§15.
 - Review Studio: `airplane-window-002/review-ui/README.md`.
 

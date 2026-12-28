@@ -6,6 +6,8 @@ description: "Use when taking a clean 3D render through the Filmcraft finishing 
 # Film finish
 
 > **Film 004+ override (26 Dec 2026) — this block wins.** For every new film, use `docs/18-film004-shortform-playbook.md` and `skills/ordinary-mystery-short/SKILL.md`. Use a **human narrator** (no TTS placeholder in final). Use **licensed/recorded music, ambience and foley**, not synth-only cues; fill `templates/film004-shortform/sound-licence-ledger.csv`. Human audition each stem + full mix **≥7/10** on phone speaker, earbuds and laptop is a blocking gate; numeric checks do not clear a film. Default decoded master **≈−14 LUFS integrated / TP ≤ −1 dBTP**; the older −11±1 LUFS, "never dry" wall-to-wall synth bed, and "synthesised cues only" rules below are **historical for Film 001–003 archives only** and do not apply to Film 004+.
+>
+> **27 Dec 2026 craft/audio gate default (docs/21):** on new-standard films `scripts/finish.py --audio ...` now runs `scripts/audio_master.py` **by default** (bounded temp AAC candidates; delivery replaced only when decoded ≈−14 LUFS ±1 and TP ≤−1 dBTP). Save the result to `audio/review/audio_master.json` (the `audioMaster` block of `--report` or `audio_master.py --json`). The legacy direct-AAC path is `--no-audio-master` / `--legacy-audio` for archives only. Before finish, run `python scripts/sound_craft.py --cues audio/review/cues.json --json audio/review/sound_craft.json` (onset 0..+1 frame late, repeated takes rotate, hit 3–6 dB over bed; advisory). Preflight with `--project` checks both reports.
 
 ## Picture — `scripts/finish.py`
 1. Render the clean film 1080×1920 at 30 fps (H.264, ~14–20 Mbps). Keep it as `out/raw/clean.mp4`.
@@ -15,12 +17,14 @@ description: "Use when taking a clean 3D render through the Filmcraft finishing 
 4. Tune with `--set section.key=value`:
    - muddy → lower `halation.strength`; too clean → raise `grain.strength`; clipped highlights → lower `halation.strength` / raise `glow.threshold`; crushed blacks → raise `curve.toe`.
    - Text must stay crisp: if captions soften, lower `glow.strength`.
-5. Save tuned values into a project preset under `presets/` and run the pipe:
+5. Save tuned values into a project preset under `presets/` and run the pipe (audio master gate runs by default for new films — legacy archives only add `--no-audio-master`):
    ```
    python scripts/finish.py --in out/raw/clean.mp4 --audio public/mix.wav --out out/<film>-2k.mp4 \
-     --scale 1440:2560 --preset presets/look-lunar-ink.json --prores out/<film>-master.mov
+     --scale 1440:2560 --preset presets/look-lunar-ink.json --prores out/<film>-master.mov \
+     --report audio/review/finish-report.json
    ```
-6. Verify: ffprobe format, loudness of the final file's audio, contact sheet from the final file.
+   Save the master result as `audio/review/audio_master.json`; it must report `applied: true` (decoded ≈−14 LUFS ±1, TP ≤−1 dBTP).
+6. Verify: ffprobe format, loudness of the final file's audio, contact sheet from the final file. Also run `scripts/craft_review.py` on the finished film if not already done at scene/full-film review, and include the craft review + master + sound-craft reports in `validate_film004.py --project`.
 
 ## Audio — `scripts/base_audio.py`
 **Film 004+:** one consistent **human narrator** with written consent/licence; no VoxCPM2/TTS in a final new film. (Historical Film 001–003: VoxCPM2 was the voice engine.) Keep D/M/E stems (dialogue / music / effects) in `audio/stems/`. See `docs/18-film004-shortform-playbook.md` §6, `skills/ordinary-mystery-short/SKILL.md`, `skills/film-scoring/SKILL.md` and `docs/05-music-and-sound.md`.

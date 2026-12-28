@@ -32,6 +32,7 @@ The goal is faster feedback, fewer full re-renders, higher quality and owner con
    - `review/scene-XX-<slug>/scene-XX.mp4` — review clip at 1080×1920, 30 fps, H.264 High, with the current audio mix (voice-less bed only while voice is open; clearly labelled preview); exact scene in/out times; include the agreed transition boundary/handle so the next cut is visible where relevant;
    - phone-scale proof `qa/contact-sheet-360.jpg` / key stills at 360 px width and full-res stills;
    - `NOTES.md` — what changed, timings, claim notes, what to look/listen for, known limits and any explicit question for the owner;
+   - **craft review packet** from `scripts/craft_review.py` on the scene clip: `craft-review/metrics.json`, `report.md`, `packet.png` (≤8 tiles with burned frame numbers) + tiles; put advisory hook/loop-seam/dip/flash findings in `NOTES.md` (starting thresholds; owner eye decides). Every look/feel change to an approved scene is also delivered as a blind matched A/B (`--ab-old ... --ab-new ... --out qa/ab`); keep `blind/ab-key.json` unopened until the verdict is recorded;
    - `review/status.md` + `review/review-log.csv` updated (see §4).
 5. **Owner review:** the owner replies **APPROVED** or gives specific change notes. Only the owner can mark **APPROVED / LOCKED**. If changes are requested, revise only that scene (and its sound/overlay), then resubmit.
 6. **Lock approved scenes.** Once approved, a scene is not touched again unless a later scene reveals a genuine continuity/claim bug. Any change to an approved scene is recorded as `REOPENED` with the reason and the owner is told.
@@ -52,6 +53,7 @@ A dated owner waiver may override this workflow for an individual film (for exam
 - [ ] Claim safety checked against `claim-ledger.md` (no shatter/oxygen/fog/policy overclaim, no visual that contradicts the spoken line).
 - [ ] Audio check: no hiss/background noise, no clipping, cues synced to this scene; if voice exists, voice line(s) in sync.
 - [ ] If scene contains the visual wink or loop seam, check PG/deadpan/mechanism-tied and first/last frame match.
+- [ ] Craft review packet delivered: `craft-review/metrics.json`, `report.md`, `packet.png` (+ tiles) from `scripts/craft_review.py --video <scene clip> --out <scene>/craft-review ...`; advisory flags noted in `NOTES.md`; blind A/B sheet + unopened key for look changes to approved scenes (`docs/21-craft-rules.md`).
 - [ ] `NOTES.md` and `review/status.md` / `review/review-log.csv` updated; owner asked only about this scene.
 
 ---
@@ -115,6 +117,7 @@ Film 002 was built under the earlier whole-film-first pattern and reached a usab
 ## 7. Source triggers
 
 - Playbook: [`18-film004-shortform-playbook.md`](18-film004-shortform-playbook.md) §9.
+- Craft rules and review tools: [`21-craft-rules.md`](21-craft-rules.md) (`scripts/craft_review.py`); new-film scaffold/checklist: `scripts/new_film.py`, `templates/film004-shortform/new-film-checklist.md`.
 - Skill: `skills/ordinary-mystery-short/SKILL.md`.
 - Templates: `templates/scene-review/`.
 - Research record: `research/2026-12-26-film004-shortform/README.md` §14.

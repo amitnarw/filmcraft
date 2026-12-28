@@ -1,6 +1,8 @@
 # 21 - Craft rules and review tools (2026-12-27)
 
-> **Status: phase 2 implementation started 2026-12-27, opt-in only.** This doc indexes the Filmcraft-native implementations of the craft research dossier at [`research/2026-12-27-craft-teardown/README.md`](../research/2026-12-27-craft-teardown/README.md). The rulebook itself is [`03-rulebook.md`](../research/2026-12-27-craft-teardown/03-rulebook.md), and the measured implementation evidence is [`implementation/README.md`](../research/2026-12-27-craft-teardown/implementation/README.md).
+> **Status: default workflow for every new-standard film since 2026-12-27.** This doc indexes the Filmcraft-native implementations of the craft research dossier at [`research/2026-12-27-craft-teardown/README.md`](../research/2026-12-27-craft-teardown/README.md). The rulebook itself is [`03-rulebook.md`](../research/2026-12-27-craft-teardown/03-rulebook.md), and the measured implementation evidence is [`implementation/README.md`](../research/2026-12-27-craft-teardown/implementation/README.md).
+>
+> New films scaffold with `scripts/new_film.py`, build each scene with `scripts/craft_review.py` review packets, finish through the default audio master gate in `scripts/finish.py`, and pass `scripts/validate_film004.py --project`. Legacy films/archives can still use the older paths (`--no-audio-master` / `--legacy-audio`, `--legacy`, or simply not invoking the craft tools). Visual modules stay opt-in per scene only in the sense that a director chooses which ones the subject needs; `feel.ts` + `motionPost.ts` are the default starting kit and `placeDressing.ts` for any exterior/place build.
 >
 > All numeric thresholds are **starting values** from the research, not calibrated hard gates. Program checks flag; the owner's eye and ear remain final. No What-If factory code was copied into Filmcraft; these are clean-room Python/TypeScript implementations of the research notes.
 
@@ -8,16 +10,19 @@
 
 | Area | File | Status |
 |---|---|---|
-| Review metrics, 8-image packet, blind A/B, audio onsets | `scripts/craft_review.py` | New, opt-in CLI; tested on Film 002 preview (read-only) and synthetic onset/B-A checks |
-| Audio master gate (-14 LUFS +/-1, true peak <= -1 dBTP) | `scripts/audio_master.py`; `scripts/finish.py --audio-master` | Master loop tested standalone end-to-end on Film 002 preview copy; finish hook is opt-in and compiled, pipe mode has a pre-existing bundled-ffmpeg failure on a synthetic clip unrelated to this flag |
-| Sound-craft cue checks (onset 0..+1 frame late, take rotation, hit 3-6 dB over bed) | `scripts/sound_craft.py` | New, opt-in CLI + pure helpers; onset checked on two explicit Film 002 pairs; rotation and hit-over-bed verified by self-test only (report lacks take index / per-cue bed RMS) |
-| Motion-feel templates | `templates/threejs/feel.ts` | New clean-room module; strict tsc + node self-tests passed; not yet wired into any film |
+| New-film scaffold (brief, ledger, review/music/QA folders, checklist) | `scripts/new_film.py` | New; dry-run tested; creates a draft brief with music pack OPEN and header-only logs |
+| Review metrics, 8-image packet, blind A/B, audio onsets | `scripts/craft_review.py` | Default per-scene and full-film review packet; tested on Film 002 preview (read-only) and synthetic onset/B-A checks |
+| Audio master gate (-14 LUFS +/-1, true peak <= -1 dBTP) | `scripts/audio_master.py`; `scripts/finish.py` (default when `--audio`) | **Default finish path for new films**; legacy escape `--no-audio-master` / `--legacy-audio`. Master loop tested end-to-end on Film 002 preview copy; full finish pipe has a pre-existing bundled-ffmpeg failure on a synthetic clip unrelated to this flag |
+| Sound-craft cue checks (onset 0..+1 frame late, take rotation, hit 3-6 dB over bed) | `scripts/sound_craft.py` | Default QA report before preflight; onset checked on two explicit Film 002 pairs; rotation and hit-over-bed verified by self-test only (existing Film 002 report lacks take index / per-cue bed RMS) |
+| Motion-feel templates | `templates/threejs/feel.ts` | Clean-room module; strict tsc + node self-tests passed; not yet wired into any film project |
 | Motion-post templates | `templates/threejs/motionPost.ts` | Same; deterministic, closed-form only (no TAA/reprojection/SSR/SSGI) |
 | Weather/atmosphere templates | `templates/threejs/weather.ts` | Same; shared wind, depth rain, fog, reduced-res atmosphere settings |
 | Place dressing templates | `templates/threejs/placeDressing.ts` | Same; fidelity ladder, evidence tags, advisory suspects with STALE marker, camera tolerance/LOD/drop accounting |
+| Reference integration | `templates/threejs/craft-integration.example.tsx` | Example Remotion scene sampling all four modules per frame plus a place suspects report |
+| Preflight project artefacts | `scripts/validate_film004.py --project` | **Default new-film preflight**: craft-review packet, audio-master report, sound-craft report, music pack `OWNER-CHOICE.md` + candidate ledger, all scene rows `APPROVED_LOCKED` |
 | Existing `scripts/contact_sheet.py`, `scripts/audio_qa.py` | untouched | Used for Film 002 before/after evidence |
 
-Not yet done: applying the visual template modules inside the current Film 002 Remotion project (that project is another session's WIP and was not edited), rendering a visual A/B of the new modules, calibrating thresholds on labelled Filmcraft stills, updating existing dirty docs/skills, P7 sign-off. The P7 blind/audio verdict from the earlier prototype remains pending; its key is still unopened.
+Not yet done: applying the visual template modules inside the current Film 002 Remotion project (that project is another session's WIP and was not edited), rendering a visual A/B of the new modules, calibrating thresholds on labelled Filmcraft stills, P7 sign-off, and the Phase 1 review-UI edit controls (separate proposal). The P7 blind/audio verdict from the earlier prototype remains pending; its key is still unopened.
 
 ## Review tools
 
@@ -72,24 +77,37 @@ python scripts/audio_master.py --video out/film.mp4 --out out/film-mastered.mp4 
 python scripts/audio_master.py --video out/film.mp4 --audio audio/mix.wav --out out/film-2k.mp4
 ```
 
-Opt-in finish integration:
+Default finish integration (new-standard films; the gate runs automatically whenever `--audio` is passed):
 
 ```powershell
-python scripts/finish.py --in raw/film.mp4 --audio mix.wav --out out/film.mp4 --audio-master [--audio-master-attempts 8]
+python scripts/finish.py --in raw/film.mp4 --audio mix.wav --out out/film.mp4 [--audio-master-attempts 8] [--report audio/review/finish-report.json]
+# legacy/archive escape only:
+python scripts/finish.py --in raw/film.mp4 --audio mix.wav --out out/film.mp4 --no-audio-master
 ```
+
+Save the master result to `audio/review/audio_master.json` (copy the `audioMaster` block from the finish report, or run `scripts/audio_master.py --video out/film.mp4 --json audio/review/audio_master.json`); preflight validates it.
 
 The master gate covers loudness and true peak only; `audio_qa.py`'s head/tail/bed/LRA checks are content/mix gates and are not changed by mastering. Audio is measured only, never played.
 
 ## Three.js/Remotion craft templates
 
-New modules live beside the existing kit under `templates/threejs/` and are documented in [`templates/threejs/README-craft-modules.md`](../templates/threejs/README-craft-modules.md):
+New modules live beside the existing kit under `templates/threejs/` and are documented in [`templates/threejs/README.md`](../templates/threejs/README.md) → **Craft modules**; `templates/threejs/craft-integration.example.tsx` shows one-frame wiring into a Remotion scene. Copy only the modules a subject needs together with `frameClock.ts`, and record director intent in the brief:
 
 - `feel.ts` - hitstop/preset table, local rate-slowmo, decaying seeded shake (`exp(-9 dt)`, vertical 0.6x, whole-pixel snap), warm two-frame gain (0.6 then 0.28, luminance capped <= 1.68, screen flash <= 0.05), telegraph wind-up (glint at 60%, tremble last 40%), asymmetric entrance/exit/hold timeline (exits 40-50% of entrance, text holds >= 1 s, landed = dead still), word stagger 60-120 ms, overlap start.
 - `motionPost.ts` - speed-driven aberration offset (0 at/below settle epsilon) and centre-clean mask (central 30% untouched), bloom exposure pairs, deterministic 2x2 grain before HUD, vignette 0.32/0.28, grade saturation +0.08 / contrast +0.05, selection multiplies others down (never brightens the winner).
 - `weather.ts` - one shared wind sample (three incommensurate sine frequencies) feeding rain slant, sway, cloud speed, mist, wetness and pour rate; three rain depth layers; deterministic wrapped drops; surface-appropriate splash kinds and starting budgets (640 drops / 460 beads / 180 rings); reflection/mote/moon helpers; fog end before far plane; reduced-res sky size (share clamped 0.3-0.75), history off, 16 m depth-card softness, 64^3 noise.
 - `placeDressing.ts` - five-rung fidelity ladder, measured/seen/guessed evidence tags and gaps, camera FOV/position tolerances (1 deg / 1 m), 8-image blind cap, advisory suspects report (`failsBuild: false`, deterministic hash, `staleMarker: STALE` on changed inputs), shader compile budget (80 ms/program cold), LOD level, explicit drop report and route boundary helper.
 
-All four modules are pure functions with seeded hashes, no React/three imports required, no external packages installed, and no existing template files modified. Existing project code remains untouched.
+All four modules are pure functions with seeded hashes, no React/three imports required, no external packages installed. Existing project code remains untouched; wiring them into a live film project is a project-side change. `feel.ts` + `motionPost.ts` are the default starting kit for new films; `weather.ts` only where the scene needs atmosphere; `placeDressing.ts` for any place/exterior build. The brief JSON template carries a `craft` block (`modules`, `director_intent_recorded`, `scene_craft_review`, `full_craft_review_packet`, `blind_ab_for_look_changes`, `sound_craft_report`, `audio_master_gate`).
+
+## New-film workflow integration
+
+1. `python scripts/new_film.py --project <dir> --film-number <n> --title "<clean title>"` creates the draft brief, ledgers, `review/`, `audio/review/`, `audio/music-candidates/` (with `OWNER-CHOICE.md` OPEN), `qa/craft-review/`, `qa/ab/` and `NEW-FILM-CHECKLIST.md`.
+2. Copy the needed `templates/threejs/` modules and `frameClock.ts`; record intent.
+3. Per scene, run `scripts/craft_review.py` and deliver `metrics.json`, `report.md`, `packet.png` + tiles with the scene review package. Look/feel changes to an approved scene use blind matched A/B (`--ab-old ... --ab-new ...`); do not open `blind/ab-key.json` until the verdict is recorded.
+4. Fill `audio/review/cues.json` and run `scripts/sound_craft.py --json audio/review/sound_craft.json`; finish with the default audio master gate and save `audio/review/audio_master.json`.
+5. After every scene is `APPROVED_LOCKED`, run full-film `craft_review.py --out qa/craft-review` and preflight `validate_film004.py --brief ... --ledger ... --project <project>`.
+6. Templates and checklist: `templates/film004-shortform/new-film-checklist.md`, `templates/scene-review/`, `templates/music-review/`.
 
 ## Film 002 evidence (read-only; not a sign-off)
 
@@ -105,4 +123,4 @@ All four modules are pure functions with seeded hashes, no React/three imports r
 - No TAA, velocity reprojection blur, SSR or SSGI; deterministic closed-form craft only.
 - Permissive sources only; clean-room code; no OSM city data.
 - Audio is measured in QA; the owner listens. Program PASS never replaces human eye/ear verdict.
-- Features are opt-in; existing pipeline/default paths stay unchanged when flags/modules are not used.
+- Craft review packets, sound-craft reports and the audio master gate are the **default new-film path**; legacy behaviour remains reachable with explicit flags (`--no-audio-master` / `--legacy-audio`, `--legacy`, or not invoking the craft tools) for archives. Numeric findings stay advisory until calibrated.

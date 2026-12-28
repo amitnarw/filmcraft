@@ -30,7 +30,7 @@
 | **Original story + source-backed facts** | Indirectly, and increasingly directly: YouTube prioritises original Shorts over re-uploads (Oct 2026) [YT21]; inauthentic/templated content is not monetisable [YT22]. | Keep showing sources in pinned comments and descriptions; each film must add real explanation, not a template. |
 | **Numbered series / brand system ("cs.", "No. NNN", contact-sheet posters)** | Indirectly. Supports recognition, series browsing and Shorts series. | Enrol films in a Shorts series when available; keep every film self-contained but visibly part of one publication. |
 | **Bespoke sound design + licensed score** | Indirectly. Sound is part of the hook (tone, pace, sound design); clean audio reduces swipe-away [YT34]. | Make sure the cold open sounds as strong as it looks; keep voice-over-music margin ≥9 dB (already done). |
-| **Narrator voice (VoxCPM2)** | **Potential liability if it reads as generic AI.** Audience sentiment in 2026 Reddit threads is hostile to "AI voice/slop" [RD14][RD15]; official policy targets inauthentic mass production, not synthetic voice as such [YT22]. | Keep the voice warm, specific, human-paced; do not over-produce or use the same cadence as AI-slop channels; disclose method honestly. Watch comments for "AI voice" complaints. |
+| **Narrator voice (consistent human narrator)** | A generic synthetic or announcer voice is a liability: 2026 Reddit threads are hostile to "AI voice/slop" [RD14][RD15], and official policy targets inauthentic mass production [YT22]. | Use one consistent human narrator with written consent/licence; keep the read warm, specific and natural-paced; no TTS, cloned or placeholder voice in a new-standard film. |
 | **Topic-neutral format** | Yes, in principle: YouTube says recommendations understand audiences across topics and formats [YT05][YT31]. A film on any topic can find its audience. | Let each film target a different high-interest topic; the channel promise is "short films that explain one thing", not a single niche. YouTube says off-topic videos can get 10 views or 10 million [IN28] — so each topic must earn its own audience. |
 | **2K / ProRes master / motion blur** | **Not an algorithmic advantage.** YouTube compresses delivery; viewers only care if it looks better. | Keep as quality control and for long-form/TV; do not spend days on resolution at the expense of topic choice or hook. |
 | **60-second format** | Neutral. No ideal length; 3-minute max [YT42][YT27]. | Keep 45–75 s when the story fits; let the story decide. |
@@ -72,7 +72,7 @@ Do these in order. If the film fails 1–3, do not publish it yet.
 
 ### Step 5 — Launch assets ready before publishing
 - Pinned sources comment written (with phase numbers/links where relevant).
-- SRT captions ready if burned captions are not the only captions (Film 001 has both).
+- SRT captions ready if burned captions are not the only captions.
 - 2–3 real communities/platforms where the film is genuinely relevant identified (not spammed).
 - A short "first comment" question decided only if it is genuine.
 

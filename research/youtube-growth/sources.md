@@ -183,7 +183,7 @@ Public forum threads. Many are promotional, use unverifiable claims, or describe
 
 - No access to YouTube's internal ranking weights, survey results, per-viewer logs or the "not interested" reason data.
 - YouTube's official pages do not publish a good/bad threshold for stayed to watch, an ideal title length, a feed-title character cutoff, or a posting-time rule. All numeric "thresholds" and character cutoffs in this dossier come from third-party measurement or creator folklore and are labelled accordingly.
-- YouTube's A/B and Dynamic Thumbnails tools cannot be used on Shorts, so no native title/thumbnail experiment is possible for Film 001 as a Short.
+- YouTube's A/B and Dynamic Thumbnails tools cannot be used on Shorts, so no native title/thumbnail experiment is possible on a Short; test across films or use a long-form companion.
 - Reddit/BHW claims are self-reported, usually lack screenshots or controls, and often mix several changes at once.
 - The 2026 independent studies are mostly observational samples of public data; they show associations, not proof of causation.
 - This research was done on public pages on 23 Dec 2026. Re-check official pages before acting on anything time-sensitive.

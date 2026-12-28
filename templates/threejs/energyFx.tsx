@@ -1,5 +1,5 @@
 /**
- * energyFx.tsx — clean-room, props-driven R3F effect kit for Film 003 "energy" beats.
+ * energyFx.tsx — clean-room, props-driven R3F effect kit for new-film explanatory "energy" beats.
  *
  * All effects are additive, unlit, deterministic functions of the Remotion frame (or an
  * explicit `time` prop in seconds), and dispose their own GPU resources. Use them as

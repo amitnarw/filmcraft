@@ -279,7 +279,7 @@ def sidechain_duck(stems, key, sr, depth_db=5.0, attack_ms=90.0, release_ms=420.
 # ------------------------------------------------------------------ voice chain
 
 def voice_chain(x, sr=SR, room=0.07, presence_db=2.2, comp_ratio=2.6):
-    """The house dialogue chain for VoxCPM2 narration (48 kHz mono or stereo in)."""
+    """House dialogue cleanup chain for recorded human narration (48 kHz mono or stereo in)."""
     stereo = x.ndim == 2
     if not stereo:
         x = x[:, None]

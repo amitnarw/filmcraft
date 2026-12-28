@@ -11,6 +11,10 @@ tools/
 # Render outputs
 out/
 .remotion/
+**/review/check/
+**/review/render-cache/
+.cache/
+__pycache__/
+*.pyc
 
-# Local handoff archive (contains raw renders / audio stems)
-film-002-handoff.zip
+examples/

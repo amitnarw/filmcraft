@@ -12,22 +12,19 @@ WHAT IT DOES
                      for 1+ frames, then returns (brief black/impact frames).
     * FADE_RAMP    - a mostly monotonic luma window of >= --fade-delta over
                      0.20-1.00 s that reaches/leaves near-black (< --black-level)
-                     or near-white (> --white-level). This is the 07 study's
-                     window definition: it also matches a ~1 s hold that ends in
-                     a step (old Film 003's 4 "fade ramps" are such holds). Set
+                     or near-white (> --white-level). This window definition also
+                     matches a ~1 s hold that ends in a step. Set
                      --fade-active 0.5 to reject long flat-hold + step windows
                      (short abrupt black hits can still show as a 0.2 s ramp).
 
-  The definitions mirror the Filmcraft 2026 reference study so results are
-  comparable with its norms (n=12 2026 Zack D. Films Shorts + old Film 003):
-    research/2026-12-24-reference-study/07-frame-level-motion-captions.md
-    (sections 0 #11, 5 and comparison table), and the Film 003 target in
-    research/2026-12-24-reference-study/05-synthesis-film003-rebuild-spec.md 6.5.
+  The definitions follow the house reference-study norms so results are
+  comparable (n=12 2026 short-form reference clips plus new-film QA):
+    white flashes rare, dark impacts occasional, fade ramps few.
 
 REFERENCE NORMS (measured, 12 clips, 457.6 s, native 30 fps)
   white flashes : 3/12 clips, 1 each, +32..43 luma, 1-3 frames
   dark impacts  : 16 in 11/12 clips, median 1/clip (mean 1.33, max 4), 1-5 frames
-  fade ramps    : 12 in 5/12 clips, 0-4/clip, 0.3-1.0 s; old Film 003 has 4 (~1 s)
+  fade ramps    : 12 in 5/12 clips, 0-4/clip, 0.3-1.0 s
   House target  : 0-1 white flash total, <=1 fade ramp <=0.3 s, optional 1 dark
                   impact inside a snap reframe, no per-cut flash template.
 
@@ -65,7 +62,7 @@ ATTRIBUTION
   The original idea and CLI shape (per-frame luma scan for near-white frames
   and local luma jumps, non-zero exit for render gates) are adapted from
   "flash_check.py" in AustinZ21/cinematic-skills (still-to-film/scripts/),
-  reviewed in Filmcraft research/2026-12-25-tool-review/T15-cinematic-skills.md.
+  reviewed in Filmcraft tool reviews.
   This file is a clean rewrite for cv2/numpy that adds dark-impact and
   fade-ramp detection plus reference-norm budgets.
 
@@ -99,10 +96,10 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-# Measured 2026 reference norms (07-frame-level-motion-captions.md sections 0 #11, 5).
+# Measured 2026 reference norms (house reference study, n=12 short-form clips).
 REFERENCE_NORMS = {
-    "source": "Filmcraft research 2026-12-24-reference-study/07-frame-level-motion-captions.md "
-              "sections 0 #11 and 5 (n=12 2026 refs, 457.6 s, native ~30 fps; Film 003 85.63 s)",
+    "source": "Filmcraft 2026 reference study "
+              "(n=12 2026 short-form refs, 457.6 s, native ~30 fps)",
     "white_flash": {
         "clips_with_any": "3/12",
         "per_clip": "1 each in 3 clips; 0 in 9/12",
@@ -126,7 +123,6 @@ REFERENCE_NORMS = {
         "per_clip_max": 4,
         "dur_s": "0.3-1.0",
         "house_target": "<=1 fade ramp <=0.3 s",
-        "old_film003": "4 ramps ~1 s at 4.90-5.90, 28.17-29.17, 30.37-31.37, 53.60-54.60 s",
     },
 }
 
@@ -379,7 +375,7 @@ def print_report(result: dict, budgets: dict, verdict: dict) -> None:
     rows = [
         ("white_flashes", "white flash", "3/12 clips, 1 each, +32..+43 luma, 1-3 frames"),
         ("dark_impacts", "dark impact", "16 in 11/12 clips, 0-4/clip (median 1), 1-5 frames"),
-        ("fade_ramps", "fade ramp", "12 in 5/12 clips, 0-4/clip, 0.3-1.0 s; old Film 003: 4"),
+        ("fade_ramps", "fade ramp", "12 in 5/12 clips, 0-4/clip, 0.3-1.0 s"),
     ]
     budget_by_key = {"white_flashes": budgets["max_white"], "dark_impacts": budgets["max_dark"],
                      "fade_ramps": budgets["max_fades"]}

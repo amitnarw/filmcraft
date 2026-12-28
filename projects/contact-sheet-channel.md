@@ -1,119 +1,29 @@
-# Contact Sheet — general explainer channel (Dec 2026)
+# Contact Sheet — channel standard
 
-The channel that hosts the studio's films. Built for **any topic** (Fern / Vox / Kurzgesagt / Zack D. Films territory), not a space channel. Film 001 is the Moon film.
+Contact Sheet is the studio's general explainer channel: short, source-backed films about one ordinary thing behaving strangely, and the true reason why.
 
 ## Identity
 
 - **Name:** Contact Sheet
-- **Handle:** `@contactsheetfilms` (youtube.com/@contactsheetfilms). Claimed by the user on 23 Dec 2026.
+- **Handle:** `@contactsheetfilms`
 - **Tagline:** Short films that explain one thing.
-- **Mark:** Masthead "A Refined". Playfair Display Italic 700 `cs` in ink with a drawn burnt-amber dot, on a warm paper tile. Reversed version (ink tile, paper letters, wax dot) on the banner, thumbnail overlay and watermark.
-- **Why this name:** a contact sheet is the print of every frame from a roll, the editor's first look at the story. Film-native, topic-neutral, and it gives a ready-made frame-number system for thumbnails. The channel is the studio; the films are frames on the sheet.
-- **Runner-ups checked live (23 Dec 2026):** Masthead (@masthead free; heavy brand noise), Paper Edit (@paperedit free), Frame One (@frameone free), Chiaro (@chiaro free). Rejected: Keyframe, Unfold, Nightjar, Yarrow, Filmwright, Narwal, Filmcraft (all crowded or held).
+- **Mark:** Masthead `cs.` in Playfair Display Italic 700, ink on warm paper, with a drawn burnt-amber dot. The reversed form uses an ink tile, warm paper letters and a lighter amber dot.
+- **Why the name:** a contact sheet is the first look at every frame of a roll. It gives the studio a film-native mark and a frame-number system.
+- **Motif:** the amber dot and/or `cs.` recur as the house signature and as the visual-wink motif; keep it consistent between films.
 
-## Handle lesson
+## Brand files
 
-`youtube.com/@contactsheet` returned 404 in fetch checks but the Studio Handle field refused it (reserved/held). Public URL 404 is not proof of availability. `@contactsheetfilms` was accepted. Check handles in the Studio Handle box; the name "Contact Sheet" and the handle can differ.
+Brand assets are per-project deliverables rather than shared old-film archive content. A new film's channel kit belongs in its own project (`out/channel/` or equivalent) and should contain the avatar, banner, watermark layers, thumbnail variants and a short `channel-kit.md` with usage notes. Keep source paths and credit lines in the project, not in this file.
 
-## Logo selection record (23 Dec 2026)
+## Packaging rules
 
-1. **Research:** real contact-sheet practice (wax/chinagraph pencil circles, crosses, ticks, marginal notes), durable film/editorial marks (Janus coin, Criterion C, A24 wordmark), and avatar rules (one idea, heavy strokes, flat colour, silhouette test, designed for 98 px first).
-2. **First grid icon rejected** by the user as generic ("looks like anyone made it without thought"). Scrapped, not tweaked.
-3. **Five concept marks** built in `moon-film/scripts/build-logo-candidates.py` → `out/channel/candidates/`: 1 Select (wax ring around a paper frame), 2 Strip (three-frame film strip), 3 Masthead (Playfair italic `cs.` on paper), 4 Two-Up (overlapping prints), 5 Crop (amber crop marks). User picked **3 Masthead**.
-4. **Five Masthead refinements** built in `moon-film/scripts/build-masthead-variants.py` → `out/channel/candidates/3-masthead/variants/`: A Refined (tight kerning + drawn amber dot, larger), B Caps (`CS.`), C Seal (`cs.` in a ring), D Reverse (ink tile), E Anchor (big amber dot). User picked **A Refined**.
-5. A Refined is now the live kit mark (`build-channel-brand.py`). Lockup at 800: 557×305 px, tracking c→s −0.024 em, drawn dot radius 33 px in burnt amber #BA6428, gap 14 px, dot bottom 3 px below baseline; paper tile #EFEAE0 with grain sigma 2.5. Reversed: ink tile, warm paper letters, dot #E7A55E.
+- Clean title, no hashtags in the title, no placeholder-voice note in a final description.
+- Description: what the film explains in the first lines, then the primary/official source links (at least two), then required music/asset credits and a short method note.
+- Description hashtags: 2–3 relevant topical tags; no `#Shorts`, `#fyp`, `#foryou`, `#trending` or `#viral`.
+- Thumbnail: a legible central subject and a clear bottom quarter; text must survive a 360 px phone check. The Shorts feed uses the first frame and opening seconds more than the thumbnail, so the film must work without the thumbnail.
+- Upload window default: 7–10 pm ET primary; 2–4 pm ET secondary test. Replace guesswork with the channel's own Studio audience data after enough uploads.
+- No bought engagement, no misleading metadata, no re-upload churn.
 
-## In-film watermark (rev 3, 23 Dec 2026)
+## Research
 
-YouTube's Branding watermark (`watermark-300.png`) only shows in the long-form player; Shorts, embeds and downloads carry whatever is baked into the picture. So every Contact Sheet film now carries the mark in the film itself:
-
-- **The mark**: the same Masthead `cs.`, drawn by `build-channel-brand.py` as two 4x tight alpha layers in `out/channel/`: `film-watermark-paper.png` (warm paper letters + wax dot, for dark areas) and `film-watermark-ink.png` (ink letters + burnt dot, for bright areas). Opacity, fade and state are applied per frame by `Filmcraft/scripts/finish.py`.
-- **Placement (film 001)**: 108 px wide on the 1440x2560 2K frame (7.5 % of width), top-left at (96, 200) — on the film's Shorts safe corner (`SAFE` = 72/150 at 1080), clear of the title card (top-centre), captions (y ≈ 77 %), the Shorts right action rail and the bottom title/description UI. It matches the thumbnail overlay (mark + `No. NNN` top-left), so the channel frame system is the same everywhere.
-- **Treatment**: 68 % opacity, 0.5 s fade-in from frame 0, held to the last frame, composited **after grade and lens, before film grain** so grain passes over it (it sits in the print). `adaptive`: mean luma under the mark (+18 px pad) selects paper/wax below 0.40 and ink/burnt above 0.62, cosine smoothstep, one-pole smoothed at 0.22/frame to avoid flicker; `force: auto|paper|ink` for proofs. Film 001's top-left corner never exceeds mean luma 0.03, so every frame uses the paper state; the ink state is proved on a bright forced tile in `qa/watermark-film-proof.jpg`.
-- **Preset**: `Filmcraft/presets/look-lunar-ink.json` → `watermark` block (enabled, width 108, x 96, y 200, opacity 0.68, adaptive, lumaLow 0.40, lumaHigh 0.62, samplePadding 18, fadeInSec 0.5, smooth 0.22, force auto). Paths are `projects/remotion/moon-film/out/channel/film-watermark-{paper,ink}.png` relative to the Desktop.
-- **Proof**: `moon-film/qa/watermark-film-proof.jpg` — six 100 % crops from the film (catch, moon, habitat, 81 launches, re-entry, title) with the paper mark, plus the same bright sunrise ground with the mark forced paper (low contrast) vs ink (chosen when the corner is bright).
-- **Future films**: same mark, size and corner on 9:16; for 16:9 place it top-left at 4.5 % of width, 4 % from the edges, same 68 % / 0.5 s fade / adaptive rule. The 300x300 `watermark-300.png` stays as the YouTube Branding watermark.
-
-## Files
-
-- `projects/remotion/moon-film/out/channel/` — upload-ready kit: `avatar-800.png` (A Refined), `avatar-reversed-800.png`, `banner-2560x1440.jpg`, `watermark-300.png` + `watermark-ink-300.png`, `film-watermark-paper.png` + `film-watermark-ink.png` (4x layers for finish.py), `thumb-001-2160x3840.jpg` + `thumb-001-1080x1920.jpg`, proofs `avatar-proof.png`, `banner-proof-safearea.jpg`, and `channel-kit.md`.
-- `moon-film/out/channel/candidates/` — all concept marks and Masthead refinements with `overview.png` sheets and per-variant proofs (kept for the record).
-- `moon-film/out/channel/channel-kit.md` — copy-paste kit: description, keywords, film 001 upload sheet (title, description with Scott Buckley credit, tags, pinned comment, checks), frame numbering for later films, design system, cross-platform and policy notes.
-- `moon-film/scripts/build-channel-brand.py` — live kit generator (monogram lockup, avatar, banner, watermark, numbered thumbnails). `--thumb-only --thumb-src <frame> --number NNN` builds the next film's thumbnail.
-- `moon-film/scripts/build-logo-candidates.py`, `build-masthead-variants.py` — the selection rounds.
-- `moon-film/public/fonts/PlayfairDisplay-Variable.ttf`, `PlayfairDisplay-Italic-Variable.ttf`, `Inter-Variable.ttf` — TTFs fetched from the Google Fonts GitHub repo for Pillow (`set_variation_by_axes`).
-
-## Brand system
-
-- Palette (same as the films, `moon-film/src/theme.ts`): ink #08090B, warm paper #EFEAE0, amber #E0A15A / wax #E7A55E, burnt amber #BA6428, blueprint blue #3E6B8C, lunar grey #8C8A85.
-- Type: Playfair Display roman (wordmark, titles) + Playfair Display Italic 700 (the mark) + Inter (tagline, numbers, captions).
-- Banner: 2560×1440, ink, strip of four caption-free film frames at 31% opacity with warm bloom, scrim and grain; reversed `cs.` mark 154 px + wordmark 152 px + tagline 40 px + handle in the 1546×423 safe area (x 507–2053, y 508–931).
-- Watermark: 300×300 transparent PNG, `cs.` 212 px wide at 70% opacity; paper version for dark footage, ink version for bright footage.
-- Thumbnail system: clean 9:16 frame + reversed `cs.` mark 160 px top-left, `No. NNN` Inter 600 84 px beside it, handle underneath. 2160×3840 (Shorts recommended) + 1080×1920 fallback.
-- Online editors were avoided; everything is drawn in Pillow at 4× and downsampled. RGBA resizing through premultiplied `RGBa` keeps the monogram edges clean.
-
-## Content rules
-
-- Rev 3 film standard (film 001 and on): 180-degree shutter motion blur at render (`Canvas3D`), native-2K finish with Pro-Mist diffusion + halation + grain, in-film `cs.` watermark, full synthesised sound-design layer with the **title stamp sonic ident**, score ducked so every line keeps >= 9 dB voice over music, uploaded English `.srt`, Scott Buckley credit in the description. Film 001 is the template: `projects/moon-film.md` rev 3, `docs/04-post-production.md`.
-- One idea per film; same visual/audio skin every time, new subject each time. That is what the inauthentic-content policy allows and what makes a feed recognise the channel.
-- Vertical Shorts for reach; films over 3 minutes become regular videos (better RPM) when the story needs it.
-- Music: Scott Buckley CC-BY credit must sit in the video description (Smart Content ID scans descriptions). Over-one-minute Shorts with an active claim are blocked until cleared; release form: claims-form.glide.page/dl/scottbuckley.
-- AI toggle: No for stylized 3D animation (non-realistic, exempt); keep the "synthetic voice, no image or video generation" line in the description.
-- Cross-platform handles to claim: @contactsheetfilms on X, Instagram, TikTok, Bluesky. Domains `contactsheet.studio` / `contactsheet.film` were unregistered on 23 Dec 2026.
-
-## YouTube growth research (23 Dec 2026)
-
-- Full dossier: `C:\Users\Narwal\Desktop\Filmcraft\research\youtube-growth\` (README index + 6 files + `sources.md`, 134 sources). All findings dated 23 Dec 2026; every claim carries an evidence grade or policy status.
-- **Core model:** distribution is pulled per viewer and per surface; no channelwide score. Signals: appeal (choose to view/stay), engagement (AVD, average % viewed), satisfaction (hearts, surveys, "not interested"). External: topic interest, competition, seasonality.
-- **Shorts facts:** views count from first frame (Aug 2026); engaged views exclude loops and anchor analytics/monetisation. Feed has no thumbnail; first frame + first 3 s are the hook. Feed title shows only ~40–50 chars (third-party measurement). Custom 9:16 Shorts thumbnails exist (tiles/search/channel tab), but native A/B and Dynamic Thumbnails are long-form only. Heart replaced like; dislike retired Jun 2026. Original content prioritised Oct 2026; Shorts series launched Sep 2026. Trending page removed 2025.
-- **Forum audit:** 70 % stayed-to-watch thresholds, magic posting hours, #fyp/hashtag recipes, daily-volume thresholds, delete-and-reupload and shadowban theories are folklore or contradicted. Panels/bots/phone farms are reported failing even on BHW and violate fake-engagement/invalid-traffic policy. Real levers: timely topic, cold-open hook, complete story, honest packaging, series, speed on news, pinned sources, real distribution.
-- **Film 001 actions:** title kept `SpaceX caught the whole rocket. This is the Moon base it will build.` (68 chars — channel-kit note corrected). Canonical description applied to `channel-kit.md`, `publish.md` and `05-contact-sheet-actions.md`: adds Starship in the first line, Starship Flight 16, Booster 23, Ship 43, Italian Space Agency (ASI), a question-shaped summary and full source names; keeps the 3 hashtags, Scott Buckley credit and method note. Thumbnail done: B1 "CAUGHT." built from clean caption-free frames (`still.mts --no-captions`, `scripts/build-thumb-candidates.py`) and set live (`thumb-001-2160x3840.jpg` + 1080 fallback); B2 "WHOLE ROCKET.", C "81 LAUNCHES." and old poster A kept in `channel/candidates/thumb-001/`; proof `qa/thumb-001-variants.jpg`. No title/thumbnail churn in first 48 h; no re-upload; no bought engagement.
-- **Next:** run the 8-week baseline/hook/length plan in `06-experiment-plan.md`; use a 16:9 long-form companion when feasible to unlock native A/B/Dynamic Thumbnails and build watch hours for the Feb 2027 YPP rules.
-
-## Film 004 direction and live snapshot (26 Dec 2026)
-
-**Live channel snapshot** (`@contactsheetfilms`, 26 Dec ~15:24 UTC): 1 subscriber, 2 public Shorts, no Film 002.
-
-| Video | Uploaded | Length | Views | Likes | Comments |
-|---|---:|---:|---:|---:|---:|
-| SpaceX caught the whole rocket… | 23 Dec, 15:23 UTC | 60s | 457 | 13 | 1 |
-| Why Is Your Power Bill Going Up? AI Is Part of It | 25 Dec, 19:05 UTC | 52s | 13 | 1 | 0 |
-
-- Film 003 is a cold-start prototype, not the launch; do not delete/re-upload. The owner rated its SFX/music 2/10; the old numeric audio QA did not test perceptual quality. Film 002 is a pilot for the new voice/sound/loop template, not an automatic upload.
-- **Film 004 lane:** “ordinary thing, behaving strangely — and the true reason why” (`Hidden in Plain Sight` / `One Thing, Cut Open`). 45–55s, one human narrator (consistent across films), one physical mechanism, reveal held to final 10–15s, one silent visual wink tied to the explanation (recurring amber-dot/`cs.` motif; PG, deadpan; never undercut a claim), designed frame-1/loop-last-frame ending.
-- **Primary topic candidate:** Why Airplane Windows Have a Tiny Hole. Backups: Why Football Fields Are Mowed in Stripes; Why Power Lines Hang Low in Summer. Fact-check sources and scorecard are in the dossier.
-- **Shorts = reach; earnings = long-form/sponsorships later.** Priority audience: US → Australia → UK → Canada → NZ/Ireland; English (US), US-first but internationally legible; check Studio geography.
-- **Upload time:** YouTube says publish time is not known to affect long-term performance; 2026 third-party studies conflict and show only small effects. Default test slot: 7–10pm ET (5:30–8:30am IST in December); second slot 2–4pm ET (UK evening/US afternoon; 12:30–2:30am IST). Replace with Studio “When your viewers are on YouTube” when data exists.
-- **Sound:** default to licensed/recorded music + ambience + foley (Scott Buckley CC-BY, YouTube Audio Library/Pixabay/FMA, Freesound/Sonniss/Kenney/Mixkit; check licences, credit, keep ledger). Human audition ≥7/10 on phone/earbuds/laptop is a blocking gate; numeric loudness checks are necessary but not sufficient. No un-auditioned homemade synth soundtrack for future films.
-- **Engine/assets:** stay on Three.js for Film 004; use free CC0/CC-BY GLB/HDRIs via curated asset library; Blender optional as headless asset converter/baker or hero-shot plate later, not a pipeline switch now. No AI mesh/audio/image generation.
-- **Full record:** `C:\Users\Narwal\Desktop\Filmcraft\research\2026-12-26-film004-shortform\README.md` (benchmark tables, raw data CSV/JSON in `data/`, Film 003 diagnosis, candidate topics, monetisation/RPM, sponsorship, upload-time studies, Blender/Three.js and asset sources).
-- **Working integration (26 Dec 2026):** new films use `docs\18-film004-shortform-playbook.md`, `skills\ordinary-mystery-short\SKILL.md`, `templates\film004-shortform\` (brief + `film004-brief.json` + `sound-licence-ledger.csv`) and `python scripts\validate_film004.py --brief <project>\film004-brief.json --ledger <project>\sound-licence-ledger.csv` (PASS required before production/publish). Sound/voice/audit/story/director skills now carry a Film 004+ override; old synth-only, VoxCPM2-only, −11 LUFS and 2026 Zack-format defaults are historical for Film 003 archives only. Research dossier `data\` has the raw data.
-
-## Film 002 launch — owner renumbering (27 Dec 2026)
-
-- **Renumbering:** the launch film previously planned as **Film 004** is now **Film 002 — Why Airplane Windows Have a Tiny Hole** in `C:\Users\Narwal\Desktop\projects\remotion\airplane-window-002\`. It is the first new-standard film under `docs\18-film004-shortform-playbook.md`; `scripts\validate_film004.py` accepts `film_number` 2 or ≥ 4 and prints "New-standard film preflight". The playbook still governs every new film from the renumbered Film 002 onward.
-- **Old Film 002 pilot retired:** the **Five-Second Rule** pilot (24 Dec 2026, VoxCPM2 voice, `five-second-rule\out\five-second-rule-1080.mp4`) is **retired and not for upload**. The historical pilot record above and the 26 Dec snapshot ("no Film 002") are kept unchanged as history; no Film 001/003 project data changed.
-- **Project status at launch (27 Dec 2026; superseded by the workflow decisions below):** DRAFT, in production. 53.0 s / 1590 frames @ 30 fps, 1080×1920, 154 words, 0 questions, 5 visual stages, reveal at 39.9 s (13.1 s left), one 1.0 s amber-dot visual wink at 43.6–44.6 s, frame-1 = last-frame loop. Licensed/recorded sound ledger filled (Scott Buckley "Cirrus" CC-BY 4.0, FillSoko cabin ambience CC0, 5 CC0 foley rows); voice-less bed and Three.js picture in progress. Identity docs in the project: `BRIEF.md`, `VOICE-AUDITION.md`, `VOICE-CONSENT-TEMPLATE.md`, `publish.md`, `README.md`, `preflight.txt`. Source dossier for the format: `research\2026-12-26-film004-shortform\` (see the 26 Dec section above).
-- **Open gates at launch (block upload; still open — see state note below):** human narrator not yet recorded, auditioned or approved (voice **OPEN**; written consent required; no TTS/VoxCPM2 in final); voice-less sound bed (then in progress; now hiss-fixed Revision B — see state note); human audition scores and owner sign-off **OPEN**; preflight **FAIL — 58 PASS / 0 WARN / 11 FAIL**, every FAIL an open gate (status draft, narrator.approved, five audition scores at 0, four audition flags false). Do not upload until the human voice is in, the mix is auditioned ≥7/10 on phone/earbuds/laptop and the owner signs off.
-
-## Film 002 workflow decisions — owner decisions (27 Dec 2026)
-
-**Decision 1 — Scene-by-scene review workflow ADOPTED** (canonical rule: [`docs/19-scene-by-scene-review.md`](../docs/19-scene-by-scene-review.md); templates `templates/scene-review/`):
-
-- Every new Contact Sheet film from the renumbered **Film 002** onward is split into **5–12 s review blocks**; the global kit (script/claims, timeline, visual identity kit, audio/music/voice gates, metadata direction) is locked first.
-- **Build one scene at a time.** Deliver per scene: review clip + 360 px stills/proof + `NOTES.md`; owner replies **APPROVED / LOCKED** or specific change notes. Approved scenes are frozen (`APPROVED_LOCKED`); changes after approval mark affected scenes `REOPENED`.
-- Full assembly/finish/QA runs **only after every scene is approved**. Independent workstreams (claims, script, audio stems, thumbnails, QA templates) may run in parallel, but **scene approval gates are sequential**; no fake approvals — only the owner approves/locks.
-- **Film 002:** baseline = clean voice-less preview; **7 blocks**; `airplane-window-002\review\` now exists (`status.md`, `review-log.csv`, `build_scene_review.py`). **Scene 01 · window-hook is IN_REVIEW** (owner review clip `review/scene-01-window-hook/scene-01.mp4`, 0.00–11.00 s + 0.30 s handle = 11.300 s / 339 frames, 29,399,378 B, includes clean audio; 360 px proof/stills; `NOTES.md` owner decision blank). **Scenes 02–07 are `NOT_STARTED`, locked behind Scene 01 approval**; next action = owner reviews Scene 01, then only after APPROVED_LOCKED generate Scene 02 (`python review/build_scene_review.py 02`).
-
-**Decision 2 — Music selection pack ADOPTED** (canonical rule: [`docs/20-music-selection-and-review.md`](../docs/20-music-selection-and-review.md); templates `templates/music-review/`):
-
-- Provide the **selected cue + licensed alternatives + exact source sections/timestamps + level-matched demos**; the owner listens on laptop/earbuds/phone and chooses (or rejects all) before the music is locked into final stems or scene builds. Do not silently pick one track. Candidate licence ledger required; no AI music, no paid APIs, no unlicensed previews; only the chosen cue enters the film's final `sound-licence-ledger.csv` / credits.
-- **Film 002 (pack COMPLETE 27 Dec 2026):** **A Cirrus** (selected/provisional; source `Cirrus.mp3` **1.495–54.495 s**), **B Shadows and Dust** (`ShadowsAndDust.mp3` **27.0–80.0 s**), **C Meanwhile** (`Meanwhile.mp3` **101.0–154.0 s**), **D Cobalt** (`sb_cobalt.mp3` **170.0–223.0 s**) — all **Scott Buckley, CC-BY 4.0**; 25.1 s level-matched demos `demos/{A-cirrus,B-shadows-and-dust,C-meanwhile,D-cobalt}-25s-demo.m4a` (~−21.5 LUFS, AAC 256k), 53 s music-only mockups `mockups/*-53s-bed.wav`, `README.md`, `PLAYLIST.md`, `OWNER-CHOICE.md` (blank/OPEN), `candidate-licence-ledger.csv`, `music-candidates.csv`, `selection-plan.csv`, `beat-map.csv`, `pack-metrics.json`, `CHECKSUMS.sha256`. **Owner choice OPEN — Cirrus provisional**; if B/C/D wins, audio bed/music-synced cues rebuild and preview is re-QA'd (picture timing unchanged unless rides change scene timing); only the chosen cue enters the final ledger/credits. UI Music tab reads metrics and can save the choice.
-
-**Decision 3 — Front-end edit controls / Review Studio** (research delivered 27 Dec 2026: [`research/2026-12-27-review-ui-and-quality-workflow/README.md`](../research/2026-12-27-review-ui-and-quality-workflow/README.md); earlier record `research/2026-12-26-film004-shortform/README.md` §15.2/§15.4; `docs/20` §5):
-
-- **Research completed and delivered.** Options compared: Remotion Studio; Editor Starter ($600); `@remotion/player`; Clipkit (Apache-2.0 UI + BSL runtime, free ≤250 output-min/month); Twick (SUL); RVE/OpenVideo/IMGLY/Shotstack (mixed/paid); desktop NLEs; custom Review Studio. **Recommendation:** do **not** build a full browser NLE or buy an editor template now; custom **Review Studio** + later structured **Scene Control Panel**; quality-maintenance system (global kit, scene gates, music pack, clean-audio band checks, human narrator/audition, deterministic QA, licences/hashes, chunked renders, one source of truth per layer, human final gates). No external paid tools purchased/installed/adopted. Local copy: `review-ui/public/research.md`.
-- **First deliverable built: Film 002 Review Studio prototype** at `airplane-window-002\review-ui\` (Node server + vanilla HTML/CSS/JS, no build, no external network), running locally at **http://127.0.0.1:5180/** (restart `node review-ui\server.cjs`). Tabs: **Overview**, **Scene review** (Scene 01 clip + 360 px proof + **Approve & Lock / Request changes** saved locally to `review/owner-decisions.json`, `review/review-log.csv`, `review/scene-01-window-hook/OWNER-DECISION.md`; Scenes 02–07 locked), **Music selection** (A–D demos/mockups + **Choose** saved to `audio/music-candidates/OWNER-CHOICE.md`; original blank preserved as `OWNER-CHOICE-TEMPLATE.md` on first save), **Full preview**, **Quality gates** (preflight honestly FAIL 58/0/11), **Research & roadmap**. Docs `review-ui/README.md`; screenshots `review-ui/qa/review-ui/*.jpg`; Playwright QA script `review-ui/capture-screens.cjs` — all 6 tabs + mobile 390 px, **zero console/page errors, no overflow**; approve/choose interaction tested then state restored to clean open state (`scene=IN_REVIEW`, `music=OPEN`; no owner decision remains).
-- **Edit controls: Phase 1 Scene Control Panel — pending owner go-ahead; not wired.** Structured JSON controls + preview + render only changed scene chunk + concat (not raw Three.js editing, not a full browser NLE). Existing Remotion Studio / WhatIf dashboard (`ui/`) is built for legacy WhatIf Remotion compositions and does **not** load Film 002's standalone Three.js scene. Any editor must preserve the scene-by-scene owner-review gate, claim ledger, no-AI/no-TTS-final rules and the clean-audio/no-hiss floor. **Not implemented; awaits owner go-ahead.**
-
-**Film 002 state note (27 Dec 2026, ~14:10 local):** picture-lock candidate 12:50:43 (art-director v2: PICTURE-LOCK READY for voice-less preview, 0 picture blockers, 8.6/10 — not owner sign-off); clean voice-less preview 13:21:48 (121,091,824 B, −21.94 LUFS / −7.57 dBTP) with clean-audio QA delta **13 PASS / 2 low WARN / 0 FAIL** (low WARNs: 16:9 thumbnail safe-margin claim 4.22% vs 5% — no clipping, claim-only; art-director v2 cites earlier 12:57 preview audio stats — picture verdict valid); **Review Studio running at http://127.0.0.1:5180/** (clean state: Scene 01 IN_REVIEW, no saved owner decision; music OPEN; no edit controls wired yet); preflight still **FAIL — 58 PASS / 0 WARN / 11 FAIL**; template control **PASS 69/0/0**; human narrator/consent/audition/takes, owner sound audition/sign-off, final voice mix, 3× phone loop test, owner Scene 01 review and owner music choice remain **OPEN**.
+Discovery, packaging and channel-growth evidence is in [`../research/youtube-growth/`](../research/youtube-growth/README.md) and [`../research/2026-12-26-search-geo-aeo/`](../research/2026-12-26-search-geo-aeo/README.md). Channel-specific benchmarks are evidence, not automatic rules for a new film.

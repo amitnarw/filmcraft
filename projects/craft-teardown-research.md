@@ -1,43 +1,44 @@
-# Craft teardown research (Filmcraft studio study, 2026-12-27)
+# Craft teardown research — Filmcraft studio study (2026-12-27)
 
-**Lane:** studio craft research for improving current Filmcraft films and pipeline, not a film project.
-**Status:** research record complete; **phase 2 implementation started 2026-12-27** (opt-in review/audio/sound tools + clean-room Three.js/Remotion template modules; Film 002 visual adoption, calibration and user verdicts still open). Evidence: [`research/2026-12-27-craft-teardown/implementation/README.md`](../research/2026-12-27-craft-teardown/implementation/README.md). Usage index: [`docs/21-craft-rules.md`](../docs/21-craft-rules.md).
+**Lane:** studio craft research for the Filmcraft pipeline, not a film project.
+**Status:** research recorded; the craft standard is integrated as the default new-film workflow. Evidence and source caveats are in [`research/2026-12-27-craft-teardown/`](../research/2026-12-27-craft-teardown/README.md), and current usage is in [`docs/21-craft-rules.md`](../docs/21-craft-rules.md).
 
 ## Where the research is
 
 - Canonical dossier: [`research/2026-12-27-craft-teardown/README.md`](../research/2026-12-27-craft-teardown/README.md)
-- Teardown: [`01-teardown.md`](../research/2026-12-27-craft-teardown/01-teardown.md) - outside agent-built 3D games, code films and studios read at source (2026-12-26/27).
-- Adoption thinking: [`02-adoption-plan.md`](../research/2026-12-27-craft-teardown/02-adoption-plan.md) - P0-P7 provenance, kept as research.
-- Filmcraft-facing rule synthesis: [`03-rulebook.md`](../research/2026-12-27-craft-teardown/03-rulebook.md)
+- Teardown: [`01-teardown.md`](../research/2026-12-27-craft-teardown/01-teardown.md)
+- Adoption/provenance notes: [`02-adoption-plan.md`](../research/2026-12-27-craft-teardown/02-adoption-plan.md)
+- Rulebook: [`03-rulebook.md`](../research/2026-12-27-craft-teardown/03-rulebook.md)
 - Benchmark evidence: [`04-benchmark-evidence.md`](../research/2026-12-27-craft-teardown/04-benchmark-evidence.md)
 - Licence/source index: [`sources.md`](../research/2026-12-27-craft-teardown/sources.md)
-- Raw benchmark artifacts and sheets: `research/2026-12-27-craft-teardown/data/` (manifest: `data/MANIFEST.md`)
+- Raw benchmark artifacts: `research/2026-12-27-craft-teardown/data/` (manifest: `data/MANIFEST.md`)
 - Supporting snapshot notes: `research/2026-12-27-craft-teardown/source-notes/`
 - Provenance status: `research/2026-12-27-craft-teardown/provenance/status-craft.md`
 
-Original source snapshot: `C:\Users\Narwal\Desktop\projects\remotion` at local commit `b9e6e85` on `feat/visual-methods` (unpushed). No What-If factory source code is copied into Filmcraft as implementation.
+No external project code was copied into Filmcraft as implementation. The tooling in this repo is clean-room Python/TypeScript based on the research notes and permissive ideas.
 
-## What the research says (short)
+## What the research says in short
 
-- Triage sources and use permissive code only; unlicensed/non-commercial is ideas-only.
-- Review with program checks first, 8-image packets, randomised blind A/B and external/human verdicts; never self-grade.
-- Deterministic closed-form craft only: no TAA, reprojection blur, SSR/SSGI. Starting constants cover feel/hitstop, transitions/captions/camera/post, shared-wind weather/atmosphere, place dressing and evidence/suspect checks, sound timing/rotation/hit-over-bed, and an audio master gate that actually passes true peak.
-- The fixed-beat benchmark showed visible picture changes from the motion/caption/camera/post pass and a passing audio master, but determinism/byte-identity failed due to pre-existing Chrome card-HUD raster nondeterminism.
+- Triage sources and use permissive code only; unlicensed or non-commercial code is ideas-only.
+- Review with program checks first: 8-image packets, blinded matched A/B, and human verdicts; never self-grade.
+- Use deterministic closed-form craft only: no TAA, velocity reprojection blur, SSR or SSGI.
+- Starting constants cover feel/hitstop, transitions, captions, camera, post, shared-wind atmosphere, place dressing, sound onset/take/hit checks, and an audio-master gate that actually passes true peak.
+- Numeric findings are advisory starting values until calibrated on Filmcraft stills and ears.
 
-## Fixed-beat benchmark numbers (recorded as evidence, not signed)
+## Implemented in Filmcraft
 
-- Beat: `money-doubles` offline fixture, 9:16 draft, 26.83 s / 805 frames at 30 fps.
-- Baseline: −14.74 LUFS / **−0.11 dBTP FAIL**, hook lit/moving/readable true/false/false, 8/805 dips, 0/6 shots flagged.
-- Control-off: −14.05 LUFS / −1.50 dBTP, same picture metrics as baseline.
-- Candidate (P4 active + fixed master): **−14.16 LUFS / −2.47 dBTP PASS**, hook true/true/true, luma 0.472→0.490, flat 0.050→0.123, dips 7/805, 0/6 flagged.
-- Determinism 1 vs 6 tabs: **224/805 frames differ, maxAbs 76**; baseline vs off-control differs 380/805 frames (maxAbs 81), same known card-HUD issue. Gate fails; not certified byte-identical.
-- Not exercised on this beat: P3 feel, P5 weather, P6 places. Audio onsets 0/0 vacuous; nothing listened to.
+- `scripts/craft_review.py`, `scripts/sound_craft.py`, `scripts/audio_master.py`
+- `scripts/finish.py` with the audio-master gate always active when `--audio` is supplied
+- `scripts/new_film.py` scaffold and `scripts/validate_film.py --project` preflight
+- `templates/threejs/` modules (`feel.ts`, `motionPost.ts`, `weather.ts`, `placeDressing.ts`, `craft-integration.example.tsx`)
+- `templates/new-film/`, `templates/scene-review/`, `templates/music-review/`
+- Local Review-UI Phase 1 in `review-ui/server.cjs` + `templates/review-ui/` (structured scene config, preview, versioning, changed-chunk cache render, QA refresh, revert and audit log)
+- Canonical docs `docs/18`–`21` and updated skills
 
-## Open gates
+## Open evidence gates
 
-- User blind A/B verdict on `data/p7/blind/ab-sheet.png` (key `data/p7/blind/ab-key.json` copied verbatim, **not opened/interpreted**).
-- User listening verdict on the candidate video.
-- Determinism/HUD capture issue unresolved.
-- P7 not signed.
-- Phase 2 started 2026-12-27: `scripts/craft_review.py`, `scripts/audio_master.py` (`scripts/finish.py --audio-master`), `scripts/sound_craft.py`, `templates/threejs/{feel,motionPost,weather,placeDressing}.ts`, `docs/21-craft-rules.md`; Film 002 preview measured read-only (review: hook true/true/true, 0/1590 dips, 3 flashes, seam 0.00699 within p95 0.02944; audio master -21.94 LUFS/-7.57 dBTP -> -14.05/-1.48 PASS in 1 attempt; sound-craft 2 explicit pairs OK). Not done: wiring visual modules into any film project, visual A/B render, threshold calibration, owner listening/eye verdict.
-- Open gates from phase 2: visual template adoption/calibration; full `finish.py` pipe check blocked on pre-existing bundled-ffmpeg failure on synthetic clip; existing dirty docs/skills untouched; P7 key still unopened.
+The research record is kept honest about what was not proven:
+
+- Human blind A/B and listening verdicts on the benchmark artifacts remain pending; the blind key in `data/p7/blind/ab-key.json` is kept unopened.
+- The fixed-beat benchmark showed visible picture improvements but did not certify byte identity across concurrency due to a pre-existing Chrome HUD capture issue. Treat determinism checks as required per film.
+- Visual template adoption and threshold calibration in each new project are project-side work. The owner's eye and ear remain final.

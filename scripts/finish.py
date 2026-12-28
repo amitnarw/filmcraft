@@ -14,15 +14,20 @@
 
 Pipe mode (ffmpeg decode -> numpy -> ffmpeg encode, no temp frames on disk):
 
-    python finish.py --in raw/film.mp4 --audio mix.wav --out out/film-2k.mp4 \
-        --scale 1440:2560 --preset presets/look-lunar-ink.json --prores out/film-master.mov
+    python finish.py --in raw/film.mp4 --audio mix.wav --out out/film.mp4 \
+        --scale 1440:2560 --preset presets/look-new-standard.json --prores out/film-master.mov
 
 Still mode (A/B check on a single PNG, before on the left, after on the right):
 
-    python finish.py --ab qa/clean.png qa/graded.png --preset presets/look-lunar-ink.json [--split]
+    python finish.py --ab qa/clean.png qa/graded.png --preset presets/look-new-standard.json [--split]
     python finish.py --ab clean.png out.png --set watermark.enabled=true --ab-frame 1500
 
 All strengths live in the preset JSON; pass --key value overrides for tuning.
+
+Audio master gate: for new-standard films (docs/18, docs/21) pipe mode always
+runs the audio master gate whenever --audio is supplied -- the AAC delivery is
+encoded, measured on the decoded file and only replaced when it lands
+-14 LUFS +/-1 and <= -1 dBTP (bounded retries). There is no bypass flag.
 """
 import argparse
 import io
@@ -321,7 +326,7 @@ class Finisher:
             gmap = self._blur_map(t, gl["radius"], 8 if H % 8 == 0 else self.down)
             c += gmap[..., None] * (gl["strength"] * 0.8) * np.array([1.0, 0.93, 0.86], dtype=np.float32)
 
-        # rev 3: Pro-Mist style optical diffusion. A wide, low gaussian of the whole mid/high
+        # Pro-Mist style optical diffusion. A wide, low gaussian of the whole mid/high
         # range screened over the frame: lifts the blacks slightly around light, softens digital
         # edge contrast, leaves a veil that feels like light scattering in the lens.
         df = P.get("diffusion") or {}
@@ -342,7 +347,7 @@ class Finisher:
         c = self._chroma(c)
         c *= self.vig
 
-        # rev 3: in-film watermark (pre-grain so the grain passes over it; adaptive paper/ink)
+        # in-film watermark (pre-grain so the grain passes over it; adaptive paper/ink)
         if self.wm.enabled:
             c = self.wm.apply(c, frame_idx)
 
@@ -423,7 +428,7 @@ def run_pipe(args, P, base_dirs):
     audio_args = []
     if args.audio:
         audio_args = ["-i", args.audio]
-    # rev 3: --out is optional when --prores is given (ProRes-only pass). On machines near the
+    # --out is optional when --prores is given (ProRes-only pass). On machines near the
     # commit limit, running x264 and prores_ks in the same pass pushed Windows to grow the
     # pagefile by ~8 GB and fill the system drive; a ProRes-only pass followed by a fast
     # H.264 delivery encode from the master keeps memory flat.
@@ -431,18 +436,15 @@ def run_pipe(args, P, base_dirs):
     eproc = None
     if out_path:
         os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
-        # Frames arrive already at out_w x out_h (rev 3 finishes at native 2K); only colour convert here.
+        # Frames arrive already at out_w x out_h; only colour convert here.
         vf = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
-        enc_h264 = [ff, "-y", "-v", "error", "-f", "image2pipe", "-vcodec", "png", "-r", f"{fps:g}", "-i", "-"]
-        if args.audio and not args.audio_master:
-            enc_h264 += ["-i", args.audio, "-map", "0:v:0", "-map", "1:a:0", "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-ac", "2"]
-            if args.audio_offset:
-                enc_h264 += ["-af", f"adelay={int(args.audio_offset * 1000)}:all=1"]
-        enc_h264 += ["-vf", vf, "-c:v", "libx264", "-preset", args.preset_speed, "-crf", str(args.crf), "-maxrate", args.maxrate,
+        # Video-only interim delivery; audio is always muxed by the audio master gate.
+        enc_h264 = [ff, "-y", "-v", "error", "-f", "image2pipe", "-vcodec", "png", "-r", f"{fps:g}", "-i", "-",
+                    "-vf", vf, "-c:v", "libx264", "-preset", args.preset_speed, "-crf", str(args.crf), "-maxrate", args.maxrate,
                      "-bufsize", str(int(float(args.maxrate.rstrip("Mk")) * 2)) + args.maxrate[-1],
                      "-profile:v", "high", "-level", "4.2", "-g", str(int(round(fps * 2))),
-                     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart",
-                     "-metadata", f"title={args.title or ''}", "-metadata", f"comment={args.comment or ''}", out_path]
+                    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart",
+                    "-metadata", f"title={args.title or ''}", "-metadata", f"comment={args.comment or ''}", out_path]
         eproc = subprocess.Popen(enc_h264, stdin=subprocess.PIPE)
 
     prores_proc = None
@@ -450,9 +452,7 @@ def run_pipe(args, P, base_dirs):
         os.makedirs(os.path.dirname(os.path.abspath(args.prores)), exist_ok=True)
         pr = [ff, "-y", "-v", "error", "-f", "image2pipe", "-vcodec", "png", "-r", f"{fps:g}", "-i", "-",
               "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv422p10le", "-c:v", "prores_ks", "-profile:v", "3",
-              # rev 3: 1500 bits/MB = ~4.8 GB for this film at 2K (~635 Mbps), well above Apple's
-              # ~390 Mbps ProRes 422 HQ reference for 1440x2560p30 (~3 GB). 8000 made an 8-9 GB file
-              # and, with the pagefile growing, filled the system drive mid-pass.
+              # 1500 bits/MB keeps a 1440x2560p30 ProRes 422 HQ master near 4.8 GB.
               "-threads", "4", "-vendor", "apl0", "-bits_per_mb", "1500",
               "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", args.prores]
         prores_proc = subprocess.Popen(pr, stdin=subprocess.PIPE)
@@ -504,7 +504,7 @@ def run_pipe(args, P, base_dirs):
         print(f"[finish] watermark frames: paper {fin.wm.frame_hits['paper']}, mixed {fin.wm.frame_hits['mixed']}, ink {fin.wm.frame_hits['ink']}", flush=True)
     master_result = None
     master_failed = False
-    if out_path and args.audio and args.audio_master:
+    if out_path and args.audio:
         import audio_master
         print("[finish] audio master gate: bounded AAC candidate loop "
               f"(-14 LUFS +/-1, true peak <= -1 dBTP, max {args.audio_master_attempts} encodes)", flush=True)
@@ -541,7 +541,7 @@ def run_pipe(args, P, base_dirs):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--preset", default=os.path.join(HERE, "..", "presets", "look-lunar-ink.json"))
+    ap.add_argument("--preset", default=os.path.join(HERE, "..", "presets", "look-new-standard.json"))
     ap.add_argument("--set", action="append", help="override preset values, e.g. --set grain.strength=0.02")
     ap.add_argument("--ffmpeg")
     ap.add_argument("--ab", nargs=2, metavar=("IN_PNG", "OUT_PNG"))
@@ -551,10 +551,9 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--audio")
     ap.add_argument("--audio-offset", type=float, default=0.0)
-    ap.add_argument("--audio-master", action="store_true",
-                    help="opt-in: encode to a temp AAC candidate, measure it, replace only if -14 LUFS +/-1 and <= -1 dBTP (bounded retries)")
+    # The audio master gate has no bypass: --audio always enters the gate.
     ap.add_argument("--audio-master-attempts", type=int, default=8,
-                    help="max AAC candidate encodes for --audio-master (1-12, default 8)")
+                    help="max AAC candidate encodes for the audio master gate (1-12, default 8)")
     ap.add_argument("--prores")
     ap.add_argument("--scale", default="1440:2560")
     ap.add_argument("--width", type=int, default=1080)

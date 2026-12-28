@@ -2,19 +2,19 @@
 """transition_qa.py - frame-sampled composition-change / transition QA for a rendered MP4.
 
 Clean-room implementation.  Method ideas are borrowed from two tool reviews:
-  * T12 (research/2026-12-25-tool-review/T12-rea-video.md): rea-video's
+  * rea-video (tool review):
     offline shot-boundary / transition-QA concept (hist + thumbnail change,
     hard-cut vs. gradual transition spans) used only as an independent
     cross-check on our own film.  No rea-video code is copied.
-  * T7 (research/2026-12-25-tool-review/T7-openmontage.md): the "structured
+  * OpenMontage (tool review): the "structured
     QA gate with explicit PASS/FAIL rows" idea.  OpenMontage is AGPL-3.0 and
     no code or schema from it is copied.
-The detector itself is adapted from our own reference-study s7_cuts.py logic
+The detector itself is adapted from our own reference-study cut-detector logic
 (mean-thumbnail edge novelty at sampled frames, endpoint distance gate,
 isolated single-step hard-cut test, brightness-extreme fade test), resampled
 here to ~10 fps instead of 30 fps native so it runs quickly on 1080p renders.
 
-Measured Film 003 target grammar (07-frame-level-motion-captions.md TL;DR):
+New-film transition targets (advisory starting values, calibrate per film):
   - ~31.9 composition changes/min                 -> gate 26-36 /min
   - >=95% continuous reframes (fast/slow reframe) -> gate >=95%
   - 0-1 hard cuts for a ~45 s film                -> gate <= 1 per 45 s
@@ -462,7 +462,7 @@ def print_report(res: dict, gates: dict) -> None:
         if len(res["change_points"]) > 60:
             print("    ... (%d more; use --json or --out for all)" % (len(res["change_points"]) - 60))
     print("-" * 78)
-    print("GATES (target: 2026 Zack grammar adapted to Film 003)")
+    print("GATES (new-film advisory targets)")
     wchk = max(len("check"), max(len(r["check"]) for r in gates["rows"]))
     wval = max(len("value"), max(len(str(r["value"])) for r in gates["rows"]))
     wtgt = max(len("target"), max(len(r["target"]) for r in gates["rows"]))

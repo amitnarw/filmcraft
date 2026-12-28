@@ -1,4 +1,4 @@
-# 11 — Three.js 0.178 API card (for Film 003: three + R3F inside Remotion)
+# 11 — Three.js 0.178 API card (for new films: three + R3F inside Remotion)
 
 Pinned stack (verified 25 Dec 2026 against `node_modules`): **three 0.178.0**, `@remotion/three` **4.0.536**, `@react-three/fiber` **9.2.0**, `@react-three/postprocessing` 3.0.4 / `postprocessing` 6.39.5, React 19.2.3, Remotion renders with **WebGLRenderer only** (no `three/webgpu`, no `three/tsl`). Everything below is WebGL and was checked against the installed 0.178 package. Adapted (filtered, re-verified, rewritten) from CloudAI-X/threejs-skills, MIT — see attribution at the bottom.
 ## 0. What exists vs does not exist in 0.178
@@ -16,7 +16,7 @@ Pinned stack (verified 25 Dec 2026 against `node_modules`): **three 0.178.0**, `
 
 ## 1. PBR material recipes, colour space, channel packing
 
-House material starts (Film 003 design targets, 03 §5 P1.2) — all `MeshStandardMaterial` / `MeshPhysicalMaterial`, lit by lights/IBL:
+House material starts (new-film design targets) — all `MeshStandardMaterial` / `MeshPhysicalMaterial`, lit by lights/IBL:
 
 | Surface | Material | roughness | metalness | Extras |
 |---|---|---|---|---|
@@ -70,7 +70,7 @@ scene.add(key, key.target);
 - **Order:** `RenderPass` → linear-space effects (AO, DoF, streak/halation, custom `ShaderPass`) → `UnrealBloomPass` → optional `SMAAPass`/`FXAAPass` (FXAA needs sRGB) → **`OutputPass` last**. `OutputPass` applies `renderer.toneMapping` + `toneMappingExposure` + sRGB once. Everything before it works on linear HDR (`HalfFloatType`).
 - R3F `Canvas` defaults to `ACESFilmicToneMapping` unless `flat`; `ThreeCanvas` is an R3F Canvas, so set `gl={{ toneMapping: THREE.AgXToneMapping }}` (or Neutral) deliberately. Do not add tone-mapping chunks to passes that will be followed by `OutputPass`.
 - `EffectComposer` copies the renderer pixel ratio at construction; call `setPixelRatio` before it. Its default buffers are `HalfFloatType` but **not multisampled** — pass a `WebGLRenderTarget({ type: HalfFloatType, samples: 4 })` and `composer.setSize(w, h)` (CSS px; it multiplies by pixel ratio). On any size change call `composer.setSize` again; never resize passes by hand.
-- Film 003 house starting values (unmeasured, 03 §5 P1.1): ACES/AgX/Neutral → bloom threshold ≈0.8, strength 0.35–0.6, radius 0.4–0.7 → halation 0.15–0.25 → DoF on hero (bokeh scale 2–4, half-res) → vignette 0.12–0.22 → fine grain. DoF, halation, grain, vignette are **not** in three's WebGL addons: write them as `ShaderPass` (uniform `tDiffuse` = previous pass output). DoF is per-stage: shallow on close-ups, deep on diagrams/tabletop.
+- House starting values (unmeasured, advisory until calibrated): ACES/AgX/Neutral → bloom threshold ≈0.8, strength 0.35–0.6, radius 0.4–0.7 → halation 0.15–0.25 → DoF on hero (bokeh scale 2–4, half-res) → vignette 0.12–0.22 → fine grain. DoF, halation, grain, vignette are **not** in three's WebGL addons: write them as `ShaderPass` (uniform `tDiffuse` = previous pass output). DoF is per-stage: shallow on close-ups, deep on diagrams/tabletop.
 
 ```js
 const dpr = 1;                                        // fixed 1080x1920 render; no window dependence

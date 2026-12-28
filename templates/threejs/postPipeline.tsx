@@ -1,5 +1,5 @@
 /**
- * postPipeline.tsx — R3F / Remotion-friendly post stack pattern for Film 003.
+ * postPipeline.tsx — R3F / Remotion-friendly post stack pattern for new-standard films.
  *
  * Checked against the installed packages (25 Dec 2026):
  *   three 0.178.0 · @react-three/fiber 9.2.0 · @react-three/postprocessing 3.0.4 ·

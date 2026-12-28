@@ -1,12 +1,12 @@
 # YouTube growth research — Contact Sheet / Filmcraft
 
-**Research date:** 23 December 2026
-**Scope:** how YouTube distribution works now, what the evidence says about titles, descriptions and thumbnails, what creators are trying on Reddit and BlackHatWorld, and what Contact Sheet should actually do.
+**Research date:** 23 December 2026 (updated 26 December 2026)  
+**Scope:** how YouTube distribution works now, what the evidence says about titles, descriptions and thumbnails, what creators try on Reddit and BlackHatWorld, and what Contact Sheet should actually do for new-standard films.  
 **Sources:** 44 official YouTube pages/videos, 41 independent studies/trade reports, 23 Reddit threads, 26 BlackHatWorld threads — 134 in total. Every link and its use is in [sources.md](sources.md).
 
-> **26 Dec 2026 update - search, AI answers and discovery:** new official-source findings on Google Search AI optimization/grounding, Search Console platform/generative-AI reporting, Bing/Copilot grounding and Bing AI Performance, YouTube metadata/thumbnail rules, and the Film 003 packaging decisions are in [../2026-12-26-search-geo-aeo/README.md](../2026-12-26-search-geo-aeo/README.md) (source IDs SG01-SG21). The 23 Dec dossier below remains the base YouTube-growth record; this update adds to it rather than overwriting it. Key line: on Google Search, AEO/GEO is still SEO; no `llms.txt`/chunking/special-schema hacks, and no guaranteed citations.
+> **26 Dec 2026 update — search, AI answers and discovery:** official-source findings on Google Search AI optimization/grounding, Search Console platform/generative-AI reporting, Bing/Copilot grounding and Bing AI Performance, YouTube metadata/thumbnail rules are in [../2026-12-26-search-geo-aeo/README.md](../2026-12-26-search-geo-aeo/README.md) (source IDs SG01-SG21). Key line: on Google Search, AEO/GEO is still SEO; no `llms.txt`/chunking/special-schema hacks, and no guaranteed citations.
 >
-> **26 Dec 2026 update - Film 004 short-form explainer research:** benchmark channels (Zack D. Films, Ricks Clips, Johnny Harris), raw samples, topic/format brief, country RPM/monetisation, 2026 upload-time studies, sound-audition gate and free-asset/Blender-vs-Three.js decision are in [../2026-12-26-film004-shortform/README.md](../2026-12-26-film004-shortform/README.md). This does not alter the 23 Dec distribution record; it adds the Film 004 lane and monetisation context.
+> **26 Dec 2026 update — short-form explainer research:** benchmark channels (Zack D. Films, Ricks Clips, Johnny Harris), raw samples, format brief, country RPM/monetisation, 2026 upload-time studies, sound-audition gate and free-asset/Blender-vs-Three.js decision are in [../2026-12-26-shortform-explainer/README.md](../2026-12-26-shortform-explainer/README.md). This adds the current lane and monetisation context; it does not alter the 23 Dec distribution record.
 
 > **Read this first if you read only one thing:** YouTube does not have a single algorithm to "switch on". It ranks videos **per viewer, per surface**. A Short earns reach when the right viewer stays past the first seconds, keeps watching, and feels satisfied — inside a context of topic demand, competition and seasonality. The only durable "manipulation" is to understand those inputs and make films that honestly win them. Bought views, bots, pods, re-uploads, misleading metadata and magical thresholds are either folklore or channel risk.
 
@@ -20,9 +20,10 @@
 | [02-packaging-playbook.md](02-packaging-playbook.md) | Title, description and thumbnail rules and evidence; Shorts feed vs tile vs search; what data does and does not show; pre-upload checklist |
 | [03-forum-tactics-audit.md](03-forum-tactics-audit.md) | 32 tactics from Reddit/BlackHatWorld audited by evidence and policy risk; detailed black-hat claims; grey areas; what survives |
 | [04-advantage-playbook.md](04-advantage-playbook.md) | The leverage stack, Contact Sheet's real advantages, pre-publish gate, launch protocol, diagnosis rules, non-negotiable do-nots |
-| [05-contact-sheet-actions.md](05-contact-sheet-actions.md) | Audit of Film 001's title, description and thumbnail; exact rewrites; thumbnail concepts; Film 002+ formulas |
 | [06-experiment-plan.md](06-experiment-plan.md) | Metrics, baseline, test queue, statistical cautions, 8-week starter plan, log template, decision rules |
 | [sources.md](sources.md) | Full source register with IDs, dates, URLs and what each source supports |
+
+Packaging formulas and the packaging/upload checklist for new-standard films live in `docs/18-new-film-playbook.md` and `templates/new-film/new-film-checklist.md`.
 
 ---
 
@@ -41,15 +42,14 @@
 
 ---
 
-## Direct answer for Film 001
+## Applying the research to a new-standard film
 
-| Element | Verdict | Action |
-|---|---|---|
-| **Title** | Strong. 68 characters; first sentence is 30 characters and complete; specific, current, honest. | **Keep for launch.** "65 characters" note in `channel-kit.md` corrected to 68. Title challengers are in [05](05-contact-sheet-actions.md) for later/long-form tests. |
-| **Description** | Strong first line, sources, credit, method. Original lacked the exact search entities "Starship Flight 16", "Booster 23", "Ship 43". | **Done — refined copy applied** in `channel-kit.md`, `publish.md` and [05](05-contact-sheet-actions.md): Starship in the first line, exact entities, Italian Space Agency (ASI) spelled out, question-shaped summary, specific source names. Scott Buckley credit and 3 hashtags unchanged. |
-| **Hashtags** | `#SpaceX #NASA #MoonBase` — good. | Keep. No #fyp/#shorts/#trending. |
-| **Thumbnail** | Original poster was brand-consistent but sold the film title, not the news hook; lunar base small; top `cs. No. 001` lockup at ~112 px could clip in the measured 2:3 Shorts tile crop. | **Done — B1 "CAUGHT." is live** (`out/channel/thumb-001-2160x3840.jpg` + 1080×1920 fallback): code-drawn from a clean caption-free booster-catch frame, oversized word, `cs.`/No. 001 inside the central 2:3 safe area, bottom quarter clear. B2 "WHOLE ROCKET.", C "81 LAUNCHES." and the original poster A kept in `out/channel/candidates/thumb-001/`; proof `qa/thumb-001-variants.jpg`. Thumbnail is not in the Shorts feed, so this is about tiles/search/brand, not feed reach. |
-| **Launch** | No native A/B for Shorts. | Publish while the 21–22 Dec story is fresh; pin sources; reply to comments; do not rename/re-thumbnail/delete in the first 48 h. |
+- **Hook:** cold open on the ordinary thing behaving strangely in frame 1–3 seconds; no channel intro, title card or generic question opener.
+- **Title:** clean, honest, ≤100 characters, ideally 35–60; the first 30–40 characters must stand alone; no hashtags or trailing keyword noise. Match exactly what the film shows and sources.
+- **Description:** first line says what the viewer will learn; then the facts with exact names/numbers/dates, required credits, 2–5 primary/official source links, method note only if true, and 2–3 topical hashtags. No `#Shorts`/`#fyp`/`#foryou`/`#trending`/`#viral`.
+- **Thumbnail:** 2160×3840 9:16 for Shorts (verified account), one clear subject, 2–4 big words that add to the title, `cs.` + `No. NNN` inside the central 2:3 safe area, bottom quarter clear, readable at 160 px.
+- **Pinned comment:** direct primary-source links, key limits and a genuine optional follow-up question. No engagement bait or incentives.
+- **Measurement:** baseline the first 5–10 new-standard films with Studio metrics (engaged views, stayed to watch, average % viewed, hearts/comments/shares/subs per 1,000 engaged views, traffic mix); test one variable at a time across films, not on live metadata.
 
 ---
 
@@ -88,5 +88,5 @@ Policy facts are rules, not grades.
 ## Maintenance
 
 - Re-check official sources before each quarter, or whenever YouTube announces a recommendation/Shorts change. Update `sources.md` with new IDs rather than overwriting old findings; note what changed and when.
-- When the channel has 5–10 films, replace the "recommended plan" parts with live baseline data and the experiment log from [06](06-experiment-plan.md).
-- Keep this folder as the research record. Operational upload files remain in `moon-film/out/channel/channel-kit.md` and `moon-film/out/publish.md`; do not duplicate them here.
+- When the channel has 5–10 new-standard films, replace the "recommended plan" parts with live baseline data and the experiment log from [06](06-experiment-plan.md).
+- Keep this folder as the research record. Operational upload fields live in each project's `film-brief.json` and `review/` notes; do not duplicate them here.

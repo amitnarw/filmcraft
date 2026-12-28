@@ -3,8 +3,8 @@
 ProRes master and the mastered mix. Rev 3 finishes ProRes-only (lower memory) and then
 runs this fast transcode (ProRes 422 HQ 10-bit -> H.264 8-bit 4:2:0).
 
-    python encode_delivery.py --master out/moon-film-master.mov --audio public/mix.wav \
-        --out out/moon-film-2k.mp4 --title "The Moon Gets a Blueprint" --comment "..."
+    python encode_delivery.py --master out/film-master.mov --audio public/mix.wav \
+        --out out/film-2k.mp4 --title "Clean film title" --comment "..."
 
 Uses the same x264 settings as finish.py's inline encoder: CRF 15, maxrate 20M, bufsize 40M,
 preset medium, profile high, level 4.2, GOP = 2 s, bt709 tags, +faststart.

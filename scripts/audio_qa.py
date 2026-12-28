@@ -40,10 +40,10 @@ HOP = 0.005
 EPS = 1e-12
 LAST150 = 0.150
 
-BUNDLED_FFMPEG = (
-    r"C:\Users\Narwal\Desktop\projects\remotion\node_modules"
-    r"\@remotion\compositor-win32-x64-msvc\ffmpeg.exe"
-)
+_REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BUNDLED_FFMPEG = os.path.join(
+    _REPO_ROOT, "projects", "remotion", "node_modules", "@remotion",
+    "compositor-win32-x64-msvc", "ffmpeg.exe")
 
 
 # ------------------------------------------------------------------ utils
@@ -85,7 +85,7 @@ def find_ffmpeg(explicit=None):
     here = os.path.dirname(os.path.abspath(__file__))
     candidates.append(BUNDLED_FFMPEG)
     candidates.append(os.path.normpath(os.path.join(
-        here, "..", "..", "projects", "remotion", "node_modules", "@remotion",
+        _REPO_ROOT, "projects", "remotion", "node_modules", "@remotion",
         "compositor-win32-x64-msvc", "ffmpeg.exe")))
     found = shutil.which("ffmpeg")
     if found:

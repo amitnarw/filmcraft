@@ -24,15 +24,15 @@ Record from YouTube Studio → Content → Shorts → Analytics (export or copy 
 | **New viewers % / returning viewers** | Whether the film reaches beyond the core | Audience | Important for topic-neutral expansion. |
 | **Title-changed / thumbnail-changed date** | For interpreting shifts | Manual log | Note any change. |
 
-**Do not record as targets:** raw views target, "70 % stayed", "CTR > X %", comment count. Those are either unavailable, length-dependent or folklore. Use **your own last 5–10 films** as the baseline.
+**Do not record as targets:** raw views target, "70 % stayed", "CTR > X %", comment count. Those are either unavailable, length-dependent or folklore. Use **your own last 5–10 new-standard films** as the baseline.
 
 **One thing Studio does not show:** per-video post-watch survey results, the exact "not interested" rate, or algorithm weights. We infer from proxies.
 
 ---
 
-## 2. Establish the baseline first (Films 001–005)
+## 2. Establish the baseline first (first 5–10 new-standard films)
 
-Do not run "tests" on Films 001–003. Let them be the baseline. For each film record the metrics above and one qualitative note: what was the hook, what was the promise, what did comments say.
+Do not run "tests" on the first three films. Let them be the baseline. For each film record the metrics above and one qualitative note: what was the hook, what was the promise, what did comments say.
 
 After five films, calculate:
 
@@ -54,35 +54,35 @@ The medians become the benchmark. A film is "above baseline" or "below baseline"
 ### Test 1 — Hook style (highest priority)
 **Question:** which opening earns the highest stayed-to-watch for Contact Sheet films?
 **Conditions** (rotate in blocks, not randomly within the same week):
-- **H1 Cold open on action** — the catch/launch/surface event fills frame 0, no text card, first spoken line names the stake.
+- **H1 Cold open on action** — the ordinary thing behaving strangely fills frame 0, no text card, first spoken line names the stake.
 - **H2 Cold open on a question/promise** — striking image + on-screen question/claim in the first second, answered by the film.
 - **H3 Result first, then flashback** — show the outcome, then "Three days earlier…" explanation.
 
-**Hold constant:** series look, score style, 60 s target length, topic type (science/space news if possible), thumbnail formula.
+**Hold constant:** series look, score style, 45–55 s target length, topic type, thumbnail formula.
 **Read:** stayed to watch, average % viewed, AVD of comparable lengths.
 **Decision rule:** if one style is above the channel median stayed-to-watch on at least 3 of 4 films and the other styles are not, adopt it as the default for that story type. If differences are <5 points, no winner; keep variety.
 
 ### Test 2 — Length band
-**Question:** does 45–55 s, 55–70 s or 70–90 s retain better for the same kind of story?
-**Conditions:** L1 45–55 s, L2 55–70 s, L3 70–90 s.
+**Question:** does a 45–55 s film retain better than a 55–60 s film for the same kind of story?
+**Conditions:** L1 45–55 s, L2 55–60 s.
 **Hold constant:** hook style, topic type. **Read:** average % viewed and AVD (not raw AVD across lengths), engaged views, stayed to watch.
 **Watch out:** length is confounded with story complexity. A longer film that needs the time is not "too long"; a short film that rushes the payoff is not "efficient". Use editorial judgment with the numbers.
-**Decision rule:** prefer the band with the best average % viewed and no drop in engaged views; do not chase completion by cutting substance.
+**Decision rule:** keep the default 45–55 s target unless 55–60 s clearly improves average % viewed without dropping engaged views; never chase completion by cutting substance.
 
 ### Test 3 — Title formula (across films)
 **Question:** does a news-peg + explainer title or a number-led explainer title produce more search/channel-page views and better retention?
 **Conditions:**
-- T1 News peg + payoff: `SpaceX caught the whole rocket. This is the Moon base it will build.`
-- T2 News peg + number: `SpaceX caught the whole rocket. NASA's Moon base needs 81 launches.`
-- T3 Searchable/number-led: `NASA's Moon base plan: 81 launches, 30-day stays, a 2028 landing`
+- T1 Clean question/hook + payoff: the ordinary thing behaving strangely, then what it explains.
+- T2 Hook + number: the hook plus the single verified number that matters.
+- T3 Searchable noun + concrete detail: exact object/place name plus the one surprising fact.
 
 **Hold constant:** thumbnail, hook style, length, topic type.
 **Read:** search + channel-page engaged views (not feed, where the title is mostly overlaid), plus stayed-to-watch to ensure the title still matches the hook. Search traffic is low for Shorts, so this test may take many films; treat as secondary.
 **Native option:** run a proper **Title-only A/B** on a 16:9 long-form version, where YouTube splits traffic and picks by watch-time share, not CTR [YT15]. Needs advanced features and thousands of impressions per arm; many tests end "Performed same" or "Inconclusive" [RD11][RD13].
 
 ### Test 4 — Thumbnail concept (tiles only; long-form preferred)
-**Question:** does a tile-first thumbnail (catch action + 2–3 words) beat the film-poster thumbnail ("The Moon Gets a Blueprint") on tiles/search/channel page?
-**Conditions:** A poster, B "CAUGHT", C "81 LAUNCHES".
+**Question:** does a tile-first thumbnail (hero action + 2–4 words) beat a film-poster thumbnail (title art) on tiles/search/channel page?
+**Conditions:** A poster, B tile-first hero concept, C number-led hero concept.
 **Problem:** no native A/B for Shorts [YT15]; tile impressions may be small, and feed views never see the thumbnail [YT32][IN11]. For Shorts, this is at best a **sequential** test with a confound; do not overinterpret.
 **Better path:** put the same packaging question into a 16:9 long-form version and use native **A/B** (thumbnail-only or title+thumbnail) and later **Dynamic Thumbnails** [YT15][YT16]. For the Short, choose the thumbnail from design principles + a small blind test with 3–5 people before launch.
 
@@ -97,8 +97,8 @@ The medians become the benchmark. A film is "above baseline" or "below baseline"
 **What not to test:** hour of day. YouTube says publish time has no known long-term effect [YT42]; studies disagree and show tiny differences [IN22][IN23][IN24]. For news, freshness matters more than the clock [IN33].
 
 ### Test 7 — Description search entities
-**Question:** does adding the exact event entities (Starship Flight 16, Booster 23, Ship 43) to the first paragraph increase search traffic?
-**Method:** Film 001 revised description vs later films following the same template; or a long-form cut with a title/description change. **Read:** search views and search terms in "How viewers find your video". Search is a small share for Shorts, so only a large difference is meaningful.
+**Question:** does adding the exact entities (names, places, models, dates) to the first paragraph increase search traffic?
+**Method:** compare films with and without exact entities in the first paragraph, or use a long-form cut with a title/description change. **Read:** search views and search terms in "How viewers find your video". Search is a small share for Shorts, so only a large difference is meaningful.
 
 ---
 
@@ -119,14 +119,14 @@ The medians become the benchmark. A film is "above baseline" or "below baseline"
 
 | Week | Publish | Research action | Log |
 |---|---|---|---|
-| 1 | Film 001 (launch) | Launch checklist; pin sources; reply to comments. No experiments. | Baseline record; note traffic mix and any comment themes. |
-| 2 | Film 002 | Keep H1 cold-open style; choose topic via Studio Trends / news. | Baseline record; compare stayed-to-watch with Film 001. |
-| 3 | Film 003 | Start deliberately alternating hook styles: H2 for Film 003. | Record metrics; do not change thumbnails after 48 h. |
-| 4 | Film 004 | H3 result-first if story fits. | First informal comparison of H1 vs H2/H3 across films. |
-| 5 | Film 005 | H1 again (control). | Calculate 5-film medians; write a one-page baseline summary. |
-| 6 | Film 006 | First length test: L2 55–70 s (if Films 001–005 were ~60 s, keep 60 s as control and make 006/007 deliberately 45–55 s or 70–85 s). | Compare average % viewed, not raw views. |
-| 7 | Film 007 | Same length condition as Film 006; hold hook/style. | Second data point. |
-| 8 | Film 008 | Review; choose the best-supported hook + length combination for month 3. | Write "what we believe now / what we will test next". |
+| 1 | Film 1 (launch) | Launch checklist; pin sources; reply to comments. No experiments. | Baseline record; note traffic mix and any comment themes. |
+| 2 | Film 2 | Keep H1 cold-open style; choose topic from the lane scorecard. | Baseline record; compare stayed-to-watch with Film 1. |
+| 3 | Film 3 | Start deliberately alternating hook styles: H2 for Film 3. | Record metrics; do not change thumbnails after 48 h. |
+| 4 | Film 4 | H3 result-first if story fits. | First informal comparison of H1 vs H2/H3 across films. |
+| 5 | Film 5 | H1 again (control). | Calculate 5-film medians; write a one-page baseline summary. |
+| 6 | Film 6 | First length test: L2 55–60 s only if the story needs it; otherwise keep 45–55 s control. | Compare average % viewed, not raw views. |
+| 7 | Film 7 | Same length condition as Film 6; hold hook/style. | Second data point. |
+| 8 | Film 8 | Review; choose the best-supported hook + length combination for month 3. | Write "what we believe now / what we will test next". |
 
 **Throughput:** one film per week is enough for learning if each film is treated as a deliberate data point. Two per week is fine if quality holds; do not increase volume at the cost of distinct stories (inauthentic-content risk [YT22]).
 
@@ -138,11 +138,11 @@ Copy this into a table (or a spreadsheet) in this folder when experiments start.
 
 | Field | Example |
 |---|---|
-| Film No. / title | `No. 003 — Starship is home…` |
+| Film No. / title | `No. 005 — Clean film title` |
 | Publish date/time (local + UTC) | `2027-01-05 09:00 UTC` |
 | Event date (if news) | `2027-01-04` |
 | Hours from event to publish | `~20 h` |
-| Topic / category | Space / NASA / Starship |
+| Topic / category | e.g. everyday object / physics / design |
 | Length (s) | `58.4` |
 | Hook condition (H1/H2/H3) | `H2` |
 | Title formula (T1/T2/T3) | `T2` |
@@ -158,7 +158,7 @@ Copy this into a table (or a spreadsheet) in this folder when experiments start.
 | New viewers % | `…` |
 | What we changed vs last film | `Hook style only` |
 | Decision / next test | `Keep H2 for explainer stories; repeat 2×` |
-| Notes | `Comments asked about habitat; consider Film 004` |
+| Notes | `Comments asked about a follow-up topic` |
 
 ---
 

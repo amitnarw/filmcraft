@@ -2,12 +2,12 @@
 """network_guard.py - block non-loopback network calls around offline QA/render code.
 
 Clean-room implementation; ideas only, no code copied:
-  * T7 (research/2026-12-25-tool-review/T7-openmontage.md): OpenMontage's
+  * OpenMontage (tool review):
     tests/conftest.py pattern of monkey-patching socket connect during tests
     so a run cannot silently phone home or spend money.  OpenMontage is
     AGPL-3.0; this module is written from scratch for Filmcraft.
-  * T12 (research/2026-12-25-tool-review/T12-rea-video.md): VLM / model
-    download / paid-service egress is rejected for Film 003, so offline QA
+  * rea-video (tool review): VLM / model
+    download / paid-service egress is rejected for new-film work, so offline QA
     should be able to prove no non-loopback connection was attempted.
 
 Public API (importable):

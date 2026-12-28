@@ -1,6 +1,6 @@
 # Craft teardown: outside code-built 3D games, films and studios (2026-12-27)
 
-**Status:** research recorded in Filmcraft; implementation phase 2 started 2026-12-27 with opt-in review/audio/sound tools and clean-room template modules — see [`implementation/README.md`](implementation/README.md). Film 002 visual adoption, threshold calibration and user verdicts remain open.
+**Status:** research recorded in Filmcraft; implementation integrated into the new-standard workflow (review/audio/sound tools, clean-room template modules, scaffold and preflight) — see [`implementation/README.md`](implementation/README.md). Threshold calibration and owner verdicts remain open.
 **Trigger:** find what the newest public, code-built 3D games, code films and agent studios do better than default AI-shaped video output, and separate real craft from hype.
 **Scope for Filmcraft:** collect the research and benchmark evidence in the studio handbook first, so Filmcraft's current films, templates, QA scripts and skills can be improved against measured evidence rather than guesswork.
 
@@ -8,7 +8,7 @@
 
 ## 1. What this dossier is
 
-This is the canonical Filmcraft record of the 2026-12-27 craft research. It was produced while exploring the What-If factory prototype and has been relocated here as research data only. No What-If factory source code is copied into Filmcraft as an implementation. Original source snapshot: `C:\Users\Narwal\Desktop\projects\remotion` at local commit `b9e6e85` on `feat/visual-methods` (unpushed).
+This is the canonical Filmcraft record of the 2026-12-27 craft research. External prototype source was used as research context only; no source code from it is copied into Filmcraft as an implementation. The benchmark data under `data/` is kept as provenance.
 
 The research asks: what can raise the production quality of hand-coded 3D / Remotion films — review method, motion and feel, camera, post, weather and atmosphere, places, sound and audio mastering — and what should be rejected?
 
@@ -36,7 +36,6 @@ Nothing here was frame-watched, played or listened to by us as part of the resea
 | `data/baseline-p0/` | Baseline benchmark run artifacts: `metrics.json`, `report.md`, `provenance.md`, `contact-sheet.png`, stills, spec and draft `run/video.mp4` |
 | `data/p7/` | P7 re-run artifacts: `report.md`, candidate/control metrics and stills, contact sheets, packets, blind A/B sheet, determinism JSON, concurrency runs, videos, env probe |
 | `source-notes/` | Craft-relevant factory documentation captured at the same snapshot: 24 animation cookbook, 26 cinematic, 27 sound, 11 world reactions, 18 world weather, 06 world engine. Context only; they include earlier unrelated content |
-| `provenance/status-craft.md` | Status log from the prototype session, copied as provenance |
 | `data/MANIFEST.md` | File count, size and SHA-256 manifest for the copied benchmark data |
 
 **Blind key rule:** `data/p7/blind/ab-key.json` is copied verbatim but **has not been opened or interpreted**. The blind A/B verdict is still pending; the user is judge #1.
@@ -70,7 +69,7 @@ The full detail is in `01-teardown.md`; the actionable synthesis is in `03-ruleb
 - **Audio onsets vacuous (0/0 checks):** the fixture had no `at` offsets or cut whooshes; P2 rotation and hit-over-bed cannot be isolated from seed shift.
 - **P2 sound picks/master not listened to:** measured only; human ear still required.
 - **P4 rule attribution not decomposed:** camera/caption/transition/look changed together; CA fringe and pure helper paths were not individually measured.
-- **Implementation in Filmcraft is opt-in and in progress (started 2026-12-27).** Review/audio/sound scripts and four clean-room template modules are recorded in [`implementation/README.md`](implementation/README.md); existing film projects, dirty docs/skills and the prototype remain untouched. This research record itself did not change any pipeline file.
+- **Implementation in Filmcraft is integrated into the new-standard workflow.** Review/audio/sound scripts, four clean-room template modules, scaffold and preflight are recorded in [`implementation/README.md`](implementation/README.md).
 
 ---
 
@@ -78,9 +77,9 @@ The full detail is in `01-teardown.md`; the actionable synthesis is in `03-ruleb
 
 Review this dossier, then decide which candidate rules apply to what Filmcraft currently uses (current films, Three.js/Remotion templates, Python QA/finish/audio scripts, skills and docs). Implement one improvement at a time against a before/after check on current Filmcraft work; keep evidence and user gates intact. Do not treat the prototype implementation or these starting constants as already adopted.
 
-### Implementation status (2026-12-27, phase 2 started)
+### Implementation status
 
-- Tooling: `scripts/craft_review.py`, `scripts/audio_master.py` (+ opt-in `scripts/finish.py --audio-master`), `scripts/sound_craft.py`.
-- Templates: `templates/threejs/feel.ts`, `motionPost.ts`, `weather.ts`, `placeDressing.ts` (clean-room, opt-in, strict tsc + self-tests).
-- Index/usage doc: [`docs/21-craft-rules.md`](../../docs/21-craft-rules.md); module notes: [`templates/threejs/README-craft-modules.md`](../../templates/threejs/README-craft-modules.md).
-- Film 002 read-only before/after evidence and all open gates: [`implementation/README.md`](implementation/README.md). Visual template adoption into film projects, threshold calibration and user verdicts are not done.
+- Tooling: `scripts/craft_review.py`, mandatory audio master gate in `scripts/finish.py` via `scripts/audio_master.py`, `scripts/sound_craft.py`, `scripts/validate_film.py --project`.
+- Templates: `templates/threejs/feel.ts`, `motionPost.ts`, `weather.ts`, `placeDressing.ts` (clean-room, strict tsc + self-tests) plus `frameClock.ts`.
+- Index/usage docs: [`docs/21-craft-rules.md`](../../docs/21-craft-rules.md), [`docs/22-review-ui-phase1.md`](../../docs/22-review-ui-phase1.md); module notes: [`templates/threejs/README.md`](../../templates/threejs/README.md).
+- Verification and open gates: [`implementation/README.md`](implementation/README.md). Threshold calibration and owner verdicts on a finished film remain open.

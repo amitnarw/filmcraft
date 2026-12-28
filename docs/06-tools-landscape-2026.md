@@ -27,7 +27,7 @@ Own skills live in `skills/` and are validated with `scripts/validate_skill.py`.
 
 ## Current research record
 
-- [`research/2026-12-26-film004-shortform/`](../research/2026-12-26-film004-shortform/README.md) — new-film format and audience research
+- [`research/2026-12-26-shortform-explainer/`](../research/2026-12-26-shortform-explainer/README.md) — new-film format and audience research
 - [`research/2026-12-26-search-geo-aeo/`](../research/2026-12-26-search-geo-aeo/README.md) — search/AI-answer discovery notes
 - [`research/2026-12-27-craft-teardown/`](../research/2026-12-27-craft-teardown/README.md) — craft rules and benchmark evidence
 - [`research/2026-12-27-review-ui-and-quality-workflow/`](../research/2026-12-27-review-ui-and-quality-workflow/README.md) — review-UI options and Phase 1 design

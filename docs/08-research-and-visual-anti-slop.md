@@ -61,4 +61,4 @@ Any FAIL in these stops the film: unverified claim, placeholder asset/voice, mis
 
 - `docs/18-new-film-playbook.md`, `docs/19-scene-by-scene-review.md`, `docs/20-music-selection-and-review.md`, `docs/21-craft-rules.md`
 - `skills/research-fact-ledger`, `skills/ordinary-mystery-short`, `skills/anti-slop-audit`, `skills/script-anti-slop`
-- `research/2026-12-26-film004-shortform/` and `research/2026-12-27-craft-teardown/`
+- `research/2026-12-26-shortform-explainer/` and `research/2026-12-27-craft-teardown/`

@@ -4,7 +4,7 @@
 
 **Companion docs:** [`19-scene-by-scene-review.md`](19-scene-by-scene-review.md), [`20-music-selection-and-review.md`](20-music-selection-and-review.md), [`21-craft-rules.md`](21-craft-rules.md), [`22-review-ui-phase1.md`](22-review-ui-phase1.md).
 
-**Research record:** [`research/2026-12-26-film004-shortform/`](../research/2026-12-26-film004-shortform/README.md) and [`research/2026-12-27-craft-teardown/`](../research/2026-12-27-craft-teardown/README.md).
+**Research record:** [`research/2026-12-26-shortform-explainer/`](../research/2026-12-26-shortform-explainer/README.md) and [`research/2026-12-27-craft-teardown/`](../research/2026-12-27-craft-teardown/README.md).
 
 ---
 

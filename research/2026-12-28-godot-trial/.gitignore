@@ -1,0 +1,3 @@
+# Regenerable Godot Movie Maker frame dumps (see README for commands).
+out/**/frame*.png
+out/**/frame*.wav

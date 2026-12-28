@@ -11,5 +11,10 @@ tools/
 # Render outputs
 out/
 .remotion/
+**/review/check/
+**/review/render-cache/
+.cache/
 __pycache__/
 *.pyc
+
+examples/

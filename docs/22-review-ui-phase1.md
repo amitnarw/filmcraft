@@ -102,7 +102,7 @@ Validation rules enforced by the server:
 - unique caption/label ids per scene; captions fit inside local scene frames and use a declared size token; labels use allowed anchor/side values and 0..1 coordinates/opacity.
 - look token is declared, gains/ranges in bounds, music source out > in, master target −24..−8 LUFS.
 
-`render.dirty_note` is excluded from the chunk hash so notes alone do not trigger a re-render.
+`render.dirty_note` is excluded from the chunk hash so notes alone do not trigger a re-render. When `review/render-config.json` declares `cache_inputs`, those files' hashes are included too (see §6), so a shader/source/asset edit forces a fresh render even when the scene config is unchanged.
 
 ## 5. Warnings (non-blocking)
 
@@ -118,7 +118,7 @@ The panel flags, without blocking save:
 
 ## 6. Render chunks and cache
 
-Per-scene chunk hash = SHA-256 of canonical JSON `{scene (minus render.dirty_note), fps, width, height, look_tokens}`.
+Per-scene chunk hash = SHA-256 of canonical JSON `{scene (minus render.dirty_note), fps, width, height, look_tokens}` plus, when `render-config.json` declares `cache_inputs`, `render_inputs` = SHA-256 of the sorted `[{path, sha256}]` list for those files. Projects without `cache_inputs` keep their existing hashes/cache entries.
 
 - Cache manifest: `review/render-cache/manifest.json`, keyed by hash.
 - Renderer command placeholders: `{scene}`/`{chunk_key}`, `{scene_id}`, `{slug}`, `{out}`, `{config}`, `{project}`, `{scene_json}`, `{hash}`, `{repo}`.
@@ -130,6 +130,7 @@ Per-scene chunk hash = SHA-256 of canonical JSON `{scene (minus render.dirty_not
 {
   "render_command": ["node", "{repo}/path/to/render-scene.cjs", "--scene-file", "{scene_json}", "--out", "{out}"],
   "qa_command": ["python", "{repo}/scripts/validate_film.py", "--brief", "{brief}", "--ledger", "{ledger}", "--project", "{project}", "--json"],
+  "cache_inputs": ["{project}/src", "{project}/cues.json"],
   "timeout_ms": 300000
 }
 ```
@@ -137,7 +138,8 @@ Per-scene chunk hash = SHA-256 of canonical JSON `{scene (minus render.dirty_not
 - The command runs with the project directory as cwd, the shell disabled, and a timeout (default 300 s). Exit 0 must produce a non-empty `{out}` file or the chunk is reported as an error.
 - With no command configured the server still lists pending hashes (no fake renders), and the UI shows the `no renderer` badge.
 - Unchanged chunks (including chunks from earlier versions after revert) are cache hits. Old cache files are kept until pruned manually.
-- Example: `templates/review-ui/render-config.example.json` (illustrative only; write the real renderer for the project's composition).
+- `cache_inputs` entries are files or directories (hashed recursively, sorted; `node_modules`, `.git`, `render-cache`, `versions`, `out` skipped). Paths are project-relative or prefixed `{project}/` / `{repo}/`; paths escaping their root are refused. If a declared input cannot be read, render refuses with the listed paths instead of silently serving a stale chunk; manifest entries and the audit log record `inputs_hash` + the hashed file list.
+- Example: `templates/review-ui/render-config.example.json` wires the real renderer (`scripts/render-scene.cjs` → Remotion CLI in `projects/remotion`) for the shipped runnable example `examples/the-last-match/` (replace `--entry`/`--composition` for a real project). Verify previews yourself with the one-command loop: `python scripts/check_scene.py --project <project>`.
 
 ## 7. QA refresh
 

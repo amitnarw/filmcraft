@@ -54,6 +54,7 @@ Use `node review-ui/server.cjs --help` for the Review-UI options. It is local-on
 | `templates/threejs/` | Clean-room deterministic Three.js/Remotion craft modules |
 | `templates/review-ui/` | Structured Review-UI scene-config template |
 | `presets/look-new-standard.json` | Default new-film finishing preset |
+| `examples/the-last-match/` | Runnable 10 s example shot (brief, cues, references) + `scripts/check_scene.py` one-command check loop; start agents at `AGENTS.md` |
 | `skills/` | Agent skills for research, scripting, direction, sound, finishing and UI QA |
 | `research/` | Current research records; old dossiers are not kept |
 | `projects/remotion/` | Remotion toolchain (packages and config; old film content removed) |

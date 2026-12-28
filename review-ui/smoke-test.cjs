@@ -86,8 +86,12 @@ async function main() {
         "{out}", "{hash}",
       ],
       timeout_ms: 30000,
+      cache_inputs: ["{project}/src"],
     };
     await fsp.writeFile(path.join(project, "review", "render-config.json"), JSON.stringify(renderCfg, null, 2) + "\n", "utf8");
+    // shader-only cache fixture: editing this file must invalidate the chunk hash
+    await fsp.mkdir(path.join(project, "src"), { recursive: true });
+    await fsp.writeFile(path.join(project, "src", "flame.glsl"), "void main() { /* shader v1 */ }\n", "utf8");
 
     // sample media + traversal fixtures
     await fsp.mkdir(path.join(project, "review"), { recursive: true });
@@ -196,6 +200,23 @@ async function main() {
     r = await post(base, "/api/render", {});
     assert(r.data.ok && r.data.cached === 1 && r.data.rendered === 0, "reverted chunk reuses cache");
     step("revert to v0001 + old chunk served from cache");
+
+    // cache_inputs: unchanged scene hits cache; shader-only edit forces fresh render
+    r = await getJson(base, "/api/state");
+    assert(r.data.cache_inputs && r.data.cache_inputs.files >= 1 && r.data.cache_inputs.hash, "state reports cache_inputs hash: " + JSON.stringify(r.data.cache_inputs));
+    const cfgNow = r.data.config;
+    const hashBefore = (await post(base, "/api/validate", { config: cfgNow })).data.hashes["01"];
+    r = await post(base, "/api/render", {});
+    assert(r.data.ok && r.data.cached === 1 && r.data.rendered === 0, "unchanged scene+inputs cache hit: " + JSON.stringify(r.data));
+    await fsp.writeFile(path.join(project, "src", "flame.glsl"), "void main() { /* shader v2 — edited, config untouched */ }\n", "utf8");
+    const hashAfter = (await post(base, "/api/validate", { config: cfgNow })).data.hashes["01"];
+    assert(hashAfter && hashBefore && hashAfter !== hashBefore, "shader-only edit changes chunk hash");
+    r = await post(base, "/api/render", {});
+    assert(r.data.ok && r.data.rendered === 1 && r.data.cached === 0, "shader-only edit forced fresh render: " + JSON.stringify(r.data));
+    assert(r.data.cache_inputs && r.data.cache_inputs.hash, "render payload reports cache_inputs hash");
+    r = await post(base, "/api/render", {});
+    assert(r.data.ok && r.data.cached === 1 && r.data.rendered === 0, "edited inputs cache hit again");
+    step("cache_inputs: unchanged hits cache, shader-only edit re-renders");
 
     // QA refresh
     r = await post(base, "/api/qa/refresh", {});

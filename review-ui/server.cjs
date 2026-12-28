@@ -59,6 +59,8 @@ Options:
   --render-cmd "<cmd>" Render command template (overrides review/render-config.json).
                        Placeholders: {scene} {scene_id} {slug} {chunk_key} {out}
                        {config} {project} {scene_json} {hash}
+                       render-config.json may also declare cache_inputs (source/
+                       shader/asset files hashed into every chunk key).
   --python <exe>       Python executable for QA refresh (default: env PYTHON or python)
   --help, -h           Show this help
 
@@ -188,7 +190,7 @@ const ANCHORS = new Set(["left", "center", "right"]);
 const SIDES = new Set(["top", "bottom", "left", "right"]);
 const CLAIM_RE = /(\d|%|\$|\u20ac|\u00a3|\b(percent|million|billion|trillion|degrees?|celsius|fahrenheit|watts?|volts?|amps?|hertz|hz|kg|km|mph|lbs?|pounds?|dollars?|metres?|meters?|miles?|seconds?|minutes?|hours?|years?|largest|smallest|fastest|oldest|newest|only|never|always|every|all)\b)/i;
 
-function chunkHash(scene, globals) {
+function chunkHash(scene, globals, inputsHash = "") {
   const copy = JSON.parse(JSON.stringify(scene));
   if (copy.render && typeof copy.render === "object") delete copy.render.dirty_note;
   const payload = {
@@ -198,7 +200,88 @@ function chunkHash(scene, globals) {
       look_tokens: globals.look_tokens,
     },
   };
+  // render_inputs is present only when render-config.json declares
+  // cache_inputs, so projects without it keep their existing chunk hashes.
+  if (inputsHash) payload.render_inputs = inputsHash;
   return sha256(stableStringify(payload));
+}
+
+function normalizeCacheInputs(value) {
+  if (value == null) return [];
+  if (!Array.isArray(value) || !value.every((x) => typeof x === "string" && x.trim())) {
+    throw new Error("cache_inputs must be an array of non-empty strings");
+  }
+  return value.slice();
+}
+
+const CACHE_SKIP_DIRS = new Set(["node_modules", ".git", "render-cache", "versions", "out", ".remotion", "__pycache__"]);
+
+async function hashFileSha256(file) {
+  const h = crypto.createHash("sha256");
+  for await (const chunk of fs.createReadStream(file)) h.update(chunk);
+  return h.digest("hex");
+}
+
+/**
+ * Hash the render inputs declared in render-config.json `cache_inputs`
+ * (files or directories; {project}/, {repo}/ or project-relative paths).
+ * Returns { hash, entries: [{path, sha256}], errors: [strings] }.
+ * `hash` is "" when no cache_inputs are declared (legacy behaviour).
+ */
+async function computeRenderInputs(ctx, cacheInputs) {
+  if (!cacheInputs || !cacheInputs.length) return { hash: "", entries: [], errors: [] };
+  const entries = [];
+  const errors = [];
+  const seen = new Set();
+  async function collect(abs, labelRoot, labelPrefix) {
+    let stat;
+    try { stat = await fsp.stat(abs); }
+    catch { errors.push(`cache_inputs entry not found: ${abs}`); return; }
+    if (stat.isFile()) {
+      if (!withinDir(labelRoot, abs)) { errors.push(`cache_inputs path escapes its root: ${abs}`); return; }
+      const label = labelPrefix + path.relative(labelRoot, abs).split(path.sep).join("/");
+      if (seen.has(label)) return;
+      seen.add(label);
+      entries.push({ abs, label });
+      return;
+    }
+    if (!stat.isDirectory()) return;
+    let names;
+    try { names = (await fsp.readdir(abs, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name)); }
+    catch (e) { errors.push(`cache_inputs unreadable directory ${abs}: ${e.message}`); return; }
+    for (const ent of names) {
+      if (ent.isDirectory()) {
+        if (CACHE_SKIP_DIRS.has(ent.name)) continue;
+        await collect(path.join(abs, ent.name), labelRoot, labelPrefix);
+      } else if (ent.isFile()) {
+        await collect(path.join(abs, ent.name), labelRoot, labelPrefix);
+      }
+    }
+  }
+  for (const rawEntry of cacheInputs) {
+    let base = ctx.project;
+    let prefix = "";
+    let rest = rawEntry;
+    if (rawEntry.startsWith("{project}/")) { base = ctx.project; rest = rawEntry.slice("{project}/".length); }
+    else if (rawEntry.startsWith("{repo}/")) { base = REPO_ROOT; prefix = "repo:"; rest = rawEntry.slice("{repo}/".length); }
+    else if (/\{[a-z_]+\}/.test(rawEntry)) { errors.push(`cache_inputs entry uses an unsupported placeholder: ${rawEntry} (supported: {project}/, {repo}/)`); continue; }
+    const abs = path.resolve(base, rest);
+    if (!withinDir(base, abs)) { errors.push(`cache_inputs entry escapes its root: ${rawEntry}`); continue; }
+    await collect(abs, base, prefix);
+  }
+  entries.sort((a, b) => a.label.localeCompare(b.label));
+  const hashed = [];
+  for (const e of entries) {
+    try { hashed.push({ path: e.label, sha256: await hashFileSha256(e.abs) }); }
+    catch (err) { errors.push(`cache_inputs unreadable file ${e.abs}: ${err.message}`); }
+  }
+  const hash = hashed.length ? sha256(stableStringify({ cache_inputs: hashed })) : "";
+  return { hash, entries: hashed, errors };
+}
+
+async function inputsHashFor(ctx, renderCfg) {
+  const inputs = await computeRenderInputs(ctx, renderCfg && renderCfg.cacheInputs);
+  return inputs;
 }
 
 function sceneTexts(scene) {
@@ -212,7 +295,7 @@ function sceneTexts(scene) {
   return out;
 }
 
-function validateConfig(config, oldConfig) {
+function validateConfig(config, oldConfig, inputsHash = "") {
   const errors = [];
   const warnings = [];
   const err = (m) => errors.push(m);
@@ -411,7 +494,7 @@ function validateConfig(config, oldConfig) {
   for (const scene of config.scenes) {
     if (!isObject(scene) || !isNonEmptyString(scene.id)) continue;
     const key = isObject(scene.render) && isNonEmptyString(scene.render.chunk_key) ? scene.render.chunk_key : scene.slug || scene.id;
-    hashes[scene.id] = chunkHash(scene, globals);
+    hashes[scene.id] = chunkHash(scene, globals, inputsHash);
     const old = oldScenes.get(scene.id);
     if (!old) {
       changedScenes.push({ scene_id: scene.id, chunk_key: key, changes: ["new scene"] });
@@ -590,7 +673,8 @@ async function loadRenderConfig(ctx, cliRenderCmd) {
     }
     timeout = cfg.timeout_ms;
   }
-  return { renderCommand, qaCommand, timeoutMs: timeout };
+  const cacheInputs = normalizeCacheInputs(cfg.cache_inputs);
+  return { renderCommand, qaCommand, timeoutMs: timeout, cacheInputs };
 }
 
 async function listMedia(ctx) {
@@ -741,7 +825,9 @@ async function handleState(ctx, renderCfg) {
   try { config = await readJsonSafe(ctx.configPath); }
   catch (e) { loadError = `could not parse review/scene-config.json: ${e.message}`; }
   const oldForValidation = null;
-  const validation = config ? validateConfig(config, oldForValidation) : { valid: false, errors: [loadError || "review/scene-config.json not found"], warnings: [], changed_scenes: [], hashes: {} };
+  const inputs = await inputsHashFor(ctx, renderCfg);
+  const validation = config ? validateConfig(config, oldForValidation, inputs.hash) : { valid: false, errors: [loadError || "review/scene-config.json not found"], warnings: [], changed_scenes: [], hashes: {} };
+  for (const e of inputs.errors) validation.warnings.push(e);
   const versions = await listVersions(ctx);
   const manifest = await readManifest(ctx);
   const qa = await readJsonSafe(ctx.qaReportPath);
@@ -760,7 +846,7 @@ async function handleState(ctx, renderCfg) {
     const globals = { fps: config.fps, width: config.width, height: config.height, look_tokens: config.look_tokens };
     for (const scene of config.scenes) {
       if (!isObject(scene) || !isNonEmptyString(scene.id)) continue;
-      const hash = chunkHash(scene, globals);
+      const hash = chunkHash(scene, globals, inputs.hash);
       const hit = manifest.entries && manifest.entries[hash];
       const key = isObject(scene.render) ? scene.render.chunk_key : scene.id;
       let cached = false;
@@ -771,7 +857,7 @@ async function handleState(ctx, renderCfg) {
           try { await fsp.access(outPath); cached = true; output = hit.output; } catch { /* missing file */ }
         }
       }
-      cacheSummary[key] = { scene_id: scene.id, chunk_key: key, hash, cached, output };
+      cacheSummary[key] = { scene_id: scene.id, chunk_key: key, hash, cached, output, inputs_hash: inputs.hash || null };
     }
   }
   return {
@@ -782,6 +868,7 @@ async function handleState(ctx, renderCfg) {
     validation,
     versions,
     cache: cacheSummary,
+    cache_inputs: { files: inputs.entries.length, hash: inputs.hash || null, errors: inputs.errors },
     renderer: { configured: renderer.configured, command: renderer.command, source: renderer.source },
     media,
     qa,
@@ -796,18 +883,22 @@ async function handleState(ctx, renderCfg) {
   };
 }
 
-async function handleValidate(ctx, body) {
+async function handleValidate(ctx, body, renderCfg) {
   const oldConfig = await readJsonSafe(ctx.configPath).catch(() => null);
   const config = body.config;
-  const result = validateConfig(config, oldConfig);
+  const inputs = await inputsHashFor(ctx, renderCfg);
+  const result = validateConfig(config, oldConfig, inputs.hash);
+  for (const e of inputs.errors) result.warnings.push(e);
   return { ok: true, ...result };
 }
 
-async function handleSave(ctx, body) {
+async function handleSave(ctx, body, renderCfg) {
   const config = body.config;
   const note = typeof body.note === "string" ? body.note.trim() : "";
   const oldConfig = await readJsonSafe(ctx.configPath).catch(() => null);
-  const result = validateConfig(config, oldConfig);
+  const inputs = await inputsHashFor(ctx, renderCfg);
+  const result = validateConfig(config, oldConfig, inputs.hash);
+  for (const e of inputs.errors) result.warnings.push(e);
   if (!result.valid) {
     return { status: 422, payload: { ok: false, error: "configuration has validation errors", errors: result.errors, warnings: result.warnings } };
   }
@@ -833,7 +924,7 @@ async function handleSave(ctx, body) {
   };
 }
 
-async function handleRevert(ctx, body) {
+async function handleRevert(ctx, body, renderCfg) {
   const version = typeof body.version === "string" ? body.version.trim() : "";
   if (!/^v\d{4,}$/.test(version)) {
     return { status: 400, payload: { ok: false, error: "version must look like v0001" } };
@@ -844,7 +935,8 @@ async function handleRevert(ctx, body) {
   catch (e) { return { status: 422, payload: { ok: false, error: `snapshot is not valid JSON: ${e.message}` } }; }
   if (!snapshot) return { status: 404, payload: { ok: false, error: `version not found: ${version}` } };
   const current = await readJsonSafe(ctx.configPath).catch(() => null);
-  const result = validateConfig(snapshot, current || null);
+  const inputs = await inputsHashFor(ctx, renderCfg);
+  const result = validateConfig(snapshot, current || null, inputs.hash);
   if (!result.valid) {
     return { status: 422, payload: { ok: false, error: "snapshot fails current validation", errors: result.errors } };
   }
@@ -863,7 +955,11 @@ async function handleRevert(ctx, body) {
 async function handleRender(ctx, renderCfg) {
   const config = await readJsonSafe(ctx.configPath);
   if (!config) return { status: 404, payload: { ok: false, error: "review/scene-config.json not found; save a config first" } };
-  const validation = validateConfig(config, null);
+  const inputs = await inputsHashFor(ctx, renderCfg);
+  if (inputs.errors.length) {
+    return { status: 422, payload: { ok: false, error: "render-config cache_inputs could not be hashed; fix the listed paths before rendering", errors: inputs.errors } };
+  }
+  const validation = validateConfig(config, null, inputs.hash);
   if (!validation.valid) {
     return { status: 422, payload: { ok: false, error: "current scene-config.json is invalid", errors: validation.errors } };
   }
@@ -880,7 +976,7 @@ async function handleRender(ctx, renderCfg) {
 
   for (const scene of config.scenes) {
     const key = scene.render.chunk_key;
-    const hash = chunkHash(scene, globals);
+    const hash = chunkHash(scene, globals, inputs.hash);
     const existing = manifest.entries[hash];
     let hit = null;
     if (existing && existing.output) {
@@ -933,6 +1029,7 @@ async function handleRender(ctx, renderCfg) {
           chunk_key: key, scene_id: scene.id, slug: scene.slug, hash,
           output: outFile, created_at: isoNow(),
           command: renderCommand, duration_ms: durationMs,
+          inputs_hash: inputs.hash || null, inputs: inputs.entries,
         };
         manifest.entries[hash] = entry;
         await writeFileAtomic(ctx.manifestPath, JSON.stringify(manifest, null, 2) + "\n");
@@ -950,6 +1047,7 @@ async function handleRender(ctx, renderCfg) {
   await writeFileAtomic(ctx.manifestPath, JSON.stringify(manifest, null, 2) + "\n");
   const audit = await appendAudit(ctx, "render", {
     renderer_configured: Boolean(renderCommand),
+    inputs_hash: inputs.hash || null, inputs_files: inputs.entries.length,
     rendered, cached, errors,
     results: results.map((r) => ({ scene_id: r.scene_id, chunk_key: r.chunk_key, hash: r.hash, status: r.status })),
   });
@@ -958,6 +1056,7 @@ async function handleRender(ctx, renderCfg) {
     payload: {
       ok: errors.length === 0,
       renderer_configured: Boolean(renderCommand),
+      cache_inputs: { files: inputs.entries.length, hash: inputs.hash || null },
       rendered, cached, pending: results.filter((r) => r.status === "pending").length,
       results, errors, audit,
     },
@@ -1135,7 +1234,7 @@ async function handleStatic(req, res, pathname) {
 /* --------------------------------------------------------------- server */
 
 function createServer(ctx) {
-  const renderCfg = { renderCommand: null, configRenderCommand: null, qaCommand: null, timeoutMs: 300000, python: ctx.python };
+  const renderCfg = { renderCommand: null, configRenderCommand: null, qaCommand: null, timeoutMs: 300000, cacheInputs: [], python: ctx.python };
   let renderCfgError = null;
 
   async function loadAllRenderConfig() {
@@ -1158,6 +1257,7 @@ function createServer(ctx) {
       renderCfg.renderCommand = cliCmd;
       renderCfg.configRenderCommand = cfgCmd;
       renderCfg.qaCommand = qaCmd;
+      renderCfg.cacheInputs = normalizeCacheInputs(raw.cache_inputs);
       renderCfg.timeoutMs = timeout;
       renderCfg.python = ctx.python || process.env.PYTHON || "python";
       if (!renderCfgError) renderCfgError = null;
@@ -1213,16 +1313,19 @@ function createServer(ctx) {
         catch (e) { sendError(res, e.status || 400, e.message); return; }
 
         if (pathname === "/api/validate") {
-          sendJson(res, 200, await handleValidate(ctx, body));
+          await loadAllRenderConfig();
+          sendJson(res, 200, await handleValidate(ctx, body, renderCfg));
           return;
         }
         if (pathname === "/api/save") {
-          const out = await handleSave(ctx, body);
+          await loadAllRenderConfig();
+          const out = await handleSave(ctx, body, renderCfg);
           sendJson(res, out.status, out.payload);
           return;
         }
         if (pathname === "/api/revert") {
-          const out = await handleRevert(ctx, body);
+          await loadAllRenderConfig();
+          const out = await handleRevert(ctx, body, renderCfg);
           sendJson(res, out.status, out.payload);
           return;
         }
@@ -1303,4 +1406,4 @@ if (require.main === module) {
   main().catch((e) => { console.error(`Fatal: ${e && e.stack || e}`); process.exit(1); });
 }
 
-module.exports = { validateConfig, chunkHash, stableStringify, splitCommandString, createServer, makeProject, nextVersionName };
+module.exports = { validateConfig, chunkHash, stableStringify, splitCommandString, createServer, makeProject, nextVersionName, computeRenderInputs, normalizeCacheInputs };

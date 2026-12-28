@@ -1,12 +1,16 @@
 {
-  "_note": "Illustrative render-config for Review-UI Phase 1. Copy to <project>/review/render-config.json and replace the render_command with the project's real renderer. Placeholders are substituted per argument; the command runs with the project directory as cwd and the shell disabled. Exit 0 must write a non-empty {out} file.",
+  "_note": "Render config for Review-UI. Copy to <project>/review/render-config.json. render_command runs scripts/render-scene.cjs (the real Filmcraft renderer: Remotion CLI in projects/remotion) — replace --entry/--composition with your project's entry file and composition id. Placeholders are substituted per argument; the command runs with the project directory as cwd and the shell disabled. Exit 0 must write a non-empty {out} file. cache_inputs lists the source/shader/asset files hashed into every chunk key: editing any of them forces a fresh render even when scene-config.json is unchanged; directories are hashed recursively (node_modules/render-cache/out skipped). Relative entries are project-relative; {project}/ and {repo}/ prefixes are supported. Leave cache_inputs out to hash scene settings only (legacy behaviour).",
   "render_command": [
     "node",
     "{repo}/scripts/render-scene.cjs",
     "--scene-file",
     "{scene_json}",
     "--out",
-    "{out}"
+    "{out}",
+    "--entry",
+    "{repo}/examples/the-last-match/src/index.ts",
+    "--composition",
+    "TheLastMatch"
   ],
   "qa_command": [
     "python",
@@ -19,5 +23,9 @@
     "{project}",
     "--json"
   ],
-  "timeout_ms": 300000
+  "cache_inputs": [
+    "{project}/src",
+    "{project}/cues.json"
+  ],
+  "timeout_ms": 600000
 }

@@ -1,0 +1,323 @@
+﻿{
+    "generated":  "2026-12-30",
+    "project":  "projects/washing-machine-escape",
+    "purpose":  "Character/garment asset scout staging manifest (Film 001 v5 rebuild)",
+    "policy":  "Free human-made CC0/CC-BY assets only; no paid, no login-gated, no AI-generated; no edits to src/film or review-log/status.",
+    "rejected_not_downloaded":  [
+                                    {
+                                        "name":  "Mixamo / Adobe",
+                                        "reason":  "account-gated download and Adobe terms"
+                                    },
+                                    {
+                                        "name":  "Renderpeople free",
+                                        "reason":  "non-commercial licence"
+                                    },
+                                    {
+                                        "name":  "Sketchfab CC0 characters",
+                                        "reason":  "login-gated download; per-model licence"
+                                    },
+                                    {
+                                        "name":  "Grab3D, Mint.gg, 3dassets.dev, Innerscene, PolyYai \u0027Everyday People\u0027, Mixos, Cinevva",
+                                        "reason":  "auto-generated web catalogue / unverified provenance or AI-generated; rejected by scout rules"
+                                    },
+                                    {
+                                        "name":  "Quaternius, Kenney, KayKit, Polyfork",
+                                        "reason":  "low-poly/toy style, not film-grade contemporary adult"
+                                    },
+                                    {
+                                        "name":  "Poly Haven characters",
+                                        "reason":  "none exist in 522-model API listing (verified 2026-12-30); textures/models usable for set only"
+                                    },
+                                    {
+                                        "name":  "Blender Studio Vincent v2, Critter Evolved, One, Spring/Autumn/Alpha, Rex/Jay/Phileas/Lunte/Ellie/Victoria/Phil",
+                                        "reason":  "Vincent login-gated; others stylized cartoon/non-contemporary; Sprite Fright/Settlers stylized elders/children"
+                                    },
+                                    {
+                                        "name":  "founden-bot/free-rigged-game-characters Orc Cook",
+                                        "reason":  "CC0 rigged GLB but fantasy orc, 8.6k tris, not contemporary human"
+                                    },
+                                    {
+                                        "name":  "AmbientCG / Poly Haven fabrics",
+                                        "reason":  "textures only, not garment meshes; left to room/material scout (Poly Haven 44 fabric textures listed in report)"
+                                    }
+                                ],
+    "garment_status":  "No suitable free CC0/CC-BY flat-pattern garment mesh or sim-ready garment rest-shape pack was downloaded/verified within this scout window. Garments are NOT staged; recommend pattern-based sim topology (see report).",
+    "assets":  [
+                   {
+                       "slug":  "blender-human-base-meshes",
+                       "title":  "Human Base Meshes v1.4.1",
+                       "file":  "blender-human-base-meshes/human-base-meshes-bundle-v1.4.1.zip",
+                       "bytes":  50643039,
+                       "sha256":  "811f43accbb31a88266d932f8f5563b2d13586fca0ba2693aad1f5fe582b3515",
+                       "source_url":  "https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip",
+                       "source_page":  "https://www.blender.org/download/demo-files/#assets",
+                       "creator":  "Blender Studio and community contributions",
+                       "licence":  "CC0-1.0",
+                       "commercial_use":  true,
+                       "credit_line":  null,
+                       "verified_notes":  "Sculpt base meshes only; no armature/rig, no clothes, no textures. 47 MB blend. Inspected in Blender 4.5.9."
+                   },
+                   {
+                       "slug":  "blender-human-base-meshes",
+                       "title":  "Human Base Meshes v1.4.1",
+                       "file":  "blender-human-base-meshes/human-base-meshes-bundle-v1.4.1/human_base_meshes_bundle.blend",
+                       "bytes":  49420489,
+                       "sha256":  "3c121505651140ceb4d69fd1d8923f7788ffadd81672f5be14845a5f2c75c137",
+                       "source_url":  "https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip",
+                       "source_page":  "https://www.blender.org/download/demo-files/#assets",
+                       "creator":  "Blender Studio and community contributions",
+                       "licence":  "CC0-1.0",
+                       "commercial_use":  true,
+                       "credit_line":  null,
+                       "verified_notes":  "Sculpt base meshes only; no armature/rig, no clothes, no textures. 47 MB blend. Inspected in Blender 4.5.9."
+                   },
+                   {
+                       "slug":  "blender-rain-v3",
+                       "title":  "Rain v3 (rig, CloudRig)",
+                       "file":  "blender-rain-v3/rain-v3.zip",
+                       "bytes":  67579177,
+                       "sha256":  "80217f163f6392dc829233d63c2cfb5e1376775bc34101ad14f39631fea70d24",
+                       "source_url":  "https://studio.blender.org/download-source/files/ee/a7/eea73e55dba1cea31c09848df6a794b2-4.zip",
+                       "source_page":  "https://studio.blender.org/characters/rain/v3/",
+                       "creator":  "Blender Studio (Demeter Dzadik)",
+                       "licence":  "CC-BY-4.0",
+                       "commercial_use":  true,
+                       "credit_line":  "Rain Rig (CC-BY) Blender Foundation | studio.blender.org",
+                       "verified_notes":  "Stylized cartoon young woman (Charge), film-grade rig; Blender 4.1; 2166 bones (CloudRig); opened \u0026 rendered in Blender 4.5.9 with scripts disabled. Not photoreal."
+                   },
+                   {
+                       "slug":  "blender-rain-v3",
+                       "title":  "Rain v3 (rig, CloudRig)",
+                       "file":  "blender-rain-v3/Rain v3.3/rain_v3.2.blend",
+                       "bytes":  9167189,
+                       "sha256":  "831ab6d837c679040285862b15dc9ee5180b018442a88aeaf92aaa7509b80258",
+                       "source_url":  "https://studio.blender.org/download-source/files/ee/a7/eea73e55dba1cea31c09848df6a794b2-4.zip",
+                       "source_page":  "https://studio.blender.org/characters/rain/v3/",
+                       "creator":  "Blender Studio (Demeter Dzadik)",
+                       "licence":  "CC-BY-4.0",
+                       "commercial_use":  true,
+                       "credit_line":  "Rain Rig (CC-BY) Blender Foundation | studio.blender.org",
+                       "verified_notes":  "Stylized cartoon young woman (Charge), film-grade rig; Blender 4.1; 2166 bones (CloudRig); opened \u0026 rendered in Blender 4.5.9 with scripts disabled. Not photoreal."
+                   },
+                   {
+                       "slug":  "blender-snow-v4",
+                       "title":  "Snow v4 (rig, CloudRig)",
+                       "file":  "blender-snow-v4/snow-v4.zip",
+                       "bytes":  111580346,
+                       "sha256":  "98d58ef3a07083ede14140bc462cccb55d317062846aa0eb652d2e4a7ac422a6",
+                       "source_url":  "https://studio.blender.org/download-source/files/ba/0f/ba0fe6d810333b1d73c1c359e4dc03cb-6.zip",
+                       "source_page":  "https://studio.blender.org/characters/snow/v4/",
+                       "creator":  "Blender Studio (Demeter Dzadik)",
+                       "licence":  "CC-BY-4.0",
+                       "commercial_use":  true,
+                       "credit_line":  "Snow Rig (CC-BY) Blender Foundation | studio.blender.org",
+                       "verified_notes":  "Stylized cartoon young man in t-shirt/jeans; Blender 4.1; two armatures (396 meta + 1494 rig bones); rendered in 4.5.9. Not photoreal."
+                   },
+                   {
+                       "slug":  "blender-snow-v4",
+                       "title":  "Snow v4 (rig, CloudRig)",
+                       "file":  "blender-snow-v4/Snow/snow_v4.2.blend",
+                       "bytes":  8377421,
+                       "sha256":  "80fd0a81bca90f0efdcdcb98422df0e198ae57f4a1c239e13fb795922779b1fc",
+                       "source_url":  "https://studio.blender.org/download-source/files/ba/0f/ba0fe6d810333b1d73c1c359e4dc03cb-6.zip",
+                       "source_page":  "https://studio.blender.org/characters/snow/v4/",
+                       "creator":  "Blender Studio (Demeter Dzadik)",
+                       "licence":  "CC-BY-4.0",
+                       "commercial_use":  true,
+                       "credit_line":  "Snow Rig (CC-BY) Blender Foundation | studio.blender.org",
+                       "verified_notes":  "Stylized cartoon young man in t-shirt/jeans; Blender 4.1; two armatures (396 meta + 1494 rig bones); rendered in 4.5.9. Not photoreal."
+                   },
+                   {
+                       "slug":  "blender-einar",
+                       "title":  "Einar (rig, Charge open movie)",
+                       "file":  "blender-einar/einar.zip",
+                       "bytes":  579834421,
+                       "sha256":  "3cbb5a1dd9ffd3ca39edab420a83ea7f7db337b435a78ef27a0c87ff3e6977f7",
+                       "source_url":  "https://studio.blender.org/download-source/files/41/419e83fb75f30b989adf7920dec7a21c/419e83fb75f30b989adf7920dec7a21c.zip",
+                       "source_page":  "https://studio.blender.org/characters/einar/v1/",
+                       "creator":  "Blender Studio (Demeter Dzadik)",
+                       "licence":  "CC-BY-4.0",
+                       "commercial_use":  true,
+                       "credit_line":  "Einar Rig (CC-BY) Blender Foundation | studio.blender.org",
+                       "verified_notes":  "Photoreal film-grade character; Icelandic tinkerer with robotic left arm, scavenger jacket/beanie/satchel; Blender 3.5 source opened \u0026 rendered in 4.5.9 (driver warnings only). Character/scene mismatch for a contemporary homeowner."
+                   },
+                   {
+                       "slug":  "blender-einar",
+                       "title":  "Einar (rig, Charge open movie)",
+                       "file":  "blender-einar/einar_release_v1.blend",
+                       "bytes":  91323760,
+                       "sha256":  "1c6663da0a2e9d6822978467c244e9186edc76083bae2414e02f9e695e711f7b",
+                       "source_url":  "https://studio.blender.org/download-source/files/41/419e83fb75f30b989adf7920dec7a21c/419e83fb75f30b989adf7920dec7a21c.zip",
+                       "source_page":  "https://studio.blender.org/characters/einar/v1/",
+                       "creator":  "Blender Studio (Demeter Dzadik)",
+                       "licence":  "CC-BY-4.0",
+                       "commercial_use":  true,
+                       "credit_line":  "Einar Rig (CC-BY) Blender Foundation | studio.blender.org",
+                       "verified_notes":  "Photoreal film-grade character; Icelandic tinkerer with robotic left arm, scavenger jacket/beanie/satchel; Blender 3.5 source opened \u0026 rendered in 4.5.9 (driver warnings only). Character/scene mismatch for a contemporary homeowner."
+                   },
+                   {
+                       "slug":  "makehuman-mpfb",
+                       "title":  "MakeHuman system assets (CC0), MPFB2 add-on, shirts01, pants01",
+                       "file":  "makehuman-mpfb/makehuman_system_assets_cc0.zip",
+                       "bytes":  280737770,
+                       "sha256":  "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
+                       "source_url":  "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+                       "source_page":  "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+                       "creator":  "MakeHuman Community (makehuman_system, Elvaerwyn, Joel Palmius, namuhekam, MargaretToigo, Cortu)",
+                       "licence":  "CC0-1.0 (assets); MPFB2 add-on code GPL-3.0 (tool only; outputs CC0)",
+                       "commercial_use":  true,
+                       "credit_line":  null,
+                       "verified_notes":  "Realistic parametric human + rigs (game_engine 53 bones / default_no_toes etc.), skins, hair, eyes, teeth, clothes. Generated owner_male_b.blend/.glb headless with MPFB2 20261230 in Blender 4.5.9. Assets verified CC0 in pack metadata; clothes packs pages state CC0."
+                   },
+                   {
+                       "slug":  "makehuman-mpfb",
+                       "title":  "MakeHuman system assets (CC0), MPFB2 add-on, shirts01, pants01",
+                       "file":  "makehuman-mpfb/mpfb2-latest.zip",
+                       "bytes":  44995820,
+                       "sha256":  "3ac1856b9f3658dbd77a5f93a262edd75d53a77deb79c776e20ffa3712d7015c",
+                       "source_url":  "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+                       "source_page":  "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+                       "creator":  "MakeHuman Community (makehuman_system, Elvaerwyn, Joel Palmius, namuhekam, MargaretToigo, Cortu)",
+                       "licence":  "CC0-1.0 (assets); MPFB2 add-on code GPL-3.0 (tool only; outputs CC0)",
+                       "commercial_use":  true,
+                       "credit_line":  null,
+                       "verified_notes":  "Realistic parametric human + rigs (game_engine 53 bones / default_no_toes etc.), skins, hair, eyes, teeth, clothes. Generated owner_male_b.blend/.glb headless with MPFB2 20261230 in Blender 4.5.9. Assets verified CC0 in pack metadata; clothes packs pages state CC0."
+                   },
+                   {
+                       "slug":  "makehuman-mpfb",
+                       "title":  "MakeHuman system assets (CC0), MPFB2 add-on, shirts01, pants01",
+                       "file":  "makehuman-mpfb/shirts01_cc0.zip",
+                       "bytes":  24479483,
+                       "sha256":  "a5a723b0e84a109bb190fcfeac7f1de4138d875da3e30fe5b3340eac9f38bcd3",
+                       "source_url":  "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+                       "source_page":  "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+                       "creator":  "MakeHuman Community (makehuman_system, Elvaerwyn, Joel Palmius, namuhekam, MargaretToigo, Cortu)",
+                       "licence":  "CC0-1.0 (assets); MPFB2 add-on code GPL-3.0 (tool only; outputs CC0)",
+                       "commercial_use":  true,
+                       "credit_line":  null,
+                       "verified_notes":  "Realistic parametric human + rigs (game_engine 53 bones / default_no_toes etc.), skins, hair, eyes, teeth, clothes. Generated owner_male_b.blend/.glb headless with MPFB2 20261230 in Blender 4.5.9. Assets verified CC0 in pack metadata; clothes packs pages state CC0."
+                   },
+                   {
+                       "slug":  "makehuman-mpfb",
+                       "title":  "MakeHuman system assets (CC0), MPFB2 add-on, shirts01, pants01",
+                       "file":  "makehuman-mpfb/pants01_cc0.zip",
+                       "bytes":  21908723,
+                       "sha256":  "e4e0ec60db34f279be291a83cfd7b342a7c5cf09bb7676682a5f39f4f6ac4ad9",
+                       "source_url":  "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+                       "source_page":  "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+                       "creator":  "MakeHuman Community (makehuman_system, Elvaerwyn, Joel Palmius, namuhekam, MargaretToigo, Cortu)",
+                       "licence":  "CC0-1.0 (assets); MPFB2 add-on code GPL-3.0 (tool only; outputs CC0)",
+                       "commercial_use":  true,
+                       "credit_line":  null,
+                       "verified_notes":  "Realistic parametric human + rigs (game_engine 53 bones / default_no_toes etc.), skins, hair, eyes, teeth, clothes. Generated owner_male_b.blend/.glb headless with MPFB2 20261230 in Blender 4.5.9. Assets verified CC0 in pack metadata; clothes packs pages state CC0."
+                   },
+                   {
+                       "slug":  "makehuman-mpfb",
+                       "title":  "MakeHuman system assets (CC0), MPFB2 add-on, shirts01, pants01",
+                       "file":  "makehuman-mpfb/generated/owner_male_b.blend",
+                       "bytes":  8245043,
+                       "sha256":  "45dfcb0b0f344094ff59c1a78470ddc2c4ad3457acc650f34205877d7063a945",
+                       "source_url":  "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+                       "source_page":  "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+                       "creator":  "MakeHuman Community (makehuman_system, Elvaerwyn, Joel Palmius, namuhekam, MargaretToigo, Cortu)",
+                       "licence":  "CC0-1.0 (assets); MPFB2 add-on code GPL-3.0 (tool only; outputs CC0)",
+                       "commercial_use":  true,
+                       "credit_line":  null,
+                       "verified_notes":  "Realistic parametric human + rigs (game_engine 53 bones / default_no_toes etc.), skins, hair, eyes, teeth, clothes. Generated owner_male_b.blend/.glb headless with MPFB2 20261230 in Blender 4.5.9. Assets verified CC0 in pack metadata; clothes packs pages state CC0."
+                   },
+                   {
+                       "slug":  "makehuman-mpfb",
+                       "title":  "MakeHuman system assets (CC0), MPFB2 add-on, shirts01, pants01",
+                       "file":  "makehuman-mpfb/generated/owner_male_b.glb",
+                       "bytes":  17010564,
+                       "sha256":  "bf14fc4c1d459f3f04c3dc2c2b6652bf7d881816a221353fb9107a9d035bbae5",
+                       "source_url":  "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+                       "source_page":  "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+                       "creator":  "MakeHuman Community (makehuman_system, Elvaerwyn, Joel Palmius, namuhekam, MargaretToigo, Cortu)",
+                       "licence":  "CC0-1.0 (assets); MPFB2 add-on code GPL-3.0 (tool only; outputs CC0)",
+                       "commercial_use":  true,
+                       "credit_line":  null,
+                       "verified_notes":  "Realistic parametric human + rigs (game_engine 53 bones / default_no_toes etc.), skins, hair, eyes, teeth, clothes. Generated owner_male_b.blend/.glb headless with MPFB2 20261230 in Blender 4.5.9. Assets verified CC0 in pack metadata; clothes packs pages state CC0."
+                   },
+                   {
+                       "slug":  "makehuman-mpfb",
+                       "title":  "MakeHuman system assets (CC0), MPFB2 add-on, shirts01, pants01",
+                       "file":  "makehuman-mpfb/generated/test_male.blend",
+                       "bytes":  6755577,
+                       "sha256":  "561ddc1e6b517e859d7e9abea7603dd5b173c52c61cdbb2f0125b69b786d0632",
+                       "source_url":  "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+                       "source_page":  "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+                       "creator":  "MakeHuman Community (makehuman_system, Elvaerwyn, Joel Palmius, namuhekam, MargaretToigo, Cortu)",
+                       "licence":  "CC0-1.0 (assets); MPFB2 add-on code GPL-3.0 (tool only; outputs CC0)",
+                       "commercial_use":  true,
+                       "credit_line":  null,
+                       "verified_notes":  "Realistic parametric human + rigs (game_engine 53 bones / default_no_toes etc.), skins, hair, eyes, teeth, clothes. Generated owner_male_b.blend/.glb headless with MPFB2 20261230 in Blender 4.5.9. Assets verified CC0 in pack metadata; clothes packs pages state CC0."
+                   },
+                   {
+                       "slug":  "makehuman-mpfb",
+                       "title":  "MakeHuman system assets (CC0), MPFB2 add-on, shirts01, pants01",
+                       "file":  "makehuman-mpfb/generated/test_male.glb",
+                       "bytes":  18255900,
+                       "sha256":  "09a14218261e38057c1b0b5fee98a7a4e1cfd5a4234b3093d2ca149efdb5e4fa",
+                       "source_url":  "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+                       "source_page":  "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+                       "creator":  "MakeHuman Community (makehuman_system, Elvaerwyn, Joel Palmius, namuhekam, MargaretToigo, Cortu)",
+                       "licence":  "CC0-1.0 (assets); MPFB2 add-on code GPL-3.0 (tool only; outputs CC0)",
+                       "commercial_use":  true,
+                       "credit_line":  null,
+                       "verified_notes":  "Realistic parametric human + rigs (game_engine 53 bones / default_no_toes etc.), skins, hair, eyes, teeth, clothes. Generated owner_male_b.blend/.glb headless with MPFB2 20261230 in Blender 4.5.9. Assets verified CC0 in pack metadata; clothes packs pages state CC0."
+                   },
+                   {
+                       "slug":  "previews",
+                       "title":  "Preview render generated by scout",
+                       "file":  "previews/preview_einar.png",
+                       "bytes":  439829,
+                       "sha256":  "815411b41ee8fc9e75543f28ba43d017b0c18cf63dac6a5fc66048c90dd3c246",
+                       "source_url":  null,
+                       "source_page":  null,
+                       "creator":  "Filmcraft scout (Blender 4.5.9 Cycles CPU render of staged source)",
+                       "licence":  "n/a (internal review artifact; underlying asset licence applies)",
+                       "commercial_use":  null,
+                       "verified_notes":  "Preview rendered from staged blend; not a final art asset."
+                   },
+                   {
+                       "slug":  "previews",
+                       "title":  "Preview render generated by scout",
+                       "file":  "previews/preview_makehuman_male_a.png",
+                       "bytes":  449114,
+                       "sha256":  "58befd3ee4c058b0b309a00fdef902565a51e3a2b8d612627c24481ac9007351",
+                       "source_url":  null,
+                       "source_page":  null,
+                       "creator":  "Filmcraft scout (Blender 4.5.9 Cycles CPU render of staged source)",
+                       "licence":  "n/a (internal review artifact; underlying asset licence applies)",
+                       "commercial_use":  null,
+                       "verified_notes":  "Preview rendered from staged blend; not a final art asset."
+                   },
+                   {
+                       "slug":  "previews",
+                       "title":  "Preview render generated by scout",
+                       "file":  "previews/preview_rain.png",
+                       "bytes":  433421,
+                       "sha256":  "5bd88f55a3103aec02bed60f89300a1af3b27a4b5881937c958d21b2ad1e0c32",
+                       "source_url":  null,
+                       "source_page":  null,
+                       "creator":  "Filmcraft scout (Blender 4.5.9 Cycles CPU render of staged source)",
+                       "licence":  "n/a (internal review artifact; underlying asset licence applies)",
+                       "commercial_use":  null,
+                       "verified_notes":  "Preview rendered from staged blend; not a final art asset."
+                   },
+                   {
+                       "slug":  "previews",
+                       "title":  "Preview render generated by scout",
+                       "file":  "previews/preview_snow.png",
+                       "bytes":  433458,
+                       "sha256":  "1720820328e63e940d421ae82d033123371e826f038e8d3d28b2912f1ff23fb7",
+                       "source_url":  null,
+                       "source_page":  null,
+                       "creator":  "Filmcraft scout (Blender 4.5.9 Cycles CPU render of staged source)",
+                       "licence":  "n/a (internal review artifact; underlying asset licence applies)",
+                       "commercial_use":  null,
+                       "verified_notes":  "Preview rendered from staged blend; not a final art asset."
+                   }
+               ]
+}

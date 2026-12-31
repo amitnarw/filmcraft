@@ -1,0 +1,157 @@
+{
+  "tool": "craft_review.py",
+  "created_local": "2026-12-31T14:25:56",
+  "video": "D:\\amit\\filmcraft\\projects\\washing-machine-escape\\review\\scene-06-reveal-loop\\scene-06.mp4",
+  "video_info": {
+    "width": 540,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 270,
+    "duration_s": 9.0
+  },
+  "analysis_size": [
+    320,
+    568
+  ],
+  "limits": {
+    "hookMinLuma": 0.06,
+    "hookMaxFlat": 0.55,
+    "hookMinMotion": 0.003,
+    "hookMinColour": 6.0,
+    "dipThreshold": 0.08,
+    "dipWindow": 2,
+    "shotMinLuma": 0.06,
+    "shotMaxFlat": 0.55,
+    "shotMinColour": 6.0,
+    "onsetMinFrames": 0.0,
+    "onsetMaxFrames": 1.0,
+    "onsetRiseDb": 6.0,
+    "onsetMatchWindowS": 0.25,
+    "packetMaxImages": 8
+  },
+  "hook": {
+    "frame_checked": [
+      0,
+      2
+    ],
+    "lit": true,
+    "moving": true,
+    "readable": true,
+    "luma": 0.2654,
+    "colour": 34.99,
+    "flat": 0.1289,
+    "motion": 0.08841,
+    "flags": []
+  },
+  "seam": {
+    "first_last_mean_luma_diff": 0.17318,
+    "median_frame_motion": 0.01009,
+    "p95_frame_motion": 0.05321,
+    "within_normal_motion": false,
+    "note": "starting check: seam should sit inside the normal frame-to-frame motion range"
+  },
+  "dips": {
+    "threshold": 0.08,
+    "window_frames": 2,
+    "total_frames": 270,
+    "dips_count": 0,
+    "flashes_count": 0,
+    "outliers_count": 0,
+    "dips": [],
+    "flashes": [],
+    "note": "single-frame brightness excursions vs local median; advisory"
+  },
+  "shots": [],
+  "shots_source": "D:\\amit\\filmcraft\\projects\\washing-machine-escape\\review\\scene-06-reveal-loop\\timeline.json",
+  "audio_onsets": {
+    "run": false,
+    "checked": 0,
+    "matched": [],
+    "unmatched_picture_cues": [],
+    "note": "not run: pass --picture-cues to check audio onsets"
+  },
+  "packet": {
+    "path": "packet.png",
+    "images": [
+      {
+        "frame": 0,
+        "t_s": 0.0,
+        "file": "tiles/f00000.jpg",
+        "luma_mean": 0.26543,
+        "flat": 0.1289,
+        "colour": 34.99,
+        "motion": 0.0
+      },
+      {
+        "frame": 38,
+        "t_s": 1.267,
+        "file": "tiles/f00038.jpg",
+        "luma_mean": 0.30462,
+        "flat": 0.0635,
+        "colour": 39.31,
+        "motion": 0.00975
+      },
+      {
+        "frame": 77,
+        "t_s": 2.567,
+        "file": "tiles/f00077.jpg",
+        "luma_mean": 0.31502,
+        "flat": 0.0551,
+        "colour": 43.76,
+        "motion": 0.0135
+      },
+      {
+        "frame": 115,
+        "t_s": 3.833,
+        "file": "tiles/f00115.jpg",
+        "luma_mean": 0.30866,
+        "flat": 0.063,
+        "colour": 37.86,
+        "motion": 0.03178
+      },
+      {
+        "frame": 154,
+        "t_s": 5.133,
+        "file": "tiles/f00154.jpg",
+        "luma_mean": 0.26718,
+        "flat": 0.1345,
+        "colour": 42.63,
+        "motion": 0.01215
+      },
+      {
+        "frame": 192,
+        "t_s": 6.4,
+        "file": "tiles/f00192.jpg",
+        "luma_mean": 0.28894,
+        "flat": 0.1051,
+        "colour": 38.94,
+        "motion": 0.01517
+      },
+      {
+        "frame": 231,
+        "t_s": 7.7,
+        "file": "tiles/f00231.jpg",
+        "luma_mean": 0.29198,
+        "flat": 0.1039,
+        "colour": 38.18,
+        "motion": 0.00219
+      },
+      {
+        "frame": 269,
+        "t_s": 8.967,
+        "file": "tiles/f00269.jpg",
+        "luma_mean": 0.32327,
+        "flat": 0.0881,
+        "colour": 38.32,
+        "motion": 0.00474
+      }
+    ],
+    "image_count": 8,
+    "max_images": 8,
+    "cols": 4,
+    "thumb_height": 360,
+    "brief": "Why Your Washing Machine Tries To Escape - Scene 06 reveal-loop (43-52 s): washers creep across the floor when the load clumps unevenly; the fix is distributing the load, not the machine.",
+    "camera_note": "shots 9-11: SC-06 OTS 43-47, TR-04 pedestal up 47-51, RG-03 settle to Scene 1 loop",
+    "rule": "one finished frame per shot or an 8-image packet; no 20-image dumps"
+  }
+}

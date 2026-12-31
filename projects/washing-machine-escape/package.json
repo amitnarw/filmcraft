@@ -1,0 +1,10 @@
+{
+  "name": "film-001-washing-machine-escape",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Filmcraft Film 001 — Why Your Washing Machine Tries To Escape (Remotion + Three.js, draft)",
+  "scripts": {
+    "assets": "python ../../scripts/fetch_assets.py --film washing-machine-escape",
+    "assets:verify": "python ../../scripts/fetch_assets.py --film washing-machine-escape --verify-only"
+  }
+}

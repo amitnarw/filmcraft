@@ -1,0 +1,139 @@
+{
+  "scout": "washer asset scout (v5 rebuild)",
+  "film": "projects/washing-machine-escape",
+  "date_utc": "2026-12-30",
+  "rule_set": "free human-made CC0/CC-BY only; no paid, no login-gated, no AI-generated/unverified meshes; no edits to src/film or review gates",
+  "staged": [
+    {
+      "slug": "rileyb3d-washing-machine",
+      "title": "Washing Machine (rileyb3d asset 9800066, 'SUPERSPEED / SUPER-DRY' worn beige front-loader)",
+      "author": "Riley Brown (rileyb3d)",
+      "author_url": "https://rileyb3d.com",
+      "licence": "CC0-1.0 Universal (Public Domain Dedication)",
+      "attribution": "not required (appreciated); credit 'Riley Brown / rileyb3d' in asset ledger",
+      "commercial_use": true,
+      "source_pages_verified": [
+        "https://rileyb3d.com/library/washingmachine (checked 2026-12-30: CC0; 11,698 tris; 6,154 verts; .blend 47.2 MB; .glb 32.7 MB; site download is account-gated: /api/library-download/9800066 -> 307 to /sign-in)",
+        "https://extensions.blender.org/asset-libraries/rileyb3d/ (checked 2026-12-30: official Blender Extensions asset library by rileyb3d, License CC0-1.0, 'All models and included textures are CC0... Attribution is appreciated but isn't required. Created by Riley Brown.')",
+        "https://cdn.extensions.blender.org/asset-libraries/rileyb3d/assets/ (public CDN directory listing; direct GET, no login)"
+      ],
+      "download_date_utc": "2026-12-30",
+      "files": [
+        {
+          "file": "assets/staging/washer/rileyb3d-washing-machine/washing-machine-9800066.blend",
+          "role": "shipped asset (as downloaded, untouched)",
+          "url": "https://cdn.extensions.blender.org/asset-libraries/rileyb3d/assets/washing-machine-9800066.blend",
+          "bytes": 47850143,
+          "sha256": "b46a4895a4e0474aeb197d74bf379886d8c5e75893e4ee0fc4ff63077806837b",
+          "notes": "Blender 5.3 file (version 5.3 / build 502.45); opens in Blender 4.5.9 with 'written by newer Blender binary' warning but geometry, packed textures and shader graph load correctly. All 6 textures are packed."
+        },
+        {
+          "file": "assets/staging/washer/rileyb3d-washing-machine/washing-machine-9800066-derived.glb",
+          "role": "derived convenience conversion made by scout in Blender 4.5.9 (NOT vendor-shipped): Normal/Bump rewired so glTF gets the true Normal_4096 map; BaseColor, packed Metallic+Roughness, Normal exported as JPEG q92",
+          "bytes": 4432404,
+          "sha256": "bb2d4387c3ba5bdf783a4c9b4e9365beb87b515ad107c7e5467eca84e466eec8",
+          "glb_json_inspection": {
+            "generator": "Khronos glTF Blender I/O v4.5.51",
+            "nodes": ["Washing Machine"],
+            "meshes": 1,
+            "primitives": 1,
+            "triangles": 11698,
+            "materials": ["Washing Machine / Window"],
+            "textures": ["rileyb3d_WashingMachine_Normal_4096 (image/jpeg)", "rileyb3d_WashingMachine_BaseColor_4096 (image/jpeg)", "rileyb3d_WashingMachine_Metallic_4096-rileyb3d_WashingMachine_Roughness_4096 (image/jpeg)"],
+            "attributes": ["POSITION", "NORMAL", "TEXCOORD_0"],
+            "extent_m_yup": [0.616, 0.863, 0.64],
+            "extensionsUsed": null
+          },
+          "notes": "Omitted vs .blend: AO_4096 and Height_4096 maps are not exported by the stock glTF exporter (Bump chain + AO-multiply mix are Blender-only); base colour texture already carries the baked grunge/rust. Still not cutaway-capable: single fused mesh."
+        },
+        {
+          "file": "assets/staging/washer/rileyb3d-washing-machine/washing-machine-thumb.webp",
+          "role": "vendor thumbnail from Blender Extensions CDN",
+          "url": "https://cdn.extensions.blender.org/asset-libraries/rileyb3d/assets/washing-machine-9800066_thumbnails/Collection/washing-machine.webp",
+          "bytes": 3664,
+          "sha256": "5154d9a3c81b698977cf84f42b6368a0b524c1e1e949b67e4f6a3c135ee8de0c"
+        }
+      ],
+      "inspection": {
+        "tool": "Blender 4.5.9 LTS headless (bpy) + Python struct/json",
+        "mesh_objects": 1,
+        "object_name": "Washing Machine",
+        "triangles": 11698,
+        "vertices": 6154,
+        "loose_islands_in_mesh": 29,
+        "uv_layers": ["UVMap"],
+        "vertex_colors": [],
+        "local_bbox_m": {"min": [-0.308, -0.32, 0.0], "max": [0.308, 0.32, 0.863]},
+        "dimensions_w_d_h_m": [0.616, 0.6407, 0.863],
+        "origin": "at floor level, centered; front faces -Y in Blender (Z up)",
+        "materials": ["Washing Machine / Window"],
+        "packed_textures_4k": ["BaseColor", "Metallic", "Roughness", "Normal", "Height", "AO"],
+        "shader_graph": "Principled BSDF: BaseColor*AO mix -> Base Color; Metallic/Roughness/Normal maps; Normal Map -> Bump(Height) -> Normal",
+        "separable_parts": {
+          "door": "no - porthole ring/trim are loose islands but fused into the single mesh object with the same material; no hinge/pivot",
+          "door_glass": "no - opening is an open dark dish/tunnel baked into the mesh/dark maps; a flat grey rectangular plate sits inside the ring (reads like a broken/opaque pane), no transparent glass",
+          "bellows": "no separate part; gasket look is baked into the ring/interior maps",
+          "drum": "absent as geometry (no perforated drum, no lifters)",
+          "outer_tub": "absent",
+          "counterweight": "absent",
+          "springs_dampers": "absent",
+          "feet": "static cabinet, four feet not separately modelled"
+        },
+        "look": "worn / slightly rusty off-white vintage front-loader, 'SUPERSPEED' / 'SUPER-DRY' decals, two dials, three status lights, no detergent drawer, no glass porthole door",
+        "known_limits": "Not a clean modern glass-door hero; cannot be opened, cut away or animated internally without rebuilding door glass, drum, tub, suspension; 11.7k tris with 4K maps (wireframe shows radial low-poly fans around porthole)."
+      },
+      "previews": [
+        "review/v5-plan/previews/washer/rileyb3d-3q-front.png",
+        "review/v5-plan/previews/washer/rileyb3d-front.png",
+        "review/v5-plan/previews/washer/rileyb3d-porthole-cu.png"
+      ]
+    }
+  ],
+  "not_staged_rejected_or_blocked": [
+    {"name": "Grab3D Washing Machine", "url": "https://grab3d.com/models/electronics/washing-machine", "status": "rejected", "reason": "CC0, direct download, 9,190 tris, 0.90 MB GLB, 2K baked maps, 0.600x0.644x0.850 m; its own manifest says origin 'procedural', 'Built procedurally with Blender scripts. The scripts were written with the help of an AI coding assistant', ai_content false, ai_assisted_code true, created 2026-10-07; stylized 'Cozy Interior Kit / Cozy Life Sim Pack' look (rounded white body, sky-blue ring, mint dial, colourful laundry) - not human-authored mesh, not realistic."},
+    {"name": "tevy.dev Washing Machine", "url": "https://tevy.dev/models/washing-machine", "status": "rejected (unverified provenance)", "reason": "CC0-1.0, direct GLB (meshopt + KTX2), v1 2026-11-07, 8,582 tris / 451,188 B LOD0, 0.602x0.85x0.643 m, 'parts: door, drum'; preview shows clean white modern front-loader with tinted glass door, dial, display, drawer. No author, studio credit or creation method disclosed; site is a 2026-10 catalogue (cars/trees/guns/skies) whose GitHub repo (iruizsalinas/tevy, created 2026-10-27) holds only website code and states assets are not in git. Fails human-made provenance verification."},
+    {"name": "mint.gg Front Load Washing Machine", "url": "https://mint.gg/free-3d-models/front-load-washing-machine", "status": "rejected", "reason": "CC0 claimed, 18,638 tris, 1.1 MB GLB, direct download; claims size 1.36x1.93x1.34 m for a front-loader (wrong scale), 2026 catalogue with AI tools ('Photo to 3D', 'Customize with AI'), no author/provenance."},
+    {"name": "innerscene.com Front-load washing machine", "url": "https://innerscene.com/tools/library/3d-parts/front-load-washing-machine-4127e3a8", "status": "rejected", "reason": "CC0, 559 KB GLB, 0.598x0.590x0.848 m, added 2026-10-16, 'original Innerscene model'; no human author or creation method, 2026 parts catalogue that also advertises an AI model generator."},
+    {"name": "3dassets.dev front-load washing machine 600", "url": "https://3dassets.dev/assets/home-appliances-and-utility-washing-machine-front-load-8cf238bc", "status": "rejected", "reason": "HTTP 522 (origin unreachable) on page and API when checked; search-index snippets show CC0 catalogue blurb (open/close/drum-spin animations); unverified catalogue content."},
+    {"name": "getcarve.app Washing Machine", "url": "https://getcarve.app/assets/home-washing-machine", "status": "rejected", "reason": "252-triangle CC0 'Home' pack model, 15 KB GLB - low-poly, no PBR detail, no internals."},
+    {"name": "freegameui.net / kivloft.com / 3d.freegameui.net washer listings", "status": "rejected", "reason": "SEO mirror/aggregator pages of the same 2026 CC0 catalogue assets (rileyb3d/Quaternius/Poly Pizza/Poly Haven copies); no original provenance."},
+    {"name": "PtDesigns 'Colorful Laundry & Utility' (itch.io)", "url": "https://ptdesigns.itch.io/colorful-laundry-utility", "status": "rejected", "reason": "CC0 stylized PBR pack (2048 maps); page returns 404 on check; stylized look not suitable for realism hero."},
+    {"name": "Vuena Modular Apartment Interior Kit (itch.io)", "url": "https://vuena.itch.io/modular-apartment-interior-kit", "status": "rejected", "reason": "Paid $10.79, AI disclosure 'AI Assisted, Code', only free sample is 3.9 MB."},
+    {"name": "iMeshh Washing Machine 02", "url": "https://imeshh.com/assets/washing-machine-02", "status": "rejected", "reason": "230,423 polys, Blender/glTF, but paid iMeshh plan + sign-in only."},
+    {"name": "BlendSwap washer models (11 results)", "url": "https://blendswap.com/3d/washing-machine", "status": "rejected", "reason": "All 2010-2016 Blender 2.4x-2.8x (Blender Internal / early Cycles), small .blend files (99 KB-2.7 MB), no PBR texture sets: signguy /blend/11194 CC0 1.29 MB 2013 (door pivots, soap lid; 'holes in drum just an image texture'); viper /blend/16821 CC0 858 KB HardOps (~2015); Wig42 /blend/15432 CC-BY 405 KB front-only archviz; HelloHiHola /blend/2884 + /2887 CC-BY low-poly; Ulanbek /blend/20660 CC0 dryer 15,273 verts. Download endpoints delay/login-gated."},
+    {"name": "CadNav washing machine models", "url": "https://www.cadnav.com/3d/washing-machine.html", "status": "rejected", "reason": "Manufacturer-branded models (LG, Samsung, Miele, Siemens, IFB, Zanussi, etc.) in legacy .max/.3ds/.obj formats; no CC licence, likely manufacturer-derived - unclear licence."},
+    {"name": "free3d.io washing machine models", "url": "https://free3d.io/tag/washing-machine", "status": "rejected", "reason": "12 legacy models (.gsm/.obj/.3ds); download link is an x402-gated paid service; licence unverified."},
+    {"name": "OpenGameArt 'Household Appliances' (Wes Burke, 2010)", "url": "https://opengameart.org/content/household-appliances", "status": "rejected", "reason": "CC-BY 3.0 low-poly 2010 set (fridge/stove/dishwasher/microwave); no washing machine; 1.4 MB zip."},
+    {"name": "Poly Haven (API survey)", "url": "https://api.polyhaven.com/assets?t=models", "status": "no washer", "reason": "522 CC0 models checked; 22 'Appliances' assets (vintage_microwave, electric_stove, vintage_electric_kettle, boombox, etc.); zero matches for wash/laundry/dryer. No springs/dampers/pulleys either (spring -> mousetrap only)."},
+    {"name": "Blender Extensions asset libraries (8 libs)", "url": "https://extensions.blender.org/asset-libraries/", "status": "no other washer", "reason": "only rileyb3d carries a washer (9800066) plus a separate dryer (4537255); Charge / Cube Diorama / Poly Haven Lite / ambientCG Lite CDN asset listings contain no washer/laundry/drum parts."},
+    {"name": "Amazon Berkeley Objects (ABO) dataset", "url": "https://amazon-berkeley-objects.s3.amazonaws.com/index.html", "status": "no washer", "reason": "CC BY 4.0, artist-made glTF models, public S3; scanned all 147,702 listings + 7,953 3D-model rows: zero washing machines/dryers (only laundry hamper B07F3T4RSD and 'washed' furniture finishes)."},
+    {"name": "ambientCG / ShareTextures / Poly Pizza", "status": "no realistic washer", "reason": "ambientCG API query 'washing' = 0 results; ShareTextures model listing has no washer; Poly Pizza hit is Quaternius low-poly CC0 (also mirrored on kivloft)."},
+    {"name": "Thingiverse 4160851 'Lifting elements of the washing machine drum' by Evst93", "url": "https://www.thingiverse.com/thing:4160851", "status": "not staged (possible CC-BY reference only)", "reason": "Page JSON-LD states CC-BY 4.0; it is a 3D-print replacement lifter STL, file list is JS-loaded (not directly verifiable here); no PBR, no drum. Thingiverse 2531148 mini washing machine is CC-BY-NC-SA -> rejected (NC)."},
+    {"name": "Blender Studio open projects", "status": "no usable asset", "reason": "No standalone washer; 'Worn-down washing machine drum' from Cosmos Laundromat First Cycle is behind Blender Studio subscription and is a worn outdoor prop, not an internal drum."}
+  ],
+  "blocked_login_gated_high_quality_human_made": [
+    {"name": "Washing Machine (re1monsen)", "url": "https://sketchfab.com/3d-models/washing-machine-d81d81853a9f478ca9fac019eabcf453", "faces": 21005, "likes": 808, "published": "2021-08-26", "licence": "CC-BY 4.0", "why_blocked": "Sketchfab API /v3/models/<uid>/download returns 401 without bearer token; web /models/<uid>/download redirects to model page. No public direct download."},
+    {"name": "Washing Machine 2 (re1monsen)", "url": "https://sketchfab.com/3d-models/washing-machine-2-e53a2f45d31747a0b692db89ad06a45c", "faces": 53936, "likes": 222, "published": "2021-11-13", "licence": "CC-BY 4.0", "why_blocked": "Sketchfab login-gated"},
+    {"name": "Washing Machine (new) (nikita.bulgakov)", "url": "https://sketchfab.com/3d-models/washing-machine-new-82c91049303f4664a56cc0eaffa8d662", "faces": 289773, "likes": 310, "published": "2019-12-04", "licence": "CC-BY 4.0", "why_blocked": "Sketchfab login-gated"},
+    {"name": "Washing Machine (Francesco Coldesina / topfrank2013)", "url": "https://sketchfab.com/3d-models/washing-machine-67549616d13246cfb1a540f9d6969078", "faces": 34530, "likes": 168, "published": "2017-10-22", "licence": "CC-BY 4.0", "why_blocked": "Sketchfab login-gated (API 401 verified on this uid)"},
+    {"name": "Washing Machine (Zlat / goldie)", "url": "https://sketchfab.com/3d-models/washing-machine-a27aa928a6664473a0ebfbe2c7f72b23", "faces": 5168, "likes": 356, "published": "2019-05-11", "licence": "CC-BY 4.0", "why_blocked": "Sketchfab login-gated"},
+    {"name": "Washing Machine (szalokiflora)", "url": "https://sketchfab.com/3d-models/washing-machine-a277b01c778c4053bb06f7903d3544b8", "faces": 15008, "likes": 99, "published": "2022-10-19", "licence": "CC-BY 4.0", "why_blocked": "Sketchfab login-gated"},
+    {"name": "Washer Dryer SBS (maimo)", "url": "https://sketchfab.com/3d-models/washer-dryer-sbs-79e4cdde40034be5be40eb4d9c9c92a2", "faces": 4192, "likes": 94, "published": "2021-07-06", "licence": "CC-BY 4.0", "why_blocked": "Sketchfab login-gated"},
+    {"name": "Samsung Bespoke AI Laundry (eltayerkebulan)", "url": "https://sketchfab.com/3d-models/samsung-bespoke-ai-laundry-f7e8ba599ac2492fb1ae2ef94b3a406a", "faces": 372031, "likes": 54, "published": "2025-04-04", "licence": "CC-BY 4.0", "why_blocked": "Sketchfab login-gated"},
+    {"name": "Laundromat Washing Machine (local.yany)", "url": "https://sketchfab.com/3d-models/laundromat-washing-machine-d33dde734e1042ceaf5e6c4ed1085ffc", "faces": 87114, "likes": 35, "published": "2025-08-07", "licence": "CC-BY 4.0", "why_blocked": "Sketchfab login-gated"},
+    {"name": "REJECTED AI: 'Front Load Washer - Free CC0 3D Model' (Horrd)", "url": "https://sketchfab.com/3d-models/front-load-washer-free-cc0-3d-model-528babfa7e9846c4a41fdce0b79591ac", "faces": 85524, "likes": 6, "published": "2026-12-23", "licence": "Sketchfab page shows CC-BY; description claims original CC0 but also 'Created in Blender from an AI-assisted design' and Sketchfab tag 'Generated with AI'", "why_blocked": "AI-generated - forbidden by film rules; login-gated too."}
+  ],
+  "gap_list_for_cutaway": [
+    "Clean modern white/graphite front-loader cabinet with glass porthole door (the film's hero) - not found human-made + CC0/CC-BY + no-login",
+    "Door assembly as separate parts: glass pane, bezel/ring, handle, hinge pivot",
+    "Bellows / rubber door gasket (folded flexible ring)",
+    "Perforated stainless inner drum + 3 lifters/paddles",
+    "Drum rear spider / axle / pulley",
+    "Outer tub (two-piece plastic tub) + sump/hose",
+    "Counterweight blocks (concrete top/front weights)",
+    "Top suspension springs (2-4) and bottom friction dampers/shock absorbers (2-4)",
+    "Optional drive: belt + motor",
+    "Cutaway cabinet shell (removable side/front panels) for the parallax/top-down offset reveal",
+    "Wet clumped blanket / loose laundry (character/garment scout scope)"
+  ]
+}

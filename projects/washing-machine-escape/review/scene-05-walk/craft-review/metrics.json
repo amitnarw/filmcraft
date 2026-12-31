@@ -1,0 +1,157 @@
+{
+  "tool": "craft_review.py",
+  "created_local": "2026-12-31T11:54:42",
+  "video": "D:\\amit\\filmcraft\\projects\\washing-machine-escape\\review\\scene-05-walk\\scene-05.mp4",
+  "video_info": {
+    "width": 540,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 210,
+    "duration_s": 7.0
+  },
+  "analysis_size": [
+    320,
+    568
+  ],
+  "limits": {
+    "hookMinLuma": 0.06,
+    "hookMaxFlat": 0.55,
+    "hookMinMotion": 0.003,
+    "hookMinColour": 6.0,
+    "dipThreshold": 0.08,
+    "dipWindow": 2,
+    "shotMinLuma": 0.06,
+    "shotMaxFlat": 0.55,
+    "shotMinColour": 6.0,
+    "onsetMinFrames": 0.0,
+    "onsetMaxFrames": 1.0,
+    "onsetRiseDb": 6.0,
+    "onsetMatchWindowS": 0.25,
+    "packetMaxImages": 8
+  },
+  "hook": {
+    "frame_checked": [
+      0,
+      2
+    ],
+    "lit": true,
+    "moving": true,
+    "readable": true,
+    "luma": 0.2385,
+    "colour": 33.1,
+    "flat": 0.0836,
+    "motion": 0.07744,
+    "flags": []
+  },
+  "seam": {
+    "first_last_mean_luma_diff": 0.1091,
+    "median_frame_motion": 0.01081,
+    "p95_frame_motion": 0.0323,
+    "within_normal_motion": false,
+    "note": "starting check: seam should sit inside the normal frame-to-frame motion range"
+  },
+  "dips": {
+    "threshold": 0.08,
+    "window_frames": 2,
+    "total_frames": 210,
+    "dips_count": 0,
+    "flashes_count": 0,
+    "outliers_count": 0,
+    "dips": [],
+    "flashes": [],
+    "note": "single-frame brightness excursions vs local median; advisory"
+  },
+  "shots": [],
+  "shots_source": "D:\\amit\\filmcraft\\projects\\washing-machine-escape\\review\\scene-04-resonance\\timeline.json",
+  "audio_onsets": {
+    "run": false,
+    "checked": 0,
+    "matched": [],
+    "unmatched_picture_cues": [],
+    "note": "not run: pass --picture-cues to check audio onsets"
+  },
+  "packet": {
+    "path": "packet.png",
+    "images": [
+      {
+        "frame": 0,
+        "t_s": 0.0,
+        "file": "tiles/f00000.jpg",
+        "luma_mean": 0.23852,
+        "flat": 0.0836,
+        "colour": 33.1,
+        "motion": 0.0
+      },
+      {
+        "frame": 30,
+        "t_s": 1.0,
+        "file": "tiles/f00030.jpg",
+        "luma_mean": 0.23343,
+        "flat": 0.0606,
+        "colour": 44.57,
+        "motion": 0.01123
+      },
+      {
+        "frame": 60,
+        "t_s": 2.0,
+        "file": "tiles/f00060.jpg",
+        "luma_mean": 0.23783,
+        "flat": 0.0438,
+        "colour": 49.41,
+        "motion": 0.01001
+      },
+      {
+        "frame": 90,
+        "t_s": 3.0,
+        "file": "tiles/f00090.jpg",
+        "luma_mean": 0.24213,
+        "flat": 0.062,
+        "colour": 50.12,
+        "motion": 0.01712
+      },
+      {
+        "frame": 119,
+        "t_s": 3.967,
+        "file": "tiles/f00119.jpg",
+        "luma_mean": 0.22826,
+        "flat": 0.1102,
+        "colour": 37.93,
+        "motion": 0.01332
+      },
+      {
+        "frame": 149,
+        "t_s": 4.967,
+        "file": "tiles/f00149.jpg",
+        "luma_mean": 0.22315,
+        "flat": 0.1229,
+        "colour": 33.28,
+        "motion": 0.00681
+      },
+      {
+        "frame": 179,
+        "t_s": 5.967,
+        "file": "tiles/f00179.jpg",
+        "luma_mean": 0.21536,
+        "flat": 0.1342,
+        "colour": 33.37,
+        "motion": 0.00312
+      },
+      {
+        "frame": 209,
+        "t_s": 6.967,
+        "file": "tiles/f00209.jpg",
+        "luma_mean": 0.25281,
+        "flat": 0.1254,
+        "colour": 42.06,
+        "motion": 0.07833
+      }
+    ],
+    "image_count": 8,
+    "max_images": 8,
+    "cols": 4,
+    "thumb_height": 360,
+    "brief": "walk (36-43 s): the washer creeps, the owner leans in",
+    "camera_note": "shot 8 TR-03 truck + AN-05 low, roll settles -10 to 0",
+    "rule": "one finished frame per shot or an 8-image packet; no 20-image dumps"
+  }
+}

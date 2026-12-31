@@ -1,0 +1,31 @@
+{
+  "_note": "Film 001 render config. Per-scene compositions are registered by slug in src/index.ts (escape-hook, clump, orbit-tug, resonance, walk, reveal-loop); render-scene.cjs renders local frames 0..len-1 of the slug composition. Full film: composition WasherEscape (1560f).",
+  "render_command": [
+    "node",
+    "{repo}/scripts/render-scene.cjs",
+    "--scene-file",
+    "{scene_json}",
+    "--out",
+    "{out}",
+    "--entry",
+    "{project}/src/index.tsx",
+    "--composition",
+    "{slug}"
+  ],
+  "qa_command": [
+    "python",
+    "{repo}/scripts/validate_film.py",
+    "--brief",
+    "{brief}",
+    "--ledger",
+    "{ledger}",
+    "--project",
+    "{project}",
+    "--json"
+  ],
+  "cache_inputs": [
+    "{project}/src",
+    "{project}/audio/review/cues.json"
+  ],
+  "timeout_ms": 600000
+}

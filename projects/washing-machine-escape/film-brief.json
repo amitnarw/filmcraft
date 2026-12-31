@@ -1,0 +1,107 @@
+{
+  "project": "film-001",
+  "film_number": 1,
+  "status": "draft",
+  "working_title": "Washing Machine Escape",
+  "title": "Why Your Washing Machine Tries To Escape",
+  "lane": "ordinary_thing_behaving_strangely",
+  "one_idea": true,
+  "idea_sentence": "A washing machine creeps across the floor because a clumped wet load becomes a rotating off-centre weight that rocks the cabinet until its feet slip — worst at the resonance speed on the way up.",
+  "runtime_sec": 52,
+  "visual_stages": 4,
+  "questions_count": 0,
+  "reveal_start_sec": 41,
+  "script": {
+    "words": 166,
+    "primary_sources": 3,
+    "claim_ledger": true,
+    "caveat_count": 1,
+    "policy_estimate_chain": false,
+    "legal_caveat": false
+  },
+  "narrator": {
+    "type": "human",
+    "name": "",
+    "consistent_channel_voice": true,
+    "approved": false,
+    "placeholder": true,
+    "licence": ""
+  },
+  "visual_wink": {
+    "present": true,
+    "duration_sec": 1.2,
+    "pg": true,
+    "deadpan": true,
+    "tied_to_mechanism": true,
+    "claim_safe": true,
+    "motif": "Wall picture tilts a fraction more crooked at each resonance-peak thump and hangs crooked through the reveal; burnt-amber dot rides on the stuck blanket quadrant and becomes the drum-axle marker in the top-down beat (cs. motif)."
+  },
+  "loop": {
+    "designed": true,
+    "first_last_frame_match": true,
+    "re_frames_opening_line": true,
+    "no_cta": true
+  },
+  "sound": {
+    "licensed_recorded": false,
+    "synth_only": false,
+    "ai_audio": false,
+    "audition": {
+      "music": 0,
+      "ambience": 0,
+      "foley": 0,
+      "mix": 0,
+      "voice": 0,
+      "phone_speaker": false,
+      "earbuds": false,
+      "laptop": false,
+      "owner_signoff": false
+    },
+    "target_lufs": -14.0,
+    "true_peak_dbtp": -1.0
+  },
+  "visuals": {
+    "engine": "three.js + remotion",
+    "ai_generated_assets": false,
+    "free_licensed_assets": true,
+    "asset_ledger": true,
+    "blender_role": "none"
+  },
+  "craft": {
+    "modules": [
+      "frameClock.ts",
+      "feel.ts",
+      "motionPost.ts",
+      "postPipeline.tsx",
+      "proceduralTextures.ts",
+      "captionChunker.ts",
+      "placeDressing.ts"
+    ],
+    "director_intent_recorded": true,
+    "scene_craft_review": true,
+    "full_craft_review_packet": true,
+    "blind_ab_for_look_changes": true,
+    "sound_craft_report": true,
+    "audio_master_gate": true,
+    "notes": "ShotComposer lexicon terms per shot in research/shot-plan.md; all numeric thresholds are starting values, advisory until calibrated on stills. Draft stage: narrator, owner music choice, audition scores and licence ledger rows are OPEN gates, not yet satisfied."
+  },
+  "metadata": {
+    "clean_title": true,
+    "hashtags": [
+      "#WashingMachine",
+      "#EverydayScience",
+      "#HowItWorks"
+    ],
+    "hashtags_in_title": false,
+    "description_placeholder_note": false,
+    "source_count": 3,
+    "primary_country": "US",
+    "upload_window": "US 7-10pm ET (primary)",
+    "audience_countries": [
+      "US",
+      "AU",
+      "UK",
+      "CA"
+    ]
+  }
+}

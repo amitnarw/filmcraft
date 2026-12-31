@@ -8,6 +8,22 @@ projects/remotion/
 assets/samples/
 tools/
 
+# Film runtime picture assets are restored with scripts/fetch_assets.py
+# (idempotent, SHA-256 verified; manifest = projects/<film>/assets-manifest.json)
+projects/*/public/assets/
+# Download staging kits, rejected sim builds, local bake outputs / scratch
+projects/*/assets/
+projects/*/sim/
+projects/*/bake/**/out*/
+projects/*/bake/**/prev/
+projects/*/bake/**/*.log
+projects/*/bake/**/*.err
+projects/*/bake/**/*.blend
+projects/*/review/v5-plan/*proof*/
+projects/*/review/v5-plan/previews/
+# Local transfer packages (not in git)
+film001-v5-transfer.zip
+
 # Render outputs
 out/
 .remotion/

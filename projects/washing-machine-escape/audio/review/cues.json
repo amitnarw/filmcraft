@@ -1,0 +1,23 @@
+{
+  "_note": "DRAFT planned cues for Film 001 (visual timing authority: src/film/motion.ts). audio_s currently equals picture_s by plan; conform to the recorded human-narrator mix when dialogue is recorded on the voice laptop, then run scripts/sound_craft.py. All foley/ambience must be recorded or licensed (ledger in sound-licence-ledger.csv); no synthetic tone cues for final.",
+  "fps": 30,
+  "cues": [
+    {"name": "spin hum start", "kind": "hum", "picture_s": 0.5, "audio_s": 0.5, "note": "room tone + spin ramp begins"},
+    {"name": "thump grow 1", "kind": "thump", "picture_s": 4.2, "audio_s": 4.2, "takes": 4, "take_index": 0, "bed_rms_db": -24.0, "hit_rms_db": -20.0, "note": "first clear lag/rock thump"},
+    {"name": "thump grow 2", "kind": "thump", "picture_s": 6.8, "audio_s": 6.8, "takes": 4, "take_index": 1, "bed_rms_db": -24.0, "hit_rms_db": -19.2, "note": "hose tug beat"},
+    {"name": "thump grow 3", "kind": "thump", "picture_s": 9.4, "audio_s": 9.4, "takes": 4, "take_index": 2, "bed_rms_db": -24.0, "hit_rms_db": -18.4, "note": "cabinet rock visible (Scene 01 out)"},
+    {"name": "blanket plaster thump", "kind": "thump", "picture_s": 14.0, "audio_s": 14.0, "takes": 4, "take_index": 3, "bed_rms_db": -22.0, "hit_rms_db": -18.0, "note": "in-glass-door lump reveal"},
+    {"name": "orbit tug swell", "kind": "swell", "picture_s": 22.0, "audio_s": 22.0, "bed_rms_db": -22.0, "hit_rms_db": -18.5, "note": "cutaway panel slide + tug rhythm establishes"},
+    {"name": "resonance peak thump 1", "kind": "thump", "picture_s": 31.5, "audio_s": 31.5, "takes": 4, "take_index": 0, "bed_rms_db": -21.0, "hit_rms_db": -16.5, "note": "picture tilts"},
+    {"name": "resonance peak thump 2", "kind": "thump", "picture_s": 33.8, "audio_s": 33.8, "takes": 4, "take_index": 1, "bed_rms_db": -21.0, "hit_rms_db": -15.8, "note": "Dutch peak, shake maximum"},
+    {"name": "resonance peak thump 3", "kind": "thump", "picture_s": 35.6, "audio_s": 35.6, "takes": 4, "take_index": 2, "bed_rms_db": -21.0, "hit_rms_db": -15.5, "note": "feet unload beat"},
+    {"name": "scrape creep 1", "kind": "scrape", "picture_s": 38.0, "audio_s": 38.0, "takes": 3, "take_index": 0, "bed_rms_db": -22.0, "hit_rms_db": -18.0, "note": "first grout-line creep"},
+    {"name": "scrape creep 2", "kind": "scrape", "picture_s": 40.5, "audio_s": 40.5, "takes": 3, "take_index": 1, "bed_rms_db": -22.0, "hit_rms_db": -17.6, "note": "scuff trail extends"},
+    {"name": "power down click", "kind": "click", "picture_s": 44.0, "audio_s": 44.0, "note": "machine stops before door opens"},
+    {"name": "door open", "kind": "door", "picture_s": 45.2, "audio_s": 45.2, "note": "bellows/door swing"},
+    {"name": "spread load cloth", "kind": "cloth", "picture_s": 47.5, "audio_s": 47.5, "takes": 3, "take_index": 0, "bed_rms_db": -24.0, "hit_rms_db": -20.5, "note": "blanket spread flat inside drum"},
+    {"name": "door close latch", "kind": "latch", "picture_s": 49.6, "audio_s": 49.6, "bed_rms_db": -24.0, "hit_rms_db": -19.0, "note": "reveal spin restart"},
+    {"name": "smooth spin settle", "kind": "hum", "picture_s": 50.6, "audio_s": 50.6, "note": "thumps gone; clean hum crosses loop seam"},
+    {"name": "loop tail hum", "kind": "hum", "picture_s": 51.8, "audio_s": 51.8, "note": "tail must cross seam into frame 0 hum (no fade)"}
+  ]
+}

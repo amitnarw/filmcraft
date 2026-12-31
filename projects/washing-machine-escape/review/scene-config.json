@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "film_number": 1,
+  "title": "Why Your Washing Machine Tries To Escape",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "look_tokens": {
+    "palette": "warm-paper-amber-blueprint",
+    "grade": ["neutral", "warm-paper", "blueprint-ink", "amber-noir"],
+    "caption_sizes": ["small", "standard", "large"],
+    "caption_safe_zone": {"x": 0.08, "y": 0.74, "w": 0.84, "h": 0.14}
+  },
+  "scenes": [
+    {
+      "id": "01", "slug": "escape-hook", "title": "Scene 01 — the escape (worm's-eye leading track)",
+      "start_frame": 0, "end_frame": 330, "handle_frames": 0,
+      "trim": {"in": 0, "out": 0},
+      "visibility": {"captions": true, "labels": true, "arrows": true, "wink": false},
+      "captions": [{"id": "c01", "text": "Your washing machine is inching away from the wall again.", "start_frame": 0, "end_frame": 120, "size": "standard", "safe_zone": true}],
+      "labels": [],
+      "look": {"token": "warm-paper", "opacity": 1, "grain": 0.03, "vignette": 0.2},
+      "music": {"candidate": "A", "cue": "bed", "source_in_sec": 0, "source_out_sec": 11, "crossfade_sec": 0.8, "stems": {"music_db": 0, "ambience_db": -6, "foley_db": -4, "voice_db": 0}, "master_target_lufs": -14},
+      "render": {"chunk_key": "escape-hook", "dirty_note": "editor-pick music A is undecided (OWNER-CHOICE OPEN); burned captions live in src/film/captions.ts"}
+    },
+    {
+      "id": "02", "slug": "clump", "title": "Scene 02 — clumped to one side (door frame-in-frame)",
+      "start_frame": 330, "end_frame": 600, "handle_frames": 0,
+      "trim": {"in": 0, "out": 0},
+      "visibility": {"captions": true, "labels": true, "arrows": true, "wink": false},
+      "captions": [{"id": "c02", "text": "Inside the glass door, one heavy wet blanket has clumped…", "start_frame": 330, "end_frame": 600, "size": "standard", "safe_zone": true}],
+      "labels": [],
+      "look": {"token": "warm-paper", "opacity": 1, "grain": 0.03, "vignette": 0.2},
+      "music": {"candidate": "A", "cue": "bed", "source_in_sec": 11, "source_out_sec": 20, "crossfade_sec": 0.8, "stems": {"music_db": 0, "ambience_db": -6, "foley_db": -4, "voice_db": 0}, "master_target_lufs": -14},
+      "render": {"chunk_key": "clump", "dirty_note": ""}
+    },
+    {
+      "id": "03", "slug": "orbit-tug", "title": "Scene 03 — orbiting off-centre weight (cutaway + top-down)",
+      "start_frame": 600, "end_frame": 840, "handle_frames": 0,
+      "trim": {"in": 0, "out": 0},
+      "visibility": {"captions": true, "labels": true, "arrows": true, "wink": false},
+      "captions": [{"id": "c03", "text": "…a rotating off-centre weight, tugging the drum…", "start_frame": 600, "end_frame": 840, "size": "standard", "safe_zone": true}],
+      "labels": [],
+      "look": {"token": "warm-paper", "opacity": 1, "grain": 0.03, "vignette": 0.2},
+      "music": {"candidate": "A", "cue": "bed", "source_in_sec": 20, "source_out_sec": 28, "crossfade_sec": 0.8, "stems": {"music_db": 0, "ambience_db": -6, "foley_db": -4, "voice_db": 0}, "master_target_lufs": -14},
+      "render": {"chunk_key": "orbit-tug", "dirty_note": ""}
+    },
+    {
+      "id": "04", "slug": "resonance", "title": "Scene 04 — resonance peak (telephoto → Dutch)",
+      "start_frame": 840, "end_frame": 1080, "handle_frames": 0,
+      "trim": {"in": 0, "out": 0},
+      "visibility": {"captions": true, "labels": true, "arrows": true, "wink": true},
+      "captions": [{"id": "c04", "text": "…each tug lands in time with the tub's own sway. That's resonance…", "start_frame": 840, "end_frame": 1080, "size": "standard", "safe_zone": true}],
+      "labels": [],
+      "look": {"token": "warm-paper", "opacity": 1, "grain": 0.03, "vignette": 0.2},
+      "music": {"candidate": "A", "cue": "bed", "source_in_sec": 28, "source_out_sec": 36, "crossfade_sec": 0.8, "stems": {"music_db": 0, "ambience_db": -6, "foley_db": -4, "voice_db": 0}, "master_target_lufs": -14},
+      "render": {"chunk_key": "resonance", "dirty_note": ""}
+    },
+    {
+      "id": "05", "slug": "walk", "title": "Scene 05 — feet unload, the creep (grout-grid truck)",
+      "start_frame": 1080, "end_frame": 1290, "handle_frames": 0,
+      "trim": {"in": 0, "out": 0},
+      "visibility": {"captions": true, "labels": true, "arrows": true, "wink": false},
+      "captions": [{"id": "c05", "text": "The rocking unloads the feet in turn…", "start_frame": 1080, "end_frame": 1290, "size": "standard", "safe_zone": true}],
+      "labels": [],
+      "look": {"token": "warm-paper", "opacity": 1, "grain": 0.03, "vignette": 0.2},
+      "music": {"candidate": "A", "cue": "bed", "source_in_sec": 36, "source_out_sec": 43, "crossfade_sec": 0.8, "stems": {"music_db": 0, "ambience_db": -6, "foley_db": -4, "voice_db": 0}, "master_target_lufs": -14},
+      "render": {"chunk_key": "walk", "dirty_note": ""}
+    },
+    {
+      "id": "06", "slug": "reveal-loop", "title": "Scene 06 — spread the load, loop return",
+      "start_frame": 1290, "end_frame": 1560, "handle_frames": 0,
+      "trim": {"in": 0, "out": 0},
+      "visibility": {"captions": true, "labels": true, "arrows": true, "wink": true},
+      "captions": [{"id": "c06", "text": "It was never escaping… right where it started.", "start_frame": 1290, "end_frame": 1560, "size": "standard", "safe_zone": true}],
+      "labels": [],
+      "look": {"token": "warm-paper", "opacity": 1, "grain": 0.03, "vignette": 0.2},
+      "music": {"candidate": "A", "cue": "bed", "source_in_sec": 43, "source_out_sec": 52, "crossfade_sec": 0.8, "stems": {"music_db": 0, "ambience_db": -6, "foley_db": -4, "voice_db": 0}, "master_target_lufs": -14},
+      "render": {"chunk_key": "reveal-loop", "dirty_note": ""}
+    }
+  ]
+}

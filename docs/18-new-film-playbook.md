@@ -4,7 +4,7 @@
 
 **Companion docs:** [`19-scene-by-scene-review.md`](19-scene-by-scene-review.md), [`20-music-selection-and-review.md`](20-music-selection-and-review.md), [`21-craft-rules.md`](21-craft-rules.md), [`22-review-ui-phase1.md`](22-review-ui-phase1.md).
 
-**Research record:** [`research/2026-12-26-shortform-explainer/`](../research/2026-12-26-shortform-explainer/README.md) and [`research/2026-12-27-craft-teardown/`](../research/2026-12-27-craft-teardown/README.md).
+**Research record:** [`research/2026-12-26-shortform-explainer/`](../research/2026-12-26-shortform-explainer/README.md) and [`research/2026-12-27-craft-teardown/`](../research/2026-12-27-craft-teardown/README.md). **Realistic picture (sourced kit + baked light + physical cloth):** start from [`research/2026-12-31-realistic-picture-pipeline-reuse.md`](../research/2026-12-31-realistic-picture-pipeline-reuse.md); findings in [`research/2026-12-30-realistic-picture-assets-bake-cloth/`](../research/2026-12-30-realistic-picture-assets-bake-cloth/README.md) and [`research/2026-12-31-film001-v5-locks-and-fixes/`](../research/2026-12-31-film001-v5-locks-and-fixes/README.md).
 
 ---
 
@@ -90,9 +90,11 @@ At the global-kit stage, before scenes are built, prepare a Music Selection Pack
 
 ## 7. Visuals and engine
 
-- **Engine:** Three.js / Remotion. Hand-coded visuals only; no AI images, video, meshes or generated visual assets.
-- **Free assets allowed:** CC0/CC-BY HDRIs, textures and glTF props (Poly Haven, Poly Pizza, Quaternius, Kenney, NASA 3D Resources, Blender Studio open assets, etc.). Check licences, keep an asset ledger and curate one consistent kit restyled to the Contact Sheet palette.
-- **Blender is optional:** headless conversion/cleaning/baking or a hero plate only; not a full pipeline switch. `blender_role` in the brief is `none`, `asset_converter` or `hero_plate`.
+- **Engine:** Three.js / Remotion. No AI images, video, meshes or generated visual assets; unverified assets are rejected.
+- **Free assets allowed:** CC0/CC-BY HDRIs, textures and human-made glTF models/props (Poly Haven, Blender Studio open assets, etc.). Check licences and provenance (reject AI-generated or unverified assets), keep an asset ledger and curate one consistent kit restyled to the Contact Sheet palette. Free assets first; paid assets or tools only with explicit owner approval.
+- **Runtime assets are not committed:** keep `public/assets/` out of git (like `node_modules/`). Every film commits a small `projects/<film>/assets-manifest.json` (path, bytes, SHA-256, upstream URL or derived-output rebuild recipe); after a clone/laptop switch run `python scripts/fetch_assets.py --film <project>` (idempotent; `--verify-only` checks). It downloads the upstream CC0/CC-BY files and reproduces resized textures; derived Blender bake outputs print their `bake/` recipe or come from the film transfer kit. Never push staging kits, bake caches, proof scratch or transfer zips.
+- **Reuse first:** before creating a custom object, asset, lighting rig, physics solver or post effect, record the reuse check in the film's `research/approach-<topic>.md` (project assets, free CC0/CC-BY candidates, open-source tools, choice, licence, reason).
+- **Blender is optional:** headless conversion/cleaning, baking or a hero plate only; not a full pipeline switch. `blender_role` in the brief is `none`, `asset_converter` or `hero_plate`. Path-traced light bakes sampled by Three.js/Remotion are allowed; deterministic offline bakes are not screen-space realtime tricks.
 - **Signature look:** warm, lit, tactile, designed; ink / warm paper / amber / blueprint palette; reuse the amber-dot / `cs.` motif. No stock glossy mannequin scenes.
 - Prefer 3–5 compositions and 3–5 visual stages; camera or subject life in every shot; no static hold longer than ~1.5 s unless a short deliberate beat needs it.
 - **Craft modules:** copy needed modules from `templates/threejs/` with `frameClock.ts`. Default kit: `feel.ts` + `motionPost.ts`; `weather.ts` only for atmosphere; `placeDressing.ts` for place/exterior builds. Record module choices and director intent in the brief/project notes.

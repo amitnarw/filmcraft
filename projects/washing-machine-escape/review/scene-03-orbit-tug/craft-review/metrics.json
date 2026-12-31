@@ -1,0 +1,157 @@
+{
+  "tool": "craft_review.py",
+  "created_local": "2026-12-31T10:14:08",
+  "video": "D:\\amit\\filmcraft\\projects\\washing-machine-escape\\review\\scene-03-orbit-tug\\scene-03.mp4",
+  "video_info": {
+    "width": 540,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 240,
+    "duration_s": 8.0
+  },
+  "analysis_size": [
+    320,
+    568
+  ],
+  "limits": {
+    "hookMinLuma": 0.06,
+    "hookMaxFlat": 0.55,
+    "hookMinMotion": 0.003,
+    "hookMinColour": 6.0,
+    "dipThreshold": 0.08,
+    "dipWindow": 2,
+    "shotMinLuma": 0.06,
+    "shotMaxFlat": 0.55,
+    "shotMinColour": 6.0,
+    "onsetMinFrames": 0.0,
+    "onsetMaxFrames": 1.0,
+    "onsetRiseDb": 6.0,
+    "onsetMatchWindowS": 0.25,
+    "packetMaxImages": 8
+  },
+  "hook": {
+    "frame_checked": [
+      0,
+      2
+    ],
+    "lit": true,
+    "moving": true,
+    "readable": true,
+    "luma": 0.4386,
+    "colour": 42.16,
+    "flat": 0.0405,
+    "motion": 0.12164,
+    "flags": []
+  },
+  "seam": {
+    "first_last_mean_luma_diff": 0.21363,
+    "median_frame_motion": 0.00995,
+    "p95_frame_motion": 0.07205,
+    "within_normal_motion": false,
+    "note": "starting check: seam should sit inside the normal frame-to-frame motion range"
+  },
+  "dips": {
+    "threshold": 0.08,
+    "window_frames": 2,
+    "total_frames": 240,
+    "dips_count": 0,
+    "flashes_count": 0,
+    "outliers_count": 0,
+    "dips": [],
+    "flashes": [],
+    "note": "single-frame brightness excursions vs local median; advisory"
+  },
+  "shots": [],
+  "shots_source": "D:\\amit\\filmcraft\\projects\\washing-machine-escape\\review\\scene-03-orbit-tug\\timeline.json",
+  "audio_onsets": {
+    "run": false,
+    "checked": 0,
+    "matched": [],
+    "unmatched_picture_cues": [],
+    "note": "not run: pass --picture-cues to check audio onsets"
+  },
+  "packet": {
+    "path": "packet.png",
+    "images": [
+      {
+        "frame": 0,
+        "t_s": 0.0,
+        "file": "tiles/f00000.jpg",
+        "luma_mean": 0.43862,
+        "flat": 0.0405,
+        "colour": 42.16,
+        "motion": 0.0
+      },
+      {
+        "frame": 34,
+        "t_s": 1.133,
+        "file": "tiles/f00034.jpg",
+        "luma_mean": 0.3765,
+        "flat": 0.0529,
+        "colour": 43.26,
+        "motion": 0.01987
+      },
+      {
+        "frame": 68,
+        "t_s": 2.267,
+        "file": "tiles/f00068.jpg",
+        "luma_mean": 0.39012,
+        "flat": 0.0519,
+        "colour": 39.83,
+        "motion": 0.0304
+      },
+      {
+        "frame": 102,
+        "t_s": 3.4,
+        "file": "tiles/f00102.jpg",
+        "luma_mean": 0.39693,
+        "flat": 0.0603,
+        "colour": 35.23,
+        "motion": 0.01206
+      },
+      {
+        "frame": 137,
+        "t_s": 4.567,
+        "file": "tiles/f00137.jpg",
+        "luma_mean": 0.27246,
+        "flat": 0.1031,
+        "colour": 37.53,
+        "motion": 0.00183
+      },
+      {
+        "frame": 171,
+        "t_s": 5.7,
+        "file": "tiles/f00171.jpg",
+        "luma_mean": 0.27873,
+        "flat": 0.0977,
+        "colour": 37.45,
+        "motion": 0.0081
+      },
+      {
+        "frame": 205,
+        "t_s": 6.833,
+        "file": "tiles/f00205.jpg",
+        "luma_mean": 0.28001,
+        "flat": 0.1067,
+        "colour": 37.89,
+        "motion": 0.0048
+      },
+      {
+        "frame": 239,
+        "t_s": 7.967,
+        "file": "tiles/f00239.jpg",
+        "luma_mean": 0.3097,
+        "flat": 0.1192,
+        "colour": 39.58,
+        "motion": 0.07779
+      }
+    ],
+    "image_count": 8,
+    "max_images": 8,
+    "cols": 4,
+    "thumb_height": 360,
+    "brief": "As the speed builds, the lopsided lump becomes a rotating off-centre weight, tugging the drum and the tub hanging around it off-centre with every turn.",
+    "camera_note": "Shot 4 TR-07 parallax truck across the cutaway washer (20-24 s) then shot 5 AN-04 high-angle cheat (24-28 s); v5 real CC0 room + CC-BY cutaway washer + Cycles-baked light + Blender Cloth bake in the drum.",
+    "rule": "one finished frame per shot or an 8-image packet; no 20-image dumps"
+  }
+}

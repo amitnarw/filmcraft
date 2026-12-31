@@ -1,0 +1,5332 @@
+{
+ "schema": "filmcraft.room-kit.manifest.v1",
+ "film": "film-001-washing-machine-escape",
+ "kit": "v5 room / props / materials kit (laundry room + rear-left garden view)",
+ "generated": "2026-12-30",
+ "source": "Poly Haven (https://polyhaven.com) via public API https://api.polyhaven.com (primary, 31 models + 28 textures + 3 HDRI previews) and ambientCG (https://ambientcg.com) via public API (4 supplementary CC0 PBR texture sets: Metal009, Plastic012A, Porcelain001, Rubber004). No login, no payment.",
+ "licence_summary": "All assets are CC0 1.0 Universal (public domain): Poly Haven licence page https://polyhaven.com/license ; ambientCG confirms all assets are CC0 on https://ambientcg.com/view?id=Metal009 (FAQ). Commercial use permitted; attribution not required (credits recorded as courtesy).",
+ "provenance_note": "Every asset is human-made and published on Poly Haven; creators come from the Poly Haven info endpoint. Files are unmodified Poly Haven downloads (2K glTF exports for models; 2K JPG map sets for textures). No AI-generated assets. HDRI entries carry preview thumbnails only (HDR/EXR not downloaded).",
+ "import_notes": [
+  "Poly Haven glTF exports are Y-up, metres in most cases (wicker baskets, bottles, clock, frames, plants match API mm dimensions).",
+  "steel_frame_shelves_01 exported 10x too large (raw accessor height 21.4 units vs 2.14 m real height) -> apply scale 0.1 on import.",
+  "Multi-node models keep animated/separated parts: wicker_basket_02 base+lid, multi_cleaner_bottle body+sticker, wall_clock hands, painted_wooden_cabinet doors+drawers, hanging_picture_frame_02 frame+art, power_box_01, potted_plant_01, drawer_cabinet drawers, wooden_display_shelves_01, rubber_boots (clean pair + dirty pair).",
+  "Foliage glTFs are multi-node arrays/LOD0 sets: shrub_02 (4 shrubs in a row), fern_02 (4 clumps), grass_medium_01 (17 tufts), celandine_01 (5 LOD0 mounds) -> pick/split individual nodes and verify real-world scale against the window opening; island_tree_02 is one mesh, Y-up, canopy ~4.2 m / height 3.4 m (optimised glTF vs 8.5 m source spread).",
+  "Textures are 2K JPG map sets in separate files; fabric_pattern_07 has three albedo colourways (col_1/col_2/col_03) instead of one diffuse. Fabric sets also ship anisotropy/Metal/spec maps on Poly Haven if the shader needs them (not downloaded).",
+  "HDRI entries carry preview.webp only; HDR/EXR not downloaded. 1k HDR sizes: blinds 1.4 MB, lythwood_room 1.4 MB, residential_garden 1.6 MB."
+ ],
+ "selection": "Warm, tactile, slightly lived-in contemporary laundry/utility palette; alternates included where a scene decision is still open. See review/v5-plan/asset-shortlist-room.md for role mapping and gaps.",
+ "download_profile": {
+  "models": "glTF 2.0 at 2K (main .gltf + .bin + 2K JPG texture includes, unmodified)",
+  "textures": "2K JPG maps: diffuse, normal (GL), roughness, arm (AO/Rough/Metal packed), ao, displacement where supplied (Poly Haven); ambientCG 2K-JPG zips extracted (Color, NormalGL, NormalDX, Roughness, Displacement, Metalness where supplied, preview PNG/WebP)",
+  "hdris": "preview thumbnail only (source HDR/EXR not downloaded)"
+ },
+ "totals": {
+  "assets": 66,
+  "models": 31,
+  "textures": 32,
+  "textures_polyhaven": 28,
+  "textures_ambientcg": 4,
+  "hdri_previews": 3,
+  "kit_bytes": 715767711,
+  "total_bytes": 720204520,
+  "kit_mb": 682.6,
+  "total_mb": 686.8
+ },
+ "assets": [
+  {
+   "id": "wicker_basket_01",
+   "name": "Wicker Basket 01",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "baskets",
+   "role": "secondary wicker tray / folded-laundry basket",
+   "category": "Containers & Storage/Baskets & Buckets/Baskets",
+   "source_url": "https://polyhaven.com/a/wicker_basket_01",
+   "api_url": "https://api.polyhaven.com/info/wicker_basket_01",
+   "creator": "Kuutti Siitonen",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    383.2,
+    295.0,
+    117.4
+   ],
+   "polycount": 22276,
+   "gltf_summary": {
+    "meshes": 1,
+    "nodes": 1,
+    "mesh_nodes": 1,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "wicker_basket_01.bin",
+     "textures/wicker_basket_01_nor_gl_2k.jpg",
+     "textures/wicker_basket_01_diff_2k.jpg",
+     "textures/wicker_basket_01_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.383,
+     0.117,
+     0.295
+    ],
+    "single_mesh_node": true
+   },
+   "description": "Free 8K wicker basket model with hand-woven twine, dark weathered wood tones, tight rectangular weave, braided rim and realistic grain with subtle wear.",
+   "files": [
+    {
+     "path": "wicker_basket_01/wicker_basket_01_2k.gltf",
+     "role": "model",
+     "bytes": 2792,
+     "sha256": "bd02a364acb48039355642f69349f63d0fe9c635a33b4a57c44e6e24d672cb35"
+    },
+    {
+     "path": "wicker_basket_01/textures/wicker_basket_01_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 2893672,
+     "sha256": "b1932ee1cd909fde89d4cd73b69b33d9c62b9bebf10063a37133461164f9e672"
+    },
+    {
+     "path": "wicker_basket_01/wicker_basket_01.bin",
+     "role": "model-bin",
+     "bytes": 624920,
+     "sha256": "8e96025ffcdc64a7e75d1aa980f2491b1219912a4554272cd1e192a966c399f8"
+    },
+    {
+     "path": "wicker_basket_01/textures/wicker_basket_01_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 2229761,
+     "sha256": "74eb1bd455ff66f6dd00abe26fa5ad9669a5b67217f394be981d9b04d3e9e774"
+    },
+    {
+     "path": "wicker_basket_01/textures/wicker_basket_01_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 2606521,
+     "sha256": "ffc48a6f829f36d6baf7461cbe8d0b71971893315840d93c0e50f3c8b95a9dce"
+    },
+    {
+     "path": "wicker_basket_01/preview.webp",
+     "role": "preview-source",
+     "bytes": 70196,
+     "sha256": "2339ccd80c0dd7f7944bf71bc88c50880e80d263d4b2d6231430cad7cde7efd5"
+    }
+   ],
+   "bytes": 8427862,
+   "kit_bytes": 8357666,
+   "notes": "Rectangular hand-woven wicker tray (383x295x117 mm). Good for folded laundry or as a shallow basket on/near the machine; real braided geometry, 22k tris. Source polycount reported by Poly Haven: 22276 faces."
+  },
+  {
+   "id": "wicker_basket_02",
+   "name": "Wicker Basket 02",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "baskets",
+   "role": "HERO laundry hamper",
+   "category": "Containers & Storage/Baskets & Buckets/Baskets",
+   "source_url": "https://polyhaven.com/a/wicker_basket_02",
+   "api_url": "https://api.polyhaven.com/info/wicker_basket_02",
+   "creator": "Kuutti Siitonen",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    374.7,
+    270.7,
+    218.2
+   ],
+   "polycount": 17850,
+   "gltf_summary": {
+    "meshes": 2,
+    "nodes": 2,
+    "mesh_nodes": 2,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "wicker_basket_02.bin",
+     "textures/wicker_basket_02_nor_gl_2k.jpg",
+     "textures/wicker_basket_02_diff_2k.jpg",
+     "textures/wicker_basket_02_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.23,
+     0.221,
+     0.216
+    ],
+    "single_mesh_node": false
+   },
+   "description": "Free 8K model of a handwoven wicker basket with lid - rustic rattan weave, twine-bound rim and short wooden legs.",
+   "files": [
+    {
+     "path": "wicker_basket_02/wicker_basket_02_2k.gltf",
+     "role": "model",
+     "bytes": 4497,
+     "sha256": "13187108ca221090b025a6924db5202e46a4672b5e58ccdc011280f61fc9ae3d"
+    },
+    {
+     "path": "wicker_basket_02/textures/wicker_basket_02_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 3228747,
+     "sha256": "909dea21d2662bd3e0331573ec576ea77f883478fa7a65a095e64361d0bdc293"
+    },
+    {
+     "path": "wicker_basket_02/textures/wicker_basket_02_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 3858123,
+     "sha256": "8c75197b9d892e001bd6b6a7b2220892645cf4cbdf32481bd7979e9bece00106"
+    },
+    {
+     "path": "wicker_basket_02/wicker_basket_02.bin",
+     "role": "model-bin",
+     "bytes": 432572,
+     "sha256": "bd92d61a377879fa28c2bdb18fd0b0a42c42c7333c04e324f346b68689655fdb"
+    },
+    {
+     "path": "wicker_basket_02/textures/wicker_basket_02_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 2702823,
+     "sha256": "4db62f8fbb877fdfadd2f57c15ddbcfe7629d0383f66a3b0c81d8d983ce63c78"
+    },
+    {
+     "path": "wicker_basket_02/preview.webp",
+     "role": "preview-source",
+     "bytes": 67672,
+     "sha256": "0117acae611d2d18cae45f0d585e3eae5458c031613fabdb1c693787749868ee"
+    }
+   ],
+   "bytes": 10294434,
+   "kit_bytes": 10226762,
+   "notes": "Round hand-woven wicker hamper with removable lid (374x270x218 mm), warm honey wood tones. Scales/rotates as the hero laundry basket used for the 3A parallax-reveal foreground prop. Source polycount reported by Poly Haven: 17850 faces."
+  },
+  {
+   "id": "all_purpose_cleaner",
+   "name": "All Purpose Cleaner",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "bottles",
+   "role": "HERO detergent/soap bottle (bright accent)",
+   "category": "Containers & Storage/Cans, Tins & Bottles/Cleaning & Chemical Bottles",
+   "source_url": "https://polyhaven.com/a/all_purpose_cleaner",
+   "api_url": "https://api.polyhaven.com/info/all_purpose_cleaner",
+   "creator": "Kuutti Siitonen",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    156.8,
+    117.4,
+    319.7
+   ],
+   "polycount": 4624,
+   "gltf_summary": {
+    "meshes": 1,
+    "nodes": 1,
+    "mesh_nodes": 1,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "all_purpose_cleaner.bin",
+     "textures/all_purpose_cleaner_nor_gl_2k.jpg",
+     "textures/all_purpose_cleaner_diff_2k.jpg",
+     "textures/all_purpose_cleaner_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.157,
+     0.32,
+     0.117
+    ],
+    "single_mesh_node": true
+   },
+   "description": "Free 4K model of a pink plastic all-purpose cleaner bottle with red screw cap, integrated handle, glossy scuffed label.",
+   "files": [
+    {
+     "path": "all_purpose_cleaner/all_purpose_cleaner_2k.gltf",
+     "role": "model",
+     "bytes": 3211,
+     "sha256": "782458853ea1abba3b2b74c4d98d4764656d7db0e857e1edab9d7b522ef74c91"
+    },
+    {
+     "path": "all_purpose_cleaner/textures/all_purpose_cleaner_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 413206,
+     "sha256": "c6c58c6fbb933eb7f37364427001721b3d4b416d1afb649b96d77c3488fe3481"
+    },
+    {
+     "path": "all_purpose_cleaner/textures/all_purpose_cleaner_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 1212507,
+     "sha256": "d5c1c9e8222b35ecf6013c058ca29330109be5f2f69898ec4ba6fc64036ee4e6"
+    },
+    {
+     "path": "all_purpose_cleaner/textures/all_purpose_cleaner_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 1427910,
+     "sha256": "c55ae710c157cefaa8caecad2bd8bca033d4a3474d787b4eff78b6afc5f924c5"
+    },
+    {
+     "path": "all_purpose_cleaner/all_purpose_cleaner.bin",
+     "role": "model-bin",
+     "bytes": 117216,
+     "sha256": "d6778f2b88314bce956824f419a31a3333b988ddf6a0360b5045a06c6c20c3a2"
+    },
+    {
+     "path": "all_purpose_cleaner/preview.webp",
+     "role": "preview-source",
+     "bytes": 30546,
+     "sha256": "330095fce894ef62be288c8b741836772bb54a5935a85ff092540605aadfc75c"
+    }
+   ],
+   "bytes": 3204596,
+   "kit_bytes": 3174050,
+   "notes": "Pink handled 'Planit Super Cleaner' bottle (156x117x319 mm). Strong magenta accent against warm beige room; label is human-made Poly Haven texture art. Fits shelf near the washer. Source polycount reported by Poly Haven: 4624 faces."
+  },
+  {
+   "id": "multi_cleaner_bottle",
+   "name": "Multi Cleaner Bottle",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "bottles",
+   "role": "HERO shelf bottle that rattles in BG (beat 2A)",
+   "category": "Containers & Storage/Cans, Tins & Bottles/Cleaning & Chemical Bottles",
+   "source_url": "https://polyhaven.com/a/multi_cleaner_bottle",
+   "api_url": "https://api.polyhaven.com/info/multi_cleaner_bottle",
+   "creator": "James Ray Cock",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    88.5,
+    89.8,
+    228.6
+   ],
+   "polycount": 6792,
+   "gltf_summary": {
+    "meshes": 2,
+    "nodes": 2,
+    "mesh_nodes": 2,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "multi_cleaner_bottle.bin",
+     "textures/multi_cleaner_bottle_nor_gl_2k.jpg",
+     "textures/multi_cleaner_bottle_diff_2k.jpg",
+     "textures/multi_cleaner_bottle_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.088,
+     0.229,
+     0.09
+    ],
+    "single_mesh_node": false
+   },
+   "description": "Free 8K model of a multipurpose plastic cleaner bottle with realistic wear, scuffed label and yellow cap - perfect for sheds, garages and janitorial props.",
+   "files": [
+    {
+     "path": "multi_cleaner_bottle/multi_cleaner_bottle_2k.gltf",
+     "role": "model",
+     "bytes": 4289,
+     "sha256": "80e1e338ec8e538c672fe2deefe963a328cf14de054952ec8e5eb20b183701e1"
+    },
+    {
+     "path": "multi_cleaner_bottle/textures/multi_cleaner_bottle_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 1267775,
+     "sha256": "f7a76ec94a4af7090301be1a58325c01c2964ddf37119b0147bd82635e4265a7"
+    },
+    {
+     "path": "multi_cleaner_bottle/multi_cleaner_bottle.bin",
+     "role": "model-bin",
+     "bytes": 168848,
+     "sha256": "2163efdc37de9a825cede4b579563db12e5c6b0ef2fc8afab063a4540e98eceb"
+    },
+    {
+     "path": "multi_cleaner_bottle/textures/multi_cleaner_bottle_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 1717167,
+     "sha256": "2e92505b79e0749d37ca503ca8c424b55cb9da12963ac369c55a0ef8725c71b7"
+    },
+    {
+     "path": "multi_cleaner_bottle/textures/multi_cleaner_bottle_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 950577,
+     "sha256": "f709b2540fbd846d8852524877178d56c74f7baf0602eb039840ab640e3f00b8"
+    },
+    {
+     "path": "multi_cleaner_bottle/preview.webp",
+     "role": "preview-source",
+     "bytes": 24162,
+     "sha256": "3a3d21daa9837c8e47464478b71eeb33fd3dc6b018cbc41d00c63c2a9f1c7364"
+    }
+   ],
+   "bytes": 4132818,
+   "kit_bytes": 4108656,
+   "notes": "White multi-cleaner bottle with green label and yellow cap (88x89x228 mm). Clean silhouette, good as the bottle that visibly rattles on the shelf when the tub shakes. Source polycount reported by Poly Haven: 6792 faces."
+  },
+  {
+   "id": "multi_cleaner_5_litre",
+   "name": "Multi Cleaner 5 Litre",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "bottles",
+   "role": "large 5 L detergent-style jug",
+   "category": "Containers & Storage/Cans, Tins & Bottles/Cleaning & Chemical Bottles",
+   "source_url": "https://polyhaven.com/a/multi_cleaner_5_litre",
+   "api_url": "https://api.polyhaven.com/info/multi_cleaner_5_litre",
+   "creator": "James Ray Cock",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    219.3,
+    105.8,
+    300.3
+   ],
+   "polycount": 4332,
+   "gltf_summary": {
+    "meshes": 2,
+    "nodes": 2,
+    "mesh_nodes": 2,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "multi_cleaner_5_litre.bin",
+     "textures/multi_cleaner_5_litre_nor_gl_2k.jpg",
+     "textures/multi_cleaner_5_litre_diff_2k.jpg",
+     "textures/multi_cleaner_5_litre_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.219,
+     0.309,
+     0.106
+    ],
+    "single_mesh_node": false
+   },
+   "description": "Free 8K model of a 5L plastic multi-cleaner jug - worn janitorial prop with realistic scuffs, label detail and sturdy handle for shed/industrial scenes.",
+   "files": [
+    {
+     "path": "multi_cleaner_5_litre/multi_cleaner_5_litre_2k.gltf",
+     "role": "model",
+     "bytes": 4406,
+     "sha256": "80f4f642b1a419af5ff6ef0c738521d31ac8f3f14d457344c7c2eebcdbec7e10"
+    },
+    {
+     "path": "multi_cleaner_5_litre/textures/multi_cleaner_5_litre_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 1862915,
+     "sha256": "06e672cff1c4dfd7a14efa12e0e457a5c409fe79dbd73ec2e4505ab2ad47ebd7"
+    },
+    {
+     "path": "multi_cleaner_5_litre/multi_cleaner_5_litre.bin",
+     "role": "model-bin",
+     "bytes": 116488,
+     "sha256": "11f978c7be90faa675e3020b3b09e20e35083ce5c591d3c89ad2d2f7250c1ec7"
+    },
+    {
+     "path": "multi_cleaner_5_litre/textures/multi_cleaner_5_litre_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 1225345,
+     "sha256": "30ed107fc86fe1206f4c3ffa620f71ffb1d62f58499435834f98b90ed15494a7"
+    },
+    {
+     "path": "multi_cleaner_5_litre/textures/multi_cleaner_5_litre_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 1019427,
+     "sha256": "4f3a905f123b4faf2db4cd5b06d8b93e2f570e5c808452368509aabca0c0c828"
+    },
+    {
+     "path": "multi_cleaner_5_litre/preview.webp",
+     "role": "preview-source",
+     "bytes": 30810,
+     "sha256": "2fe3d6a134bf56381ef2d7cc8c2604717061e93842fcdd55ec5f7eae99e8c424"
+    }
+   ],
+   "bytes": 4259391,
+   "kit_bytes": 4228581,
+   "notes": "Blue 'Handy Randy' multi-cleaner jug with moulded handle and white cap (219x105x300 mm). Reads immediately as a big laundry-chemical jug; lived-in utility-room scale. Source polycount reported by Poly Haven: 4332 faces."
+  },
+  {
+   "id": "bleach_bottle",
+   "name": "Bleach Bottle",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "bottles",
+   "role": "third shelf bottle (magenta/purple accent)",
+   "category": "Containers & Storage/Cans, Tins & Bottles/Cleaning & Chemical Bottles",
+   "source_url": "https://polyhaven.com/a/bleach_bottle",
+   "api_url": "https://api.polyhaven.com/info/bleach_bottle",
+   "creator": "James Ray Cock",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    88.4,
+    61.2,
+    293.7
+   ],
+   "polycount": 4052,
+   "gltf_summary": {
+    "meshes": 1,
+    "nodes": 1,
+    "mesh_nodes": 1,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "bleach_bottle.bin",
+     "textures/bleach_bottle_01_nor_gl_2k.jpg",
+     "textures/bleach_bottle_01_diff_2k.jpg",
+     "textures/bleach_bottle_01_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.088,
+     0.294,
+     0.061
+    ],
+    "single_mesh_node": true
+   },
+   "description": "Free 8K model of a purple plastic bleach bottle with angled spout, screw cap and worn label. Realistic PBR wear, ideal for shed, garage or janitorial scenes.",
+   "files": [
+    {
+     "path": "bleach_bottle/bleach_bottle_2k.gltf",
+     "role": "model",
+     "bytes": 2784,
+     "sha256": "35360c4f83a7e06a48375038d35fb2ab914d0dbf3896198bb4acd4ae63ff3756"
+    },
+    {
+     "path": "bleach_bottle/textures/bleach_bottle_01_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 1273918,
+     "sha256": "f42b27c6900a21d421881fb1034faca18bbdbcd59bad7a8b7680400d490780e6"
+    },
+    {
+     "path": "bleach_bottle/textures/bleach_bottle_01_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 1644609,
+     "sha256": "a41d7bfe7c6e970aa406f9085920fba5f037076c65d49f51c1d3134af1c45daa"
+    },
+    {
+     "path": "bleach_bottle/bleach_bottle.bin",
+     "role": "model-bin",
+     "bytes": 106328,
+     "sha256": "2b223425b640f6da3924698a5b94ed4ad31e7fef08fa9cfa0004a096b0b5727e"
+    },
+    {
+     "path": "bleach_bottle/textures/bleach_bottle_01_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 901333,
+     "sha256": "a2d200b08852feea4dfe57798f0d8830a59dc88354050822e84d9623d35b401c"
+    },
+    {
+     "path": "bleach_bottle/preview.webp",
+     "role": "preview-source",
+     "bytes": 18552,
+     "sha256": "fc158cac83d48a396179182e11728dd41f9d8d9fe27bc86703bafbb960fc20d8"
+    }
+   ],
+   "bytes": 3947524,
+   "kit_bytes": 3928972,
+   "notes": "Slim magenta bleach bottle with blue cap (88x61x293 mm). Good secondary shelf bottle or floor cluster by the hoses. Source polycount reported by Poly Haven: 4052 faces."
+  },
+  {
+   "id": "plastic_bottle_gallon",
+   "name": "Plastic Bottle Gallon",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "bottles",
+   "role": "generic empty detergent gallon (relabel/relight friendly)",
+   "category": "Containers & Storage/Cans, Tins & Bottles/Jugs & Bottles",
+   "source_url": "https://polyhaven.com/a/plastic_bottle_gallon",
+   "api_url": "https://api.polyhaven.com/info/plastic_bottle_gallon",
+   "creator": "Rahul Chaudhary",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    166.3,
+    126.4,
+    274.5
+   ],
+   "polycount": 13728,
+   "gltf_summary": {
+    "meshes": 1,
+    "nodes": 1,
+    "mesh_nodes": 1,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "plastic_bottle_gallon.bin",
+     "textures/plastic_bottle_gallon_nor_gl_2k.jpg",
+     "textures/plastic_bottle_gallon_diff_2k.jpg",
+     "textures/plastic_bottle_gallon_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.166,
+     0.274,
+     0.126
+    ],
+    "single_mesh_node": true
+   },
+   "description": "Free 8K model of a weathered off-white plastic gallon jug with integrated handle, scuffs, dirt and rusty stains, scratched, dented and worn neck threads.",
+   "files": [
+    {
+     "path": "plastic_bottle_gallon/plastic_bottle_gallon_2k.gltf",
+     "role": "model",
+     "bytes": 2868,
+     "sha256": "3fcc3e7a02491d07f344bdf490967f8262f91151fc23e375968ae9a6b08b941e"
+    },
+    {
+     "path": "plastic_bottle_gallon/textures/plastic_bottle_gallon_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 1914678,
+     "sha256": "ae936236becf6b996abc834a2d76746359b96fd44a4479c482282f22c6957715"
+    },
+    {
+     "path": "plastic_bottle_gallon/textures/plastic_bottle_gallon_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 1122154,
+     "sha256": "1f4e8fc0530c855ca0b4396a7af437490bbe11132fea572fc4b0accd4adc8ead"
+    },
+    {
+     "path": "plastic_bottle_gallon/plastic_bottle_gallon.bin",
+     "role": "model-bin",
+     "bytes": 313632,
+     "sha256": "b1b6177d5f54389102442aeaef488364a685d0c2320aa8911abce9b7c97a15a8"
+    },
+    {
+     "path": "plastic_bottle_gallon/textures/plastic_bottle_gallon_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 1041743,
+     "sha256": "396c3f59b8715a1c5a306c6961c8237cb21f2a745eae741ec5f1c034daf62813"
+    },
+    {
+     "path": "plastic_bottle_gallon/preview.webp",
+     "role": "preview-source",
+     "bytes": 17062,
+     "sha256": "d59ddf4b9940eb2d8e6e39c7254ef41906ab6564388e13c085dd2c95212904b8"
+    }
+   ],
+   "bytes": 4412137,
+   "kit_bytes": 4395075,
+   "notes": "Unbranded white translucent plastic gallon jug (166x126x274 mm) with moulded handle and worn surface. Best base for a generic detergent look (no brand text to fight). Source polycount reported by Poly Haven: 13728 faces."
+  },
+  {
+   "id": "drain_cleaner",
+   "name": "Drain Cleaner",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "bottles",
+   "role": "utility plumbing bottle (yellow accent)",
+   "category": "Containers & Storage/Cans, Tins & Bottles/Cleaning & Chemical Bottles",
+   "source_url": "https://polyhaven.com/a/drain_cleaner",
+   "api_url": "https://api.polyhaven.com/info/drain_cleaner",
+   "creator": "James Ray Cock",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    165.4,
+    56.3,
+    178.6
+   ],
+   "polycount": 4338,
+   "gltf_summary": {
+    "meshes": 1,
+    "nodes": 1,
+    "mesh_nodes": 1,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "drain_cleaner.bin",
+     "textures/drain_cleaner_nor_gl_2k.jpg",
+     "textures/drain_cleaner_diff_2k.jpg",
+     "textures/drain_cleaner_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.165,
+     0.179,
+     0.056
+    ],
+    "single_mesh_node": true
+   },
+   "description": "Free 8K model of a worn yellow drain cleaner jug - grungy plastic bottle with red cap, label and scuffs; ideal for industrial, plumbing and workshop scenes.",
+   "files": [
+    {
+     "path": "drain_cleaner/drain_cleaner_2k.gltf",
+     "role": "model",
+     "bytes": 2793,
+     "sha256": "6b3f155ddf26f13aed848c06cb177f916658a91ed740bc1ca16342cffecd0bad"
+    },
+    {
+     "path": "drain_cleaner/textures/drain_cleaner_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 1488846,
+     "sha256": "6a7377666a9d7832b0e9dffa2a8c2a2e6c94e80fff91dfb2c8026b41a076d2d4"
+    },
+    {
+     "path": "drain_cleaner/textures/drain_cleaner_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 2280392,
+     "sha256": "6710cec71fcf7a329e223b4448f67f5c1cc3abe4ff41c640c6842bd6a473fc42"
+    },
+    {
+     "path": "drain_cleaner/textures/drain_cleaner_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 2041684,
+     "sha256": "b1aa14b763cae1b7ad23859008f22c1761ece81f0cc83e57f804bd21e3d9d668"
+    },
+    {
+     "path": "drain_cleaner/drain_cleaner.bin",
+     "role": "model-bin",
+     "bytes": 121708,
+     "sha256": "c081c5391edcc472aaadc51cc27e94774dd03f2ef77963c4f61d8195c6a1e6ae"
+    },
+    {
+     "path": "drain_cleaner/preview.webp",
+     "role": "preview-source",
+     "bytes": 38908,
+     "sha256": "e1fa015dd2125407a187c1ab65e890568e041336ec16f7eb6ee9e89f9422073f"
+    }
+   ],
+   "bytes": 5974331,
+   "kit_bytes": 5935423,
+   "notes": "Yellow 'Drain Unblocker' bottle with red cap (165x56x178 mm); old-style shed/utility product, ties to hoses/drain theme. Source polycount reported by Poly Haven: 4338 faces."
+  },
+  {
+   "id": "jug_01",
+   "name": "Jug 01",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "bottles",
+   "role": "ceramic pitcher (shelf/lived-in prop)",
+   "category": "Food & Kitchen/Tableware/Jugs & Pitchers",
+   "source_url": "https://polyhaven.com/a/jug_01",
+   "api_url": "https://api.polyhaven.com/info/jug_01",
+   "creator": "Kuutti Siitonen",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    275.3,
+    167.5,
+    211.3
+   ],
+   "polycount": 5770,
+   "gltf_summary": {
+    "meshes": 1,
+    "nodes": 1,
+    "mesh_nodes": 1,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "jug_01.bin",
+     "textures/jug_01_nor_gl_2k.jpg",
+     "textures/jug_01_diff_2k.jpg",
+     "textures/jug_01_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.275,
+     0.211,
+     0.168
+    ],
+    "single_mesh_node": true
+   },
+   "description": "Free 8K model of a white ceramic milk jug featuring glossy antique glazing, a metallic rim, rounded handle, and a hand-painted pink tulip bouquet decal.",
+   "files": [
+    {
+     "path": "jug_01/jug_01_2k.gltf",
+     "role": "model",
+     "bytes": 2612,
+     "sha256": "4ac09cde8eae1f4f338430833f62eba5619b74eb8f9d0c72a292247fcdd9fc63"
+    },
+    {
+     "path": "jug_01/textures/jug_01_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 403384,
+     "sha256": "25cf8bcc5100126741496b42104eac50369016692892403826f8c9c804df6254"
+    },
+    {
+     "path": "jug_01/textures/jug_01_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 2600319,
+     "sha256": "d6e7bbe6c0bb3c1fa2ba7d13d587bded40ef76275d19ad2c7b59076e271ba7d6"
+    },
+    {
+     "path": "jug_01/jug_01.bin",
+     "role": "model-bin",
+     "bytes": 137084,
+     "sha256": "2dd3772547ae41cc7beeaa5f002e741cfe2c014ed4717731c5076810154bedb9"
+    },
+    {
+     "path": "jug_01/textures/jug_01_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 1686960,
+     "sha256": "23582ddf55627f7920ce32edc14f465f67aa938d3fde0247f4564278c00211b1"
+    },
+    {
+     "path": "jug_01/preview.webp",
+     "role": "preview-source",
+     "bytes": 41242,
+     "sha256": "cd9b57137e19e4695d6905dfc8e1619195bf5e6a32d7217a98febb3dd22423cb"
+    }
+   ],
+   "bytes": 4871601,
+   "kit_bytes": 4830359,
+   "notes": "White ceramic jug with floral decal (275x167x211 mm); country/utility shelf prop for warm lived-in dressing. Source polycount reported by Poly Haven: 5770 faces."
+  },
+  {
+   "id": "pot_enamel_01",
+   "name": "Pot Enamel 01",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "bottles",
+   "role": "enamel pot/storage vessel",
+   "category": "Food & Kitchen/Cookware/Pots & Pans",
+   "source_url": "https://polyhaven.com/a/pot_enamel_01",
+   "api_url": "https://api.polyhaven.com/info/pot_enamel_01",
+   "creator": "Kuutti Siitonen",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    262.9,
+    180.5,
+    178.3
+   ],
+   "polycount": 11416,
+   "gltf_summary": {
+    "meshes": 2,
+    "nodes": 2,
+    "mesh_nodes": 2,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "pot_enamel_01.bin",
+     "textures/pot_enamel_01_nor_gl_2k.jpg",
+     "textures/pot_enamel_01_diff_2k.jpg",
+     "textures/pot_enamel_01_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.263,
+     0.178,
+     0.18
+    ],
+    "single_mesh_node": false
+   },
+   "description": "Free 8K enamel pot model, dark brown with worn scuffs, lid and rounded handles, decorated with bold red-orange flame-like pattern around the base.",
+   "files": [
+    {
+     "path": "pot_enamel_01/pot_enamel_01_2k.gltf",
+     "role": "model",
+     "bytes": 4018,
+     "sha256": "8a3be956ce81841cc5bcb54f37087a3745fefa8ef7a63964611938f812426907"
+    },
+    {
+     "path": "pot_enamel_01/textures/pot_enamel_01_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 1950047,
+     "sha256": "c269317af0bb2ca32a3ff0a53bbf85806063d68883f4c9c4202f816d9343ea79"
+    },
+    {
+     "path": "pot_enamel_01/textures/pot_enamel_01_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 1902299,
+     "sha256": "2210d30c882ab6f76d5013c91c47e437b8b17468104791a3fb06f9aa2c371e9c"
+    },
+    {
+     "path": "pot_enamel_01/textures/pot_enamel_01_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 1776502,
+     "sha256": "6621c0caba158b53ba9b16518b3a8095461b85c1861348d44556ef6f0a191866"
+    },
+    {
+     "path": "pot_enamel_01/pot_enamel_01.bin",
+     "role": "model-bin",
+     "bytes": 270448,
+     "sha256": "134771c9f71269f791ad9e52910f25542e94b5e83adff1c9acc620c93d486d13"
+    },
+    {
+     "path": "pot_enamel_01/preview.webp",
+     "role": "preview-source",
+     "bytes": 30070,
+     "sha256": "315e18011476e75eb916ee623b4db88fdac4a349d47b18d0912da5cce9ca0907"
+    }
+   ],
+   "bytes": 5933384,
+   "kit_bytes": 5903314,
+   "notes": "Brown enamel pot with flame motif (262x180x178 mm); lived-in storage pot for shelf or wicker basket grouping. Source polycount reported by Poly Haven: 11416 faces."
+  },
+  {
+   "id": "painted_wooden_cabinet",
+   "name": "Painted Wooden Cabinet",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "cabinet",
+   "role": "HERO sink-base / utility cabinet stand-in",
+   "category": "Furniture/Storage Furniture/Cabinets & Cupboards",
+   "source_url": "https://polyhaven.com/a/painted_wooden_cabinet",
+   "api_url": "https://api.polyhaven.com/info/painted_wooden_cabinet",
+   "creator": "Kirill Sannikov",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    1194.7,
+    616.6,
+    1181.9
+   ],
+   "polycount": 2227,
+   "gltf_summary": {
+    "meshes": 5,
+    "nodes": 5,
+    "mesh_nodes": 5,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "painted_wooden_cabinet.bin",
+     "textures/painted_wooden_cabinet_nor_gl_2k.jpg",
+     "textures/painted_wooden_cabinet_diff_2k.jpg",
+     "textures/painted_wooden_cabinet_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     1.195,
+     1.561,
+     0.644
+    ],
+    "single_mesh_node": false
+   },
+   "description": "Free 4K model: a weathered painted wooden cabinet with chipped farmhouse paint, colonial details, two drawers and double-door storage - rustic, antique character.",
+   "files": [
+    {
+     "path": "painted_wooden_cabinet/painted_wooden_cabinet_2k.gltf",
+     "role": "model",
+     "bytes": 9253,
+     "sha256": "0f2153a2a10fc78a8670a3f11027155b09ee0a11e1ba2a25f616e440b95ad56b"
+    },
+    {
+     "path": "painted_wooden_cabinet/textures/painted_wooden_cabinet_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 1864160,
+     "sha256": "7ca37c5a81684c53181bc6d523ac7dfe983d737787bcda379517d14c8105c2be"
+    },
+    {
+     "path": "painted_wooden_cabinet/textures/painted_wooden_cabinet_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 2638553,
+     "sha256": "295ae8c562e3a75379558a4620ef4c06c67385db7a863e6a0b35a2ca73ee1a59"
+    },
+    {
+     "path": "painted_wooden_cabinet/painted_wooden_cabinet.bin",
+     "role": "model-bin",
+     "bytes": 78072,
+     "sha256": "1023d773d84c42f2709ec297247d90b0e2833e37241fbe852e2f33b41ae10cda"
+    },
+    {
+     "path": "painted_wooden_cabinet/textures/painted_wooden_cabinet_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 2228994,
+     "sha256": "4dedb866c4a86d0c32fde3f77736e74440b0f95a90128d0526ea5bad61b1519d"
+    },
+    {
+     "path": "painted_wooden_cabinet/preview.webp",
+     "role": "preview-source",
+     "bytes": 44196,
+     "sha256": "e537272133d4796e0a8474ecd2276aaa0805c1c500ed3ea994658b087b80e397"
+    }
+   ],
+   "bytes": 6863228,
+   "kit_bytes": 6819032,
+   "notes": "White distressed two-door painted cabinet with dark wood top and black knobs (1194x616x1181 mm). Closest free match to a farmhouse utility/sink cabinet; no basin so pair with separately sourced/modelled sink+faucet. Source polycount reported by Poly Haven: 2227 faces."
+  },
+  {
+   "id": "steel_frame_shelves_01",
+   "name": "Steel Frame Shelves 01",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "cabinet",
+   "role": "HERO open shelving over/next to machine",
+   "category": "Furniture/Storage Furniture/Shelving & Bookcases",
+   "source_url": "https://polyhaven.com/a/steel_frame_shelves_01",
+   "api_url": "https://api.polyhaven.com/info/steel_frame_shelves_01",
+   "creator": "James Ray Cock",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    1097.4,
+    502.1,
+    2140.5
+   ],
+   "polycount": 4348,
+   "gltf_summary": {
+    "meshes": 1,
+    "nodes": 1,
+    "mesh_nodes": 1,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "steel_frame_shelves_01.bin",
+     "textures/steel_frame_shelves_01_nor_gl_2k.jpg",
+     "textures/steel_frame_shelves_01_diff_2k.jpg",
+     "textures/steel_frame_shelves_01_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     10.974,
+     21.405,
+     5.021
+    ],
+    "single_mesh_node": true
+   },
+   "description": "Free 8K model of a modern industrial steel-frame shelf with five wooden planks, sturdy metal frame and clean lines, ideal for commercial or home interiors.",
+   "files": [
+    {
+     "path": "steel_frame_shelves_01/steel_frame_shelves_01_2k.gltf",
+     "role": "model",
+     "bytes": 2766,
+     "sha256": "42c992b86966deace163e701fb45df82743d42716eefbedb533e550bcc879b6b"
+    },
+    {
+     "path": "steel_frame_shelves_01/textures/steel_frame_shelves_01_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 1679686,
+     "sha256": "f13b689662757c99dce62503fa98baa54d5c8aec1597fce1ab7c5b8d5a77f721"
+    },
+    {
+     "path": "steel_frame_shelves_01/textures/steel_frame_shelves_01_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 1350248,
+     "sha256": "bb5db1bdc40938b7f949d773ffdf4c7d2d8319b285ab291173676114ddb91c7b"
+    },
+    {
+     "path": "steel_frame_shelves_01/steel_frame_shelves_01.bin",
+     "role": "model-bin",
+     "bytes": 142312,
+     "sha256": "306d7e72d12a5d3047b8a189f8d0add51075eaf7f51f935286fda4e1c16dd066"
+    },
+    {
+     "path": "steel_frame_shelves_01/textures/steel_frame_shelves_01_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 2393901,
+     "sha256": "6aeca77df7c022bec768212cba95011ce4fc67555c5e039e22542db171492a4f"
+    },
+    {
+     "path": "steel_frame_shelves_01/preview.webp",
+     "role": "preview-source",
+     "bytes": 36122,
+     "sha256": "b0683e852757168199621ddb3acb914778c8704b93f908ba561e42d26db8bd3e"
+    }
+   ],
+   "bytes": 5605035,
+   "kit_bytes": 5568913,
+   "notes": "Black steel frame with warm pine shelves (1097x502x2140 mm), contemporary utility/laundry shelving. Holds bottles, baskets, towels, clock. Source polycount reported by Poly Haven: 4348 faces."
+  },
+  {
+   "id": "drawer_cabinet",
+   "name": "Drawer Cabinet",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "cabinet",
+   "role": "tall drawer/broom storage cabinet",
+   "category": "Furniture/Storage Furniture/Drawers & Dressers",
+   "source_url": "https://polyhaven.com/a/drawer_cabinet",
+   "api_url": "https://api.polyhaven.com/info/drawer_cabinet",
+   "creator": "Ulan Cabanilla",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    1141.1,
+    488.1,
+    1881.3
+   ],
+   "polycount": 26406,
+   "gltf_summary": {
+    "meshes": 5,
+    "nodes": 5,
+    "mesh_nodes": 5,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "drawer_cabinet.bin",
+     "textures/drawer_cabinet_nor_gl_2k.jpg",
+     "textures/drawer_cabinet_diff_2k.jpg",
+     "textures/drawer_cabinet_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     1.141,
+     1.881,
+     0.488
+    ],
+    "single_mesh_node": false
+   },
+   "description": "Free 4K modern drawer cabinet featuring warm wood drawers and shelves, slim black metal frame, four horizontal drawers, and open shelving.",
+   "files": [
+    {
+     "path": "drawer_cabinet/drawer_cabinet_2k.gltf",
+     "role": "model",
+     "bytes": 8031,
+     "sha256": "5daedfc7f16b6bef0da212b4904aca449f07a8dbad2ddca18bbfb979caeda31f"
+    },
+    {
+     "path": "drawer_cabinet/textures/drawer_cabinet_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 382840,
+     "sha256": "b0d86115d9b8d9c85fc9c787c56dc32e573b64a8ae1d3d5a82268f540c820f0b"
+    },
+    {
+     "path": "drawer_cabinet/textures/drawer_cabinet_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 337575,
+     "sha256": "5424a0f1e41f3f1ade8c9bd7d04c6baf74e09ee36bf51d4694aee46a7238602d"
+    },
+    {
+     "path": "drawer_cabinet/textures/drawer_cabinet_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 541585,
+     "sha256": "e877963d22e48a46d58c15af60c7c48690d33881b19fb892f21aea3098119f6b"
+    },
+    {
+     "path": "drawer_cabinet/drawer_cabinet.bin",
+     "role": "model-bin",
+     "bytes": 798852,
+     "sha256": "3460b9fe00ffbe779b7f7f2de3b159c214cfec275c06194add0eebd951ee14e9"
+    },
+    {
+     "path": "drawer_cabinet/preview.webp",
+     "role": "preview-source",
+     "bytes": 40696,
+     "sha256": "e608d9d4d528bccdc42a2736052a90f824320dabf1cc882c9b7ef2e0ec9f36d9"
+    }
+   ],
+   "bytes": 2109579,
+   "kit_bytes": 2068883,
+   "notes": "Wood drawer cabinet on black steel frame (1141x488x1881 mm), contemporary warm storage tower; alternate to painted cabinet. Source polycount reported by Poly Haven: 26406 faces."
+  },
+  {
+   "id": "wooden_display_shelves_01",
+   "name": "Wooden Display Shelves 01",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "cabinet",
+   "role": "pine cubby shelf (warm wood alternative)",
+   "category": "Furniture/Storage Furniture/Shelving & Bookcases",
+   "source_url": "https://polyhaven.com/a/wooden_display_shelves_01",
+   "api_url": "https://api.polyhaven.com/info/wooden_display_shelves_01",
+   "creator": "James Ray Cock",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    1077.8,
+    371.5,
+    1556.2
+   ],
+   "polycount": 3174,
+   "gltf_summary": {
+    "meshes": 4,
+    "nodes": 4,
+    "mesh_nodes": 4,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "wooden_display_shelves_01.bin",
+     "textures/wooden_display_shelves_01_nor_gl_2k.jpg",
+     "textures/wooden_display_shelves_01_diff_2k.jpg",
+     "textures/wooden_display_shelves_01_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.372,
+     1.556,
+     1.078
+    ],
+    "single_mesh_node": false
+   },
+   "description": "Free 8K model - modern pine display shelf with nine square cubbies and three lower bins; clean, minimalist bookshelf for home or retail displays.",
+   "files": [
+    {
+     "path": "wooden_display_shelves_01/wooden_display_shelves_01_2k.gltf",
+     "role": "model",
+     "bytes": 6795,
+     "sha256": "b3a7633c2c341ee459d7235549671696b5466513ee1d26bfcc6fc0b05cb97b4d"
+    },
+    {
+     "path": "wooden_display_shelves_01/textures/wooden_display_shelves_01_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 474742,
+     "sha256": "532b4fc7e9147cc35287cbc4796e789c3973f916b53019ff0fa10c068f96e056"
+    },
+    {
+     "path": "wooden_display_shelves_01/wooden_display_shelves_01.bin",
+     "role": "model-bin",
+     "bytes": 105988,
+     "sha256": "e6c000a780626e618c1f1c0c1ec2ec29e1452e7824055ba53b40963d857edfbe"
+    },
+    {
+     "path": "wooden_display_shelves_01/textures/wooden_display_shelves_01_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 569358,
+     "sha256": "f2240882e5c67fac0a79843628633857375852f171c13bc02603c93686b6933f"
+    },
+    {
+     "path": "wooden_display_shelves_01/textures/wooden_display_shelves_01_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 253878,
+     "sha256": "266eaa323e91dcf42e8c30bf9850da39fead76f589f1ff52c5a2f9a3b546e504"
+    },
+    {
+     "path": "wooden_display_shelves_01/preview.webp",
+     "role": "preview-source",
+     "bytes": 33764,
+     "sha256": "91bb1ec1b196d6e4645ffe82b3ad81449b9a04d439a2bdf9f821e0df1671ea69"
+    }
+   ],
+   "bytes": 1444525,
+   "kit_bytes": 1410761,
+   "notes": "Warm pine cubby display shelf (1077x371x1556 mm); good wall shelf / towel + bottle cubbies. Source polycount reported by Poly Haven: 3174 faces."
+  },
+  {
+   "id": "worn_metal_rack",
+   "name": "Worn Metal Rack",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "cabinet",
+   "role": "utility metal rack (shed/garage flavour)",
+   "category": "Furniture/Storage Furniture/Shelving & Bookcases",
+   "source_url": "https://polyhaven.com/a/worn_metal_rack",
+   "api_url": "https://api.polyhaven.com/info/worn_metal_rack",
+   "creator": "Luca B",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    915.4,
+    600.0,
+    1900.0
+   ],
+   "polycount": 6372,
+   "gltf_summary": {
+    "meshes": 1,
+    "nodes": 1,
+    "mesh_nodes": 1,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "worn_metal_rack.bin",
+     "textures/worn_metal_rack_nor_gl_2k.jpg",
+     "textures/worn_metal_rack_diff_2k.jpg",
+     "textures/worn_metal_rack_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.915,
+     1.9,
+     0.6
+    ],
+    "single_mesh_node": true
+   },
+   "description": "Free 8K model: aged metal rack with green painted frame and four dusty shelves. Realistic rust, chips and dents, with faint labels for a gritty look.",
+   "files": [
+    {
+     "path": "worn_metal_rack/worn_metal_rack_2k.gltf",
+     "role": "model",
+     "bytes": 2796,
+     "sha256": "cec4dab53535d3bf36ae47485917dfacbd670b75c39467c1d0a8faf206540802"
+    },
+    {
+     "path": "worn_metal_rack/textures/worn_metal_rack_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 1761299,
+     "sha256": "dab6e92bd938e5ce0ddccba9f948ee64c585c87cec797ec9211cabe9ae1c663d"
+    },
+    {
+     "path": "worn_metal_rack/textures/worn_metal_rack_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 2201125,
+     "sha256": "7ffcb11dc334a424c77154ef2dcbc310a1dba0eebfc6f7b9e52bb3c99fc75961"
+    },
+    {
+     "path": "worn_metal_rack/textures/worn_metal_rack_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 2554965,
+     "sha256": "1f88a4c7d864e533a1556f82334d5a0b9494172494287ec657b82527abbe48ea"
+    },
+    {
+     "path": "worn_metal_rack/worn_metal_rack.bin",
+     "role": "model-bin",
+     "bytes": 269400,
+     "sha256": "b8cfa4138b7c0e0e69738c6f24dec7fecdc2f336f524312db48167816776fd13"
+    },
+    {
+     "path": "worn_metal_rack/preview.webp",
+     "role": "preview-source",
+     "bytes": 35062,
+     "sha256": "9a0e075e598b281367ea17d0afce00fa92e21dc90abcabeb5ed0a6534621f740"
+    }
+   ],
+   "bytes": 6824647,
+   "kit_bytes": 6789585,
+   "notes": "Worn grey-green painted metal rack, 5 shelves (915x600x1899 mm); works for a slightly worn utility-room corner. Source polycount reported by Poly Haven: 6372 faces."
+  },
+  {
+   "id": "wall_clock",
+   "name": "Wall Clock",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "clock",
+   "role": "HERO wall clock",
+   "category": "Decor & Art/Wall Decor/Wall Clocks",
+   "source_url": "https://polyhaven.com/a/wall_clock",
+   "api_url": "https://api.polyhaven.com/info/wall_clock",
+   "creator": "PierreB3D",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    320.5,
+    47.2,
+    320.5
+   ],
+   "polycount": 3658,
+   "gltf_summary": {
+    "meshes": 4,
+    "nodes": 4,
+    "mesh_nodes": 4,
+    "materials": 2,
+    "images": 4,
+    "external_refs": [
+     "wall_clock.bin",
+     "textures/wall_clock_nor_gl_2k.jpg",
+     "textures/wall_clock_diff_2k.jpg",
+     "textures/wall_clock_arm_2k.jpg",
+     "textures/wall_clock_glass_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.32,
+     0.32,
+     0.047
+    ],
+    "single_mesh_node": false
+   },
+   "description": "Free 4K model of a modern wall clock with a worn metal bezel, clear glass, bold numerals, gray hour/minute hands, and a slim red second hand on a clean dial.",
+   "files": [
+    {
+     "path": "wall_clock/wall_clock_2k.gltf",
+     "role": "model",
+     "bytes": 9008,
+     "sha256": "6c961d2d74dd3d5c175dca01a0b064e4c83bece262c459e730df9120b6ba85ee"
+    },
+    {
+     "path": "wall_clock/textures/wall_clock_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 866785,
+     "sha256": "f51a9339cdfdb2d7253a6355e6fcafb1a0cb318f4bdcb3f944e21597182ae31c"
+    },
+    {
+     "path": "wall_clock/textures/wall_clock_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 1365701,
+     "sha256": "21cbd3829b6ba34bf28b1f3c5aca8a0238cd33f3ce410db62d2c071ce34cc3ee"
+    },
+    {
+     "path": "wall_clock/textures/wall_clock_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 1467693,
+     "sha256": "64abb99936b15516db3c6792218fedcf03fea79a1d9d857a24ce4da6dcd8bcff"
+    },
+    {
+     "path": "wall_clock/textures/wall_clock_glass_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 1063371,
+     "sha256": "674521e856529e2f29bac20316648accb9bcf3e513a48ea2d133781df3f23533"
+    },
+    {
+     "path": "wall_clock/wall_clock.bin",
+     "role": "model-bin",
+     "bytes": 132412,
+     "sha256": "61d9fe03e871508230160de546ef505f3f4405b1e82c167536945a483a8bb639"
+    },
+    {
+     "path": "wall_clock/preview.webp",
+     "role": "preview-source",
+     "bytes": 34720,
+     "sha256": "ca685b5e8a2fb33906e1f3e58cb1e86b3585c3719130943e52929aa5ce026cd2"
+    }
+   ],
+   "bytes": 4939690,
+   "kit_bytes": 4904970,
+   "notes": "Round 320 mm wall clock, white dial with chrome rim, 3658 tris. Contemporary neutral clock for the wall above the shelf/machine. Source polycount reported by Poly Haven: 3658 faces."
+  },
+  {
+   "id": "hanging_picture_frame_02",
+   "name": "Hanging Picture Frame 02",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "clock",
+   "role": "HERO crooked wall picture (wink prop)",
+   "category": "Decor & Art/Wall Decor/Picture Frames & Art",
+   "source_url": "https://polyhaven.com/a/hanging_picture_frame_02",
+   "api_url": "https://api.polyhaven.com/info/hanging_picture_frame_02",
+   "creator": "James Ray Cock",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    751.8,
+    33.1,
+    500.0
+   ],
+   "polycount": 3678,
+   "gltf_summary": {
+    "meshes": 1,
+    "nodes": 1,
+    "mesh_nodes": 1,
+    "materials": 3,
+    "images": 6,
+    "external_refs": [
+     "hanging_picture_frame_02.bin",
+     "textures/hanging_picture_frame_02_artwork_nor_gl_2k.jpg",
+     "textures/hanging_picture_frame_02_artwork_diff_2k.jpg",
+     "textures/hanging_picture_frame_02_artwork_roughness_2k.jpg",
+     "textures/hanging_picture_frame_02_nor_gl_2k.jpg",
+     "textures/hanging_picture_frame_02_diff_2k.jpg",
+     "textures/hanging_picture_frame_02_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.752,
+     0.5,
+     0.033
+    ],
+    "single_mesh_node": true
+   },
+   "description": "Free 8K model of a vintage wooden hanging picture frame with distressed white finish and faded painted artwork - perfect for decorative wall scenes and period interiors.",
+   "files": [
+    {
+     "path": "hanging_picture_frame_02/hanging_picture_frame_02_2k.gltf",
+     "role": "model",
+     "bytes": 6433,
+     "sha256": "db73af9bc09a74c4ba873d8248422ed23bd1d0e054185fde3ff0a9559a5eb7f9"
+    },
+    {
+     "path": "hanging_picture_frame_02/textures/hanging_picture_frame_02_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 582791,
+     "sha256": "3007b7b902b60df23a182e97f960abe3c577f4063e45c270688cc5cc7613ba2b"
+    },
+    {
+     "path": "hanging_picture_frame_02/textures/hanging_picture_frame_02_artwork_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 432108,
+     "sha256": "92a822e480473a92a481327de111cd00bae94eebb28228567a4c88569e36c918"
+    },
+    {
+     "path": "hanging_picture_frame_02/hanging_picture_frame_02.bin",
+     "role": "model-bin",
+     "bytes": 115080,
+     "sha256": "0ed5813c8b30f63807ffac962e47135d3248b3804e07cb93862c13e29bed83d8"
+    },
+    {
+     "path": "hanging_picture_frame_02/textures/hanging_picture_frame_02_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 419233,
+     "sha256": "16c1e2d401e78595bde03b001eec97fef5a7ff6d1de160e6bb0dfd744c1dc6a6"
+    },
+    {
+     "path": "hanging_picture_frame_02/textures/hanging_picture_frame_02_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 245446,
+     "sha256": "07d7e14ee2cb81f78feb3a16a581795ffa352bf57bcef029e5edace01d039d0b"
+    },
+    {
+     "path": "hanging_picture_frame_02/textures/hanging_picture_frame_02_artwork_roughness_2k.jpg",
+     "role": "texture-other",
+     "bytes": 222104,
+     "sha256": "0551342319b57b44db8ca68408bd70555c065c2a4c29910bcad4e99c5233f5bb"
+    },
+    {
+     "path": "hanging_picture_frame_02/textures/hanging_picture_frame_02_artwork_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 214002,
+     "sha256": "d877cbc16df0f21b9f25027321ddf2d02d451824eafe2d5bf1d03f42d9bc90eb"
+    },
+    {
+     "path": "hanging_picture_frame_02/preview.webp",
+     "role": "preview-source",
+     "bytes": 36630,
+     "sha256": "5ecb95df68d97950e7f48be72b1710fac2ebff08f74250f2c7b2506d964f8c67"
+    }
+   ],
+   "bytes": 2273827,
+   "kit_bytes": 2237197,
+   "notes": "Whitewashed wood frame with sepia bridge art (751x499 mm), simple and contemporary. Primary candidate for the wall picture that tilts crooked at each resonance peak. Source polycount reported by Poly Haven: 3678 faces."
+  },
+  {
+   "id": "fancy_picture_frame_02",
+   "name": "Fancy Picture Frame 02",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "clock",
+   "role": "alternate crooked wall picture (ornate)",
+   "category": "Decor & Art/Wall Decor/Picture Frames & Art",
+   "source_url": "https://polyhaven.com/a/fancy_picture_frame_02",
+   "api_url": "https://api.polyhaven.com/info/fancy_picture_frame_02",
+   "creator": "Rob Tuytel, Rico Cilliers",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    660.6,
+    89.0,
+    771.0
+   ],
+   "polycount": 35102,
+   "gltf_summary": {
+    "meshes": 2,
+    "nodes": 2,
+    "mesh_nodes": 2,
+    "materials": 2,
+    "images": 6,
+    "external_refs": [
+     "fancy_picture_frame_02.bin",
+     "textures/fancy_picture_frame_02_nor_gl_2k.jpg",
+     "textures/fancy_picture_frame_02_diff_2k.jpg",
+     "textures/fancy_picture_frame_02_rough_2k.jpg",
+     "textures/fancy_picture_frame_02_canvas_nor_gl_2k.jpg",
+     "textures/fancy_picture_frame_02_canvas_diff_2k.jpg",
+     "textures/fancy_picture_frame_02_canvas_rough_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.661,
+     0.771,
+     0.089
+    ],
+    "single_mesh_node": false
+   },
+   "description": "Free 8K model: ornate antique gold gilt frame with carved rococo flourishes, worn patina and an inset Dutch oil painting of gabled canal houses.",
+   "files": [
+    {
+     "path": "fancy_picture_frame_02/fancy_picture_frame_02_2k.gltf",
+     "role": "model",
+     "bytes": 5085,
+     "sha256": "2e365c648d78755442ed0673cd4dc648a03ebb0584da882214ecbced09c8d9f2"
+    },
+    {
+     "path": "fancy_picture_frame_02/textures/fancy_picture_frame_02_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 1019316,
+     "sha256": "df5f0ca03df47437eb6cb9efefe9228326c507613bcdf005862ce09c6471f0e6"
+    },
+    {
+     "path": "fancy_picture_frame_02/fancy_picture_frame_02.bin",
+     "role": "model-bin",
+     "bytes": 825908,
+     "sha256": "cc94201d75e5934dce90f3adfe7ab19e63f163bd22e22bf8e594ca8f29ef459e"
+    },
+    {
+     "path": "fancy_picture_frame_02/textures/fancy_picture_frame_02_rough_2k.jpg",
+     "role": "texture-other",
+     "bytes": 675877,
+     "sha256": "b7a2bb39756e45c969ba06148fcede64dd7be76b7a0fde64a312b2f2963fe8c2"
+    },
+    {
+     "path": "fancy_picture_frame_02/textures/fancy_picture_frame_02_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 796246,
+     "sha256": "baf519889eecd41336174a9a656d15bd65db6e5c4418ad46a8a7496a04cbb3bf"
+    },
+    {
+     "path": "fancy_picture_frame_02/textures/fancy_picture_frame_02_canvas_rough_2k.jpg",
+     "role": "texture-other",
+     "bytes": 350054,
+     "sha256": "8258f663ac25d13e296a10506c506499bfa2851962e0c89bb83321c8995ec507"
+    },
+    {
+     "path": "fancy_picture_frame_02/textures/fancy_picture_frame_02_canvas_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 181655,
+     "sha256": "dbb01b95e14af71ca5ed4ac0f56e25e925207c4626af83faa4a4a7b77e896352"
+    },
+    {
+     "path": "fancy_picture_frame_02/textures/fancy_picture_frame_02_canvas_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 388701,
+     "sha256": "91e52f33d426019e6a42c9b58969bd25859823cbef11ba16997fc106cb751576"
+    },
+    {
+     "path": "fancy_picture_frame_02/preview.webp",
+     "role": "preview-source",
+     "bytes": 66160,
+     "sha256": "0bc2f74fecc27dc1715119e006abcccc0890281337e5c687f21009db32e5d927"
+    }
+   ],
+   "bytes": 4309002,
+   "kit_bytes": 4242842,
+   "notes": "Ornate gold/wood frame with old-master style painting (660x771 mm); warmer/period alternative for the wink picture. Source polycount reported by Poly Haven: 35102 faces."
+  },
+  {
+   "id": "rubber_boots",
+   "name": "Rubber Boots",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "dressing",
+   "role": "lived-in laundry/garden prop",
+   "category": "Apparel & Personal Items/Clothing & Footwear/Footwear",
+   "source_url": "https://polyhaven.com/a/rubber_boots",
+   "api_url": "https://api.polyhaven.com/info/rubber_boots",
+   "creator": "L",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    891.4,
+    269.3,
+    373.0
+   ],
+   "polycount": 35004,
+   "gltf_summary": {
+    "meshes": 4,
+    "nodes": 4,
+    "mesh_nodes": 4,
+    "materials": 2,
+    "images": 6,
+    "external_refs": [
+     "rubber_boots.bin",
+     "textures/rubber_boots_nor_gl_2k.jpg",
+     "textures/rubber_boots_diff_2k.jpg",
+     "textures/rubber_boots_arm_2k.jpg",
+     "textures/rubber_boots_dirty_nor_gl_2k.jpg",
+     "textures/rubber_boots_dirty_diff_2k.jpg",
+     "textures/rubber_boots_dirty_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.092,
+     0.373,
+     0.266
+    ],
+    "single_mesh_node": false
+   },
+   "description": "Free 8K model: deep green rubber wellies, glossy shafts with black rims and toe guards, chunky tread soles, subtle seams, scuffs, mud splashes, embossed logo.",
+   "files": [
+    {
+     "path": "rubber_boots/rubber_boots_2k.gltf",
+     "role": "model",
+     "bytes": 6106,
+     "sha256": "1d454fc9d668f4cb1f8c9a80bdbf6c60b1fc187c8759d13928cf6dfbc919a1fb"
+    },
+    {
+     "path": "rubber_boots/textures/rubber_boots_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 694489,
+     "sha256": "b105a0a2ee88452fb0e536a06740fda4c4a537d715132d7c20c8d570fcf88bf4"
+    },
+    {
+     "path": "rubber_boots/textures/rubber_boots_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 475228,
+     "sha256": "edfa6972a7596c601a27398ad3fdaf66d294230cc145ed3b4fe7cb04e20535c5"
+    },
+    {
+     "path": "rubber_boots/textures/rubber_boots_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 366279,
+     "sha256": "8e79aa61d1bac6c9c0212d9de0956118e0880c36b6a9e071037e95d437b05ee1"
+    },
+    {
+     "path": "rubber_boots/textures/rubber_boots_dirty_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 919521,
+     "sha256": "c5166dd02d93899a240da1aa4736524f7131c8542811b3c589b4b69c8e92f39a"
+    },
+    {
+     "path": "rubber_boots/textures/rubber_boots_dirty_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 1052242,
+     "sha256": "67a685564c0a16dfeb996bab01e028a83986f2278db13d7d6cbd2e2120a0198b"
+    },
+    {
+     "path": "rubber_boots/textures/rubber_boots_dirty_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 1338424,
+     "sha256": "403014c471163effa23bfe0f7a8a0aecdb6e4c735a255d80f72db80ff34e2f3e"
+    },
+    {
+     "path": "rubber_boots/rubber_boots.bin",
+     "role": "model-bin",
+     "bytes": 653312,
+     "sha256": "2b0aa0fcf7ed8363bdb9a7f200c64620780ef3581f44b63cc55ef5f7bc6c6a9c"
+    },
+    {
+     "path": "rubber_boots/preview.webp",
+     "role": "preview-source",
+     "bytes": 21140,
+     "sha256": "c49349d91ca83b3d37c6cb0f12b5b9e4c27d34838ca326e7bff22cbad603fdb2"
+    }
+   ],
+   "bytes": 5526741,
+   "kit_bytes": 5505601,
+   "notes": "Pair of green rubber wellies (891x269x373 mm) - sits under the rear window or by the door, bridges laundry room and garden view. Source polycount reported by Poly Haven: 35004 faces."
+  },
+  {
+   "id": "watering_can_metal_01",
+   "name": "Watering Can Metal 01",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "dressing",
+   "role": "garden-window prop",
+   "category": "Tools & Equipment/Garden Tools/Watering & Irrigation",
+   "source_url": "https://polyhaven.com/a/watering_can_metal_01",
+   "api_url": "https://api.polyhaven.com/info/watering_can_metal_01",
+   "creator": "Charles Nderitu",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    191.0,
+    452.3,
+    196.8
+   ],
+   "polycount": 11837,
+   "gltf_summary": {
+    "meshes": 1,
+    "nodes": 1,
+    "mesh_nodes": 1,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "watering_can_metal_01.bin",
+     "textures/watering_can_metal_01_nor_gl_2k.jpg",
+     "textures/watering_can_metal_01_diff_2k.jpg",
+     "textures/watering_can_metal_01_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.191,
+     0.197,
+     0.452
+    ],
+    "single_mesh_node": true
+   },
+   "description": "Free 8K metal watering can with a weathered, scratched patina, subtle dents, embossed bands and a long perforated spout - rustic shed/farmhouse character.",
+   "files": [
+    {
+     "path": "watering_can_metal_01/watering_can_metal_01_2k.gltf",
+     "role": "model",
+     "bytes": 3183,
+     "sha256": "8d6e833fdca566bd3e0e7a53c5fd1e5544f912132ddea00364561a6b9fc8e70f"
+    },
+    {
+     "path": "watering_can_metal_01/watering_can_metal_01.bin",
+     "role": "model-bin",
+     "bytes": 318736,
+     "sha256": "8d8db62f70b3a0a8887dbc31f6507bd2dfb93b2878527cc06362dca766493a32"
+    },
+    {
+     "path": "watering_can_metal_01/textures/watering_can_metal_01_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 2313409,
+     "sha256": "3878590d871c1932478ba85a87f2606836bed667d1e068bee278c8e112032a3d"
+    },
+    {
+     "path": "watering_can_metal_01/textures/watering_can_metal_01_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 3513819,
+     "sha256": "026db74adbfd2667b4ff19f532ec102bc9e695d4775928b791e3e563a463758c"
+    },
+    {
+     "path": "watering_can_metal_01/textures/watering_can_metal_01_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 2920860,
+     "sha256": "bd3b2d0e87ffa021d337e1e3a69d25f88bc4b442b0ce412a52253e86b669997d"
+    },
+    {
+     "path": "watering_can_metal_01/preview.webp",
+     "role": "preview-source",
+     "bytes": 38702,
+     "sha256": "529b4e75cac9eb2dc0b5ab69eff4ad9b3491c9d35c3fade98a19872e0260c8b6"
+    }
+   ],
+   "bytes": 9108709,
+   "kit_bytes": 9070007,
+   "notes": "Vintage galvanised metal watering can (452x191x196 mm); window-sill/floor prop pointing to the garden outside. Source polycount reported by Poly Haven: 11837 faces."
+  },
+  {
+   "id": "wooden_broom",
+   "name": "Wooden Broom",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "dressing",
+   "role": "utility corner prop",
+   "category": "Tools & Equipment/Garden Tools/Brooms & Cleaning",
+   "source_url": "https://polyhaven.com/a/wooden_broom",
+   "api_url": "https://api.polyhaven.com/info/wooden_broom",
+   "creator": "Balen",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    490.2,
+    112.5,
+    1453.6
+   ],
+   "polycount": 14258,
+   "gltf_summary": {
+    "meshes": 3,
+    "nodes": 3,
+    "mesh_nodes": 3,
+    "materials": 2,
+    "images": 4,
+    "external_refs": [
+     "wooden_broom.bin",
+     "textures/wooden_broom_bristles_diff_2k.jpg",
+     "textures/wooden_broom_nor_gl_2k.jpg",
+     "textures/wooden_broom_diff_2k.jpg",
+     "textures/wooden_broom_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.49,
+     1.454,
+     0.113
+    ],
+    "single_mesh_node": false
+   },
+   "description": "Free 4K model of a weathered wooden broom with stiff straw bristles, rusted metal supports, cracked wood grain, and authentic wear.",
+   "files": [
+    {
+     "path": "wooden_broom/wooden_broom_2k.gltf",
+     "role": "model",
+     "bytes": 7588,
+     "sha256": "870bf45e516ac2634f2bfa20abf3c15044b78fb47367f314fc16691f22dcaf61"
+    },
+    {
+     "path": "wooden_broom/textures/wooden_broom_bristles_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 1254969,
+     "sha256": "35e2d4b0b0b3b3af8993f14eebfc41e25cf6d66580614220935dd38a7c335b7a"
+    },
+    {
+     "path": "wooden_broom/textures/wooden_broom_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 3082895,
+     "sha256": "faa3948a9e13fd5301985879531a4f6f3df4f52d8eb40fee71092c86e87d8cf2"
+    },
+    {
+     "path": "wooden_broom/textures/wooden_broom_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 2819763,
+     "sha256": "46baaa98b3eefb7e1321f3f0c38eb583dfe20fe62a9d7deee003e27523cf4c1e"
+    },
+    {
+     "path": "wooden_broom/textures/wooden_broom_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 3341068,
+     "sha256": "f09755ab89a25b8942fd4ae9c733f97981eba0f355aa72814dc1e51d1f37af26"
+    },
+    {
+     "path": "wooden_broom/wooden_broom.bin",
+     "role": "model-bin",
+     "bytes": 508940,
+     "sha256": "35007174a2e19607154914d21f21116aaac67adf152f3f1c4e91163f43d4443e"
+    },
+    {
+     "path": "wooden_broom/preview.webp",
+     "role": "preview-source",
+     "bytes": 34818,
+     "sha256": "10b4449e733973ad6ecaad9441c507194b6bb7ddec833ae9ee34bfe6049aac27"
+    }
+   ],
+   "bytes": 11050041,
+   "kit_bytes": 11015223,
+   "notes": "Wooden broom leaning prop (490x112x1453 mm); lived-in utility corner dressing. Source polycount reported by Poly Haven: 14258 faces."
+  },
+  {
+   "id": "power_box_01",
+   "name": "Power Box 01",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "dressing",
+   "role": "utility wall electrical box",
+   "category": "Industrial & Infrastructure/Electrical/Utility & Power Boxes",
+   "source_url": "https://polyhaven.com/a/power_box_01",
+   "api_url": "https://api.polyhaven.com/info/power_box_01",
+   "creator": "Rico Cilliers, Yann Kervran",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    377.5,
+    418.5,
+    503.1
+   ],
+   "polycount": 21272,
+   "gltf_summary": {
+    "meshes": 2,
+    "nodes": 2,
+    "mesh_nodes": 2,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "power_box_01.bin",
+     "textures/power_box_01_nor_gl_2k.jpg",
+     "textures/power_box_01_diff_2k.jpg",
+     "textures/power_box_01_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.499,
+     0.503,
+     0.095
+    ],
+    "single_mesh_node": false
+   },
+   "description": "Free 8K model of a modern, slightly damaged industrial power box with breakers, switches and exposed wiring - rugged, rigged prop ready for utility, electronics, and industrial scenes.",
+   "files": [
+    {
+     "path": "power_box_01/power_box_01_2k.gltf",
+     "role": "model",
+     "bytes": 4417,
+     "sha256": "c440e5e7f51cb148a5eb8d00f4d973f806817434a675168110cd2bb9cb0a7060"
+    },
+    {
+     "path": "power_box_01/textures/power_box_01_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 2733825,
+     "sha256": "fff3e5b9037375226c10e7625b2d7735029cdae4d926ddc90567e02de61420e0"
+    },
+    {
+     "path": "power_box_01/textures/power_box_01_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 3011906,
+     "sha256": "792a1e04f9ab4740cbde8a70c1b720f4e411afc42d1359b24ab6602ef52d1c33"
+    },
+    {
+     "path": "power_box_01/power_box_01.bin",
+     "role": "model-bin",
+     "bytes": 782096,
+     "sha256": "b46efdf668ec2d4e04ff51604b5f1486caf20df632f442aab62601718058db05"
+    },
+    {
+     "path": "power_box_01/textures/power_box_01_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 1883678,
+     "sha256": "045f04100a6a95bf6d43ea0989545b52008c84dd1d1d238ad0d7fa89789f8d0b"
+    },
+    {
+     "path": "power_box_01/preview.webp",
+     "role": "preview-source",
+     "bytes": 26802,
+     "sha256": "6206c3fab4f57818fd81298d8e75eea7946bbfa0c6e168829174ddc9d8f8f015"
+    }
+   ],
+   "bytes": 8442724,
+   "kit_bytes": 8415922,
+   "notes": "Grey metal fuse/breaker box with labels (377x418x503 mm); credible utility-room wall fixture near the washer/hoses. Source polycount reported by Poly Haven: 21272 faces."
+  },
+  {
+   "id": "plastic_crate_02",
+   "name": "Plastic Crate 02",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "dressing",
+   "role": "yellow plastic crate (laundry storage)",
+   "category": "Containers & Storage/Boxes & Crates/Plastic Crates",
+   "source_url": "https://polyhaven.com/a/plastic_crate_02",
+   "api_url": "https://api.polyhaven.com/info/plastic_crate_02",
+   "creator": "Fabi_G",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    505.5,
+    405.5,
+    254.1
+   ],
+   "polycount": 5840,
+   "gltf_summary": {
+    "meshes": 1,
+    "nodes": 1,
+    "mesh_nodes": 1,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "plastic_crate_02.bin",
+     "textures/plastic_crate_02_nor_gl_2k.jpg",
+     "textures/plastic_crate_02_diff_2k.jpg",
+     "textures/plastic_crate_02_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.506,
+     0.254,
+     0.406
+    ],
+    "single_mesh_node": true
+   },
+   "description": "Free 4K model of a rugged plastic crate with vented sides, stackable ribs, and cutout handles. Adjustable color with subtle scuffs and molded seams.",
+   "files": [
+    {
+     "path": "plastic_crate_02/plastic_crate_02_2k.gltf",
+     "role": "model",
+     "bytes": 2947,
+     "sha256": "08a7097a13c59aec70206d3e7ed6a0f924611814042c016534b4caef44f91b23"
+    },
+    {
+     "path": "plastic_crate_02/textures/plastic_crate_02_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 1643651,
+     "sha256": "6cec50295c73421eb6d170a5cc277d4cbf037715dfe098ab76206cd3e3df3da4"
+    },
+    {
+     "path": "plastic_crate_02/textures/plastic_crate_02_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 1536549,
+     "sha256": "b994b677d3d91c2e40d02e9a38a3bd4a593138dc8325e5a047bb5766a2094c98"
+    },
+    {
+     "path": "plastic_crate_02/textures/plastic_crate_02_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 1919789,
+     "sha256": "d245957a212217e1aaf0bb3130f3e0eee20332326c0661c864dd69e267b7b589"
+    },
+    {
+     "path": "plastic_crate_02/plastic_crate_02.bin",
+     "role": "model-bin",
+     "bytes": 186848,
+     "sha256": "f51696aa04643b5c1948da88be8ce1d4e92596ae4908b0132cd690f8fb8e0b63"
+    },
+    {
+     "path": "plastic_crate_02/preview.webp",
+     "role": "preview-source",
+     "bytes": 61024,
+     "sha256": "2d422c71e427e769cb491bad20d63f0dfd0eb7974258185edf30a118e134e82e"
+    }
+   ],
+   "bytes": 5350808,
+   "kit_bytes": 5289784,
+   "notes": "Yellow stackable plastic crate (505x405x254 mm); laundry/utility storage alternative to wicker or basket liner prop. Source polycount reported by Poly Haven: 5840 faces."
+  },
+  {
+   "id": "potted_plant_01",
+   "name": "Potted Plant 01",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "plants",
+   "role": "HERO interior plant",
+   "category": "Nature/Plants/Potted Plants",
+   "source_url": "https://polyhaven.com/a/potted_plant_01",
+   "api_url": "https://api.polyhaven.com/info/potted_plant_01",
+   "creator": "Rico Cilliers",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    588.9,
+    636.6,
+    1350.8
+   ],
+   "polycount": 96030,
+   "gltf_summary": {
+    "meshes": 4,
+    "nodes": 4,
+    "mesh_nodes": 4,
+    "materials": 2,
+    "images": 6,
+    "external_refs": [
+     "potted_plant_01.bin",
+     "textures/potted_plant_01_pot_nor_gl_2k.jpg",
+     "textures/potted_plant_01_pot_diff_2k.jpg",
+     "textures/potted_plant_01_pot_rough_2k.jpg",
+     "textures/potted_plant_01_leaves_nor_gl_2k.jpg",
+     "textures/potted_plant_01_leaves_diff_2k.jpg",
+     "textures/potted_plant_01_leaves_rough_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.587,
+     1.336,
+     0.634
+    ],
+    "single_mesh_node": false
+   },
+   "description": "Free 8K model of a medium potted plant with lush scalloped green leaves in a weathered terracotta pedestal pot, detailed trunk and gravel-filled soil.",
+   "files": [
+    {
+     "path": "potted_plant_01/potted_plant_01_2k.gltf",
+     "role": "model",
+     "bytes": 7969,
+     "sha256": "41357028b8a7861c596cadc51c8793448c18c42e8d84d834ebe7993b5b30c924"
+    },
+    {
+     "path": "potted_plant_01/textures/potted_plant_01_pot_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 745276,
+     "sha256": "5c85fa6020e1b5a84ea1e6da84261e4fb6f0a94bf48cd6d56fa603de234336fa"
+    },
+    {
+     "path": "potted_plant_01/textures/potted_plant_01_leaves_rough_2k.jpg",
+     "role": "texture-other",
+     "bytes": 348164,
+     "sha256": "77c990375720dcdfd801592c9f0546bc5a2ec99a825879945225080ba291d694"
+    },
+    {
+     "path": "potted_plant_01/potted_plant_01.bin",
+     "role": "model-bin",
+     "bytes": 5345188,
+     "sha256": "a8dd1f7ce75f50dc25bbedc20809da02ee4193815c155b883a329925fa5548f7"
+    },
+    {
+     "path": "potted_plant_01/textures/potted_plant_01_leaves_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 400273,
+     "sha256": "6ff5a44117b77a0ad570a333aea71f04ee735ed9cab9668936f8775da1614c6b"
+    },
+    {
+     "path": "potted_plant_01/textures/potted_plant_01_pot_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 827724,
+     "sha256": "22792283d310a057553e7428739be073720a492c2a288440ab690124462de1e3"
+    },
+    {
+     "path": "potted_plant_01/textures/potted_plant_01_leaves_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 764246,
+     "sha256": "8cde55f644e9092bcaa7976b005c6df1b452714f1e1c57ede8abb8b7c8bb4a1a"
+    },
+    {
+     "path": "potted_plant_01/textures/potted_plant_01_pot_rough_2k.jpg",
+     "role": "texture-other",
+     "bytes": 610864,
+     "sha256": "95154a5693f70802d36691cc284e378e173c56d416506c187725c08a96260503"
+    },
+    {
+     "path": "potted_plant_01/preview.webp",
+     "role": "preview-source",
+     "bytes": 53980,
+     "sha256": "150d939f90da882c976bf4d6d7ac5390252e695af5035d82a0b7cb994979dba4"
+    }
+   ],
+   "bytes": 9103684,
+   "kit_bytes": 9049704,
+   "notes": "Bushy green plant in terracotta pot (588x636x1350 mm, 96k tris); hero interior greenery for the window corner or beside the cabinet. Source polycount reported by Poly Haven: 96030 faces."
+  },
+  {
+   "id": "potted_plant_04",
+   "name": "Potted Plant 04",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "plants",
+   "role": "small shelf plant",
+   "category": "Nature/Plants/Potted Plants",
+   "source_url": "https://polyhaven.com/a/potted_plant_04",
+   "api_url": "https://api.polyhaven.com/info/potted_plant_04",
+   "creator": "James Ray Cock",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    170.3,
+    185.9,
+    267.6
+   ],
+   "polycount": 6097,
+   "gltf_summary": {
+    "meshes": 4,
+    "nodes": 4,
+    "mesh_nodes": 4,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "potted_plant_04.bin",
+     "textures/potted_plant_04_nor_gl_2k.jpg",
+     "textures/potted_plant_04_diff_2k.jpg",
+     "textures/potted_plant_04_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.168,
+     0.267,
+     0.185
+    ],
+    "single_mesh_node": false
+   },
+   "description": "Free 8K potted succulent model - small zebra haworthia in a weathered ceramic pot. Realistic textures and natural detail; ideal for interior decor scenes.",
+   "files": [
+    {
+     "path": "potted_plant_04/potted_plant_04_2k.gltf",
+     "role": "model",
+     "bytes": 7081,
+     "sha256": "3f9502718be285a6614622774a6b19fd9014e2d5e05e6a08f822321dd157e6d5"
+    },
+    {
+     "path": "potted_plant_04/textures/potted_plant_04_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 1804144,
+     "sha256": "088004de42f405aaa5e14b22f9376e066d3b1ba58e957ad7a67a14697f086bcf"
+    },
+    {
+     "path": "potted_plant_04/potted_plant_04.bin",
+     "role": "model-bin",
+     "bytes": 241800,
+     "sha256": "158c1d27503d4845eb3573f00c01ae3f4f77f1d6ca8754c67bf1762745946f7f"
+    },
+    {
+     "path": "potted_plant_04/textures/potted_plant_04_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 2723926,
+     "sha256": "d4ba8dce3a46ab10bf95cf643838222f50778c718fe16acf0f95cba9b599b8a7"
+    },
+    {
+     "path": "potted_plant_04/textures/potted_plant_04_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 1480527,
+     "sha256": "95fed5f61ce04485b9233f81459fa4f2c7e51ed93a96f8e4470a0db75ce16288"
+    },
+    {
+     "path": "potted_plant_04/preview.webp",
+     "role": "preview-source",
+     "bytes": 46966,
+     "sha256": "58506f472d2e25fed713fcde712ab4582c4444c66b6e0b96739fc9cb587a71a0"
+    }
+   ],
+   "bytes": 6304444,
+   "kit_bytes": 6257478,
+   "notes": "Small aloe/succulent in white pot (170x185x267 mm, 6k tris); shelf-top greenery next to the clock/bottles. Source polycount reported by Poly Haven: 6097 faces."
+  },
+  {
+   "id": "planter_pot_clay",
+   "name": "Planter Pot Clay",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "plants",
+   "role": "weathered terracotta pot",
+   "category": "Decor & Art/Vases & Vessels/Terracotta Pots",
+   "source_url": "https://polyhaven.com/a/planter_pot_clay",
+   "api_url": "https://api.polyhaven.com/info/planter_pot_clay",
+   "creator": "Amal Kumar",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    266.0,
+    263.5,
+    221.9
+   ],
+   "polycount": 3080,
+   "gltf_summary": {
+    "meshes": 1,
+    "nodes": 1,
+    "mesh_nodes": 1,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "planter_pot_clay.bin",
+     "textures/planter_pot_clay_nor_gl_2k.jpg",
+     "textures/planter_pot_clay_diff_2k.jpg",
+     "textures/planter_pot_clay_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.266,
+     0.222,
+     0.263
+    ],
+    "single_mesh_node": true
+   },
+   "description": "Free 4K model of a weathered terracotta planter: worn rim, chipped paint, mossy stains and gritty dirt with rough, aged clay surface.",
+   "files": [
+    {
+     "path": "planter_pot_clay/planter_pot_clay_2k.gltf",
+     "role": "model",
+     "bytes": 2813,
+     "sha256": "04d36b78db26de0771456fb88dd5f07db2e2b5b1ab15b81056159bac6ef89299"
+    },
+    {
+     "path": "planter_pot_clay/textures/planter_pot_clay_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 2311213,
+     "sha256": "0f315973c8126a62261660b28b45d7727628a9b3e912c9fd435f99dfd309a25b"
+    },
+    {
+     "path": "planter_pot_clay/planter_pot_clay.bin",
+     "role": "model-bin",
+     "bytes": 78096,
+     "sha256": "effd0a038a75a054e55e2f5f71a84c57c1c6efc4e453ae3e62d4ce5167a2913c"
+    },
+    {
+     "path": "planter_pot_clay/textures/planter_pot_clay_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 2097198,
+     "sha256": "df68fcd5f8be67b2e61f82619a60de71b21176df1e4d19afc2635bc9fc1c70d3"
+    },
+    {
+     "path": "planter_pot_clay/textures/planter_pot_clay_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 1469255,
+     "sha256": "db5ec3351dc70c1148ec11c62abc9613ffb87534e3da4475df391b6589dc41fb"
+    },
+    {
+     "path": "planter_pot_clay/preview.webp",
+     "role": "preview-source",
+     "bytes": 45790,
+     "sha256": "515a98cd808c625521356dffd1290ca36f4fa11c2abb84a781b71c63993b34c2"
+    }
+   ],
+   "bytes": 6004365,
+   "kit_bytes": 5958575,
+   "notes": "Empty weathered terracotta pot (265x263x221 mm); can hold a fern or sit as lived-in garden/utility clutter. Source polycount reported by Poly Haven: 3080 faces."
+  },
+  {
+   "id": "island_tree_02",
+   "name": "Island Tree 02",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "garden",
+   "role": "HERO garden tree (seen through rear-left window)",
+   "category": "Nature/Trees/Coastal Trees",
+   "source_url": "https://polyhaven.com/a/island_tree_02",
+   "api_url": "https://api.polyhaven.com/info/island_tree_02",
+   "creator": "Rob Tuytel, Rico Cilliers",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    8485.5,
+    4078.6,
+    3408.9
+   ],
+   "polycount": 1762064,
+   "gltf_summary": {
+    "meshes": 1,
+    "nodes": 1,
+    "mesh_nodes": 1,
+    "materials": 3,
+    "images": 9,
+    "external_refs": [
+     "island_tree_02.bin",
+     "textures/island_tree_02_nor_gl_2k.jpg",
+     "textures/island_tree_02_diff_2k.jpg",
+     "textures/island_tree_02_arm_2k.jpg",
+     "textures/island_tree_02_leaves_nor_gl_2k.jpg",
+     "textures/island_tree_02_leaves_diff_2k.jpg",
+     "textures/island_tree_02_leaves_arm_2k.jpg",
+     "textures/island_tree_02_branches_nor_gl_2k.jpg",
+     "textures/island_tree_02_branches_diff_2k.jpg",
+     "textures/island_tree_02_branches_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     4.208,
+     3.407,
+     4.071
+    ],
+    "single_mesh_node": true
+   },
+   "description": "Free 8K model of a small coastal island tree with a twisted, weathered trunk and sprawling dense green foliage; detailed bark and branched canopy.",
+   "files": [
+    {
+     "path": "island_tree_02/island_tree_02_2k.gltf",
+     "role": "model",
+     "bytes": 8545,
+     "sha256": "134b85d69f89fa6ad84555999ea02ae28ddf4713d4672e18e03d5917fd43ae62"
+    },
+    {
+     "path": "island_tree_02/textures/island_tree_02_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 4339456,
+     "sha256": "3b088058cd9c8759f1ee223fad90f860257f574ae2ba7401cd4982c687b853cf"
+    },
+    {
+     "path": "island_tree_02/textures/island_tree_02_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 2684467,
+     "sha256": "2ca2706adc5bde6bc46fa4a4680041a1797cf6684a31629259559935a97e0057"
+    },
+    {
+     "path": "island_tree_02/textures/island_tree_02_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 2347246,
+     "sha256": "89e20810f614231578314846acff92821249f4124f4aa6e2f630df45d7acb6b2"
+    },
+    {
+     "path": "island_tree_02/textures/island_tree_02_leaves_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 1378585,
+     "sha256": "efa74b8b59a7466a295bf210505560002990183817b6c33663f3ec0dd438dd73"
+    },
+    {
+     "path": "island_tree_02/textures/island_tree_02_leaves_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 661175,
+     "sha256": "e5c56ca13525aed76572852da5f69ae87cbee9e15abe2e1eff23adf92975f14a"
+    },
+    {
+     "path": "island_tree_02/textures/island_tree_02_leaves_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 1645169,
+     "sha256": "cf4d604711d955d74a13b656bdbf840015ac38a71e24821849efade730634cc6"
+    },
+    {
+     "path": "island_tree_02/textures/island_tree_02_branches_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 2437750,
+     "sha256": "e4cac77b4f35ad47ba4fcdb9061f91acf3318d9889dd259cb5e6e132b0ab60c7"
+    },
+    {
+     "path": "island_tree_02/textures/island_tree_02_branches_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 1476655,
+     "sha256": "52cb2c660983836249e3f31ad286ca1bab8033e93070569b23e1867e3ae70b4d"
+    },
+    {
+     "path": "island_tree_02/textures/island_tree_02_branches_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 1523257,
+     "sha256": "a39d8291ba54adf1ca42f15abe2f622d0ac59fb13c87087a0fabc755b91dfee8"
+    },
+    {
+     "path": "island_tree_02/island_tree_02.bin",
+     "role": "model-bin",
+     "bytes": 40686576,
+     "sha256": "427d69ccc1ea12d1fb9c6af89691563b4a097f39a6f34c15be6e45ef5e5fd4ce"
+    },
+    {
+     "path": "island_tree_02/preview.webp",
+     "role": "preview-source",
+     "bytes": 126010,
+     "sha256": "24b968febf3a3ccc8b7d6e7745c5935eae4323da3348fbc5d7bfe741ee3518a5"
+    }
+   ],
+   "bytes": 59314891,
+   "kit_bytes": 59188881,
+   "notes": "Bushy broadleaf coastal tree, 8.5 m wide x 3.4 m tall, gnarled trunk with layered green canopy (source 1.76M tris; glTF 2K is an optimised export, 56 MB incl. textures). Closest realistic garden tree for outside the rear-left window; may need decimation for realtime. Source polycount reported by Poly Haven: 1762064 faces."
+  },
+  {
+   "id": "shrub_02",
+   "name": "Shrub 02",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "garden",
+   "role": "garden shrub mass",
+   "category": "Nature/Plants/Shrubs & Bushes",
+   "source_url": "https://polyhaven.com/a/shrub_02",
+   "api_url": "https://api.polyhaven.com/info/shrub_02",
+   "creator": "Rico Cilliers",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    5340.9,
+    2060.7,
+    2070.5
+   ],
+   "polycount": 52317,
+   "gltf_summary": {
+    "meshes": 4,
+    "nodes": 4,
+    "mesh_nodes": 4,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "shrub_02.bin",
+     "textures/shrub_02_nor_gl_2k.jpg",
+     "textures/shrub_02_diff_2k.jpg",
+     "textures/shrub_02_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     2.339,
+     1.977,
+     1.793
+    ],
+    "single_mesh_node": false
+   },
+   "description": "Free 4K shrub model with delicate branching stems and narrow lanceolate leaves, realistic low-growing groundcover with subtle color variation and fine detail.",
+   "files": [
+    {
+     "path": "shrub_02/shrub_02_2k.gltf",
+     "role": "model",
+     "bytes": 8083,
+     "sha256": "9ce5762223498bfbaf33d03ef6cf4fdaeeb449cf4745d551e012e7d622a5367e"
+    },
+    {
+     "path": "shrub_02/shrub_02.bin",
+     "role": "model-bin",
+     "bytes": 758692,
+     "sha256": "5c1b79da1cfdbac90599542ccd1f75ba433a3a4d356b1ea03655adb39b0e2c96"
+    },
+    {
+     "path": "shrub_02/textures/shrub_02_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 1039322,
+     "sha256": "52c769baab5a4d33e8967cea904bf57e34f45767ac8de302103d13f726dd0415"
+    },
+    {
+     "path": "shrub_02/textures/shrub_02_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 1667532,
+     "sha256": "015833e2454cb3140730e1b89c12981de26023144df678eb2c88763d572e6250"
+    },
+    {
+     "path": "shrub_02/textures/shrub_02_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 1319985,
+     "sha256": "ac1f0a16eef67a6e4884f3a5e913d7562f310c7a7a73d1f6039fbcd120445ca5"
+    },
+    {
+     "path": "shrub_02/preview.webp",
+     "role": "preview-source",
+     "bytes": 38570,
+     "sha256": "f54f39af56d605d1fbecbf8d37186c72240409cf7a7b005d67008853dfcf25ec"
+    }
+   ],
+   "bytes": 4832184,
+   "kit_bytes": 4793614,
+   "notes": "Leafy green shrub (5340x2060x2070 mm, 52k tris); medium-height foliage mass to layer in front of the tree outside. Source polycount reported by Poly Haven: 52317 faces."
+  },
+  {
+   "id": "fern_02",
+   "name": "Fern 02",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "garden",
+   "role": "garden understory foliage",
+   "category": "Nature/Plants/Ferns",
+   "source_url": "https://polyhaven.com/a/fern_02",
+   "api_url": "https://api.polyhaven.com/info/fern_02",
+   "creator": "Rob Tuytel, Rico Cilliers",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    1972.5,
+    1724.0,
+    427.7
+   ],
+   "polycount": 6232,
+   "gltf_summary": {
+    "meshes": 4,
+    "nodes": 4,
+    "mesh_nodes": 4,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "fern_02.bin",
+     "textures/fern_02_nor_gl_2k.jpg",
+     "textures/fern_02_diff_2k.jpg",
+     "textures/fern_02_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.99,
+     0.428,
+     0.894
+    ],
+    "single_mesh_node": false
+   },
+   "description": "Free 8K model of four realistic fern clumps featuring detailed serrated fronds, varied silhouettes and rich dappled green foliage.",
+   "files": [
+    {
+     "path": "fern_02/fern_02_2k.gltf",
+     "role": "model",
+     "bytes": 6899,
+     "sha256": "50540d37531f93fd693d5340d5b3095c9d6d2834fa05c74bea797d54f290cb6a"
+    },
+    {
+     "path": "fern_02/textures/fern_02_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 993703,
+     "sha256": "9ee18172170728050871772e2cd6d8d37b52f9138e61b49b04486623f9caf84b"
+    },
+    {
+     "path": "fern_02/textures/fern_02_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 850856,
+     "sha256": "1eaf9bd29e2d83a77ca5d89bdddebcd9216b8b4ba244644580fe5b89bbe713f1"
+    },
+    {
+     "path": "fern_02/fern_02.bin",
+     "role": "model-bin",
+     "bytes": 176176,
+     "sha256": "fe1abb762bcbbc7ad9e86925c8080437a62add257d9280e9142fdc85c226e64c"
+    },
+    {
+     "path": "fern_02/textures/fern_02_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 1365615,
+     "sha256": "dfe1ac4a428d21f7c134411500177d66b8dd800c8fec6f0040c50f44414a777b"
+    },
+    {
+     "path": "fern_02/preview.webp",
+     "role": "preview-source",
+     "bytes": 48190,
+     "sha256": "b569f61599b9f01f84e9671b9a07532c490a9d70a181272ec6fee17b323381ce"
+    }
+   ],
+   "bytes": 3441439,
+   "kit_bytes": 3393249,
+   "notes": "Small fern clump (1972x1724x427 mm, 6k tris); soft foliage edge at the bottom of the window view / in a pot. Source polycount reported by Poly Haven: 6232 faces."
+  },
+  {
+   "id": "grass_medium_01",
+   "name": "Grass Medium 01",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "garden",
+   "role": "garden ground cover / lawn tufts",
+   "category": "Nature/Ground Cover & Moss/Grass Tufts",
+   "source_url": "https://polyhaven.com/a/grass_medium_01",
+   "api_url": "https://api.polyhaven.com/info/grass_medium_01",
+   "creator": "Rob Tuytel, Rico Cilliers",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    7266.3,
+    1259.2,
+    1177.1
+   ],
+   "polycount": 1606633,
+   "gltf_summary": {
+    "meshes": 17,
+    "nodes": 17,
+    "mesh_nodes": 17,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "grass_medium_01.bin",
+     "textures/grass_medium_01_nor_gl_2k.jpg",
+     "textures/grass_medium_01_diff_2k.jpg",
+     "textures/grass_medium_01_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.317,
+     0.343,
+     0.327
+    ],
+    "single_mesh_node": false
+   },
+   "description": "Free 8K grass model: dense medium tuft with varied green blades, natural meadow tones and wispy outer fronds for realistic ground cover. Geometry nodes scatter system.",
+   "files": [
+    {
+     "path": "grass_medium_01/grass_medium_01_2k.gltf",
+     "role": "model",
+     "bytes": 27110,
+     "sha256": "aed63929a83fb694e6884e3a5c0fdb962ab8cf9153830247c8201a482ff02664"
+    },
+    {
+     "path": "grass_medium_01/textures/grass_medium_01_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 3530394,
+     "sha256": "245349ce6d1910b3b7474da6013452a5be993f9058be78e17171a0866a6889e9"
+    },
+    {
+     "path": "grass_medium_01/textures/grass_medium_01_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 1166527,
+     "sha256": "f768aa68daf14f37a92dd96621628a5252b169f4d94b4d1cc830d62cd3ac9e68"
+    },
+    {
+     "path": "grass_medium_01/textures/grass_medium_01_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 2256355,
+     "sha256": "7b593b1c470c1817b937bb3ca00da7e4b27ca00120e98b06b43bb3a7d5810aa1"
+    },
+    {
+     "path": "grass_medium_01/grass_medium_01.bin",
+     "role": "model-bin",
+     "bytes": 1006632,
+     "sha256": "f4587cabdb96a2e96d8be644923dc954a248edfaaa717a0ff224cacb898bee1f"
+    },
+    {
+     "path": "grass_medium_01/preview.webp",
+     "role": "preview-source",
+     "bytes": 175170,
+     "sha256": "f929caf264dd993368f3efcfa95c7caf7f56cc670cd1b335185d57d997c13040"
+    }
+   ],
+   "bytes": 8162188,
+   "kit_bytes": 7987018,
+   "notes": "Grass tuft patch (7266x1259x1177 mm, glTF 2K 7.6 MB); fills the garden bed/lawn below the tree. Source polycount reported by Poly Haven: 1606633 faces."
+  },
+  {
+   "id": "celandine_01",
+   "name": "Celandine 01",
+   "type": "model",
+   "format": "glTF 2.0 (2K JPG textures + .bin, unmodified Poly Haven export)",
+   "group": "garden",
+   "role": "flowering shrub / hedge substitute",
+   "category": "Nature/Plants/Wildflowers",
+   "source_url": "https://polyhaven.com/a/celandine_01",
+   "api_url": "https://api.polyhaven.com/info/celandine_01",
+   "creator": "Rob Tuytel, Rico Cilliers",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "dimensions_mm": [
+    3492.5,
+    933.5,
+    934.7
+   ],
+   "polycount": 1746764,
+   "gltf_summary": {
+    "meshes": 5,
+    "nodes": 5,
+    "mesh_nodes": 5,
+    "materials": 1,
+    "images": 3,
+    "external_refs": [
+     "celandine_01.bin",
+     "textures/celandine_01_nor_gl_2k.jpg",
+     "textures/celandine_01_diff_2k.jpg",
+     "textures/celandine_01_arm_2k.jpg"
+    ],
+    "raw_accessor_bbox_units": [
+     0.282,
+     0.186,
+     0.307
+    ],
+    "single_mesh_node": false
+   },
+   "description": "Free 8K model: dense celandine groundcover with glossy heart-shaped green leaves and scattered small yellow flowers, detailed natural meadow foliage. Geometry nodes scatter system.",
+   "files": [
+    {
+     "path": "celandine_01/celandine_01_2k.gltf",
+     "role": "model",
+     "bytes": 8770,
+     "sha256": "c4506e16ee6cb87556f5834cb222e0e4f495b582b6010710e1083e6e6dd58101"
+    },
+    {
+     "path": "celandine_01/textures/celandine_01_nor_gl_2k.jpg",
+     "role": "texture-normal",
+     "bytes": 1316330,
+     "sha256": "4d28da6f9939d55ddc1ed03bf8e3188014ff09a2f6feda9c1452e1cf370afe24"
+    },
+    {
+     "path": "celandine_01/textures/celandine_01_diff_2k.jpg",
+     "role": "texture-diffuse",
+     "bytes": 1245607,
+     "sha256": "2f602608fcc2d00da1ba65043c6c125f93db226b952db22add1e9396fde3c60e"
+    },
+    {
+     "path": "celandine_01/textures/celandine_01_arm_2k.jpg",
+     "role": "texture-arm",
+     "bytes": 1252878,
+     "sha256": "7c3b0d3ef3a1352a95453c900903f31a0d7649cbad126438d46841f8ca1fca9b"
+    },
+    {
+     "path": "celandine_01/celandine_01.bin",
+     "role": "model-bin",
+     "bytes": 325768,
+     "sha256": "7d2c6d2cc44da3a0c08e0fea725af42becdcbb06635d968f42892a1a3dfae7d6"
+    },
+    {
+     "path": "celandine_01/preview.webp",
+     "role": "preview-source",
+     "bytes": 150652,
+     "sha256": "cb90de3d67b5278efbf379e2399e54c70a07d9f77a2fa6a94d0fe811d51f9c36"
+    }
+   ],
+   "bytes": 4300005,
+   "kit_bytes": 4149353,
+   "notes": "Round leafy mound with small yellow flowers (3492x933x934 mm); dense foliage mass usable as a low hedge/shrub layer outside the window. Source polycount reported by Poly Haven: 1746764 faces."
+  },
+  {
+   "id": "beige_wall_001",
+   "name": "Beige Wall 001",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "wall",
+   "role": "HERO wall - warm beige painted plaster",
+   "category": "Concrete/Plaster & Stucco/Painted Plaster",
+   "source_url": "https://polyhaven.com/a/beige_wall_001",
+   "api_url": "https://api.polyhaven.com/info/beige_wall_001",
+   "creator": "Dimitrios Savva, Rico Cilliers",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    3000,
+    3000.0
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 16K texture of smooth beige painted plaster with subtle grain and a matte finish, showing soft color variation and surface blemishes.",
+   "files": [
+    {
+     "path": "beige_wall_001/beige_wall_001_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 235868,
+     "sha256": "222d4d2e7d5c425c97e5a66790852388cec7706714d773f769fba6bfe08cea4e"
+    },
+    {
+     "path": "beige_wall_001/beige_wall_001_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 815507,
+     "sha256": "7f5cbecd6766f44034f3b78b4addb1559e12bdd5a77501bd418a736609e7cedc"
+    },
+    {
+     "path": "beige_wall_001/beige_wall_001_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 656368,
+     "sha256": "a76e2307d8ec47d1be1d4710851fc4545db7aecfa176333738a6756358b64767"
+    },
+    {
+     "path": "beige_wall_001/beige_wall_001_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 437640,
+     "sha256": "a86cfe132a80195833f7d1e5e330960c9690860ab5b752eeb5623081e71c3431"
+    },
+    {
+     "path": "beige_wall_001/beige_wall_001_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 514646,
+     "sha256": "371d80c90b63a478093581d4f61ab9b439f233ae6fe970cb62a71d95d64e2ccf"
+    },
+    {
+     "path": "beige_wall_001/beige_wall_001_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 569866,
+     "sha256": "680a346a91bee95e98d01621161ef56fe3bbc18170f9ae33da238ecdfc7cb93f"
+    },
+    {
+     "path": "beige_wall_001/preview.webp",
+     "role": "preview-source",
+     "bytes": 22966,
+     "sha256": "fd48696fadd9cb0e9f2a5c6ee333afc34107198aeac5dd88a33e88c828ef0429"
+    }
+   ],
+   "bytes": 3252861,
+   "kit_bytes": 3229895,
+   "notes": "Smooth painted plaster, tileable 3000x3000 mm, warm beige. Primary interior wall paint for the contemporary laundry room. Tileable physical size: 3000x3000 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "white_plaster_02",
+   "name": "White Plaster 02",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "wall",
+   "role": "alt wall - soft mottled white/cream plaster",
+   "category": "Concrete/Plaster & Stucco/Bare Plaster",
+   "source_url": "https://polyhaven.com/a/white_plaster_02",
+   "api_url": "https://api.polyhaven.com/info/white_plaster_02",
+   "creator": "Rob Tuytel",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    1000,
+    1000
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 8K plaster texture: smooth, flat white plaster with a soft matte finish, fine micro-roughness and subtle dirt speckling across the surface.",
+   "files": [
+    {
+     "path": "white_plaster_02/white_plaster_02_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 2568315,
+     "sha256": "0ca5245ba70777d3e41ff4566c9f8d363855461891802c55cb7dc0f6f85f084e"
+    },
+    {
+     "path": "white_plaster_02/white_plaster_02_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 3379814,
+     "sha256": "083579b03a8f31ec1886512e5972f3b893610bf26a2098f97910e0f46745cdc9"
+    },
+    {
+     "path": "white_plaster_02/white_plaster_02_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 1604444,
+     "sha256": "a3dc1911f6e25d88fdb0031fe0cfb602eec5496084c508774c60691bed087417"
+    },
+    {
+     "path": "white_plaster_02/white_plaster_02_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 894383,
+     "sha256": "acdb65bfabb3613812bdad9156021400e518bdf4998c011921ce43695a5e24d4"
+    },
+    {
+     "path": "white_plaster_02/white_plaster_02_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 2141148,
+     "sha256": "4dd72e594056fae1653118bdc86638381c65605edcbdf37e6a27c762782d55fe"
+    },
+    {
+     "path": "white_plaster_02/white_plaster_02_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 1007108,
+     "sha256": "7a477010377e267bbf3c650037f0659c9b5b0c7860f8056e0145600145ef66fc"
+    },
+    {
+     "path": "white_plaster_02/preview.webp",
+     "role": "preview-source",
+     "bytes": 59976,
+     "sha256": "1abc3213523a9be798a825a272d247c76d70abd96cf5a23b18456e94f52a3e57"
+    }
+   ],
+   "bytes": 11655188,
+   "kit_bytes": 11595212,
+   "notes": "Bare plaster, 1000x1000 mm tile, soft white with faint warm mottling; alt wall or ceiling. Tileable physical size: 1000x1000 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "long_white_tiles",
+   "name": "Long White Tiles",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "wall",
+   "role": "wall tile / wainscot - weathered white glazed tile",
+   "category": "Ceramic/Glazed Tiles/Glossy Glazed",
+   "source_url": "https://polyhaven.com/a/long_white_tiles",
+   "api_url": "https://api.polyhaven.com/info/long_white_tiles",
+   "creator": "Jenelle van Heerden, Sergej Majboroda",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    1270.0,
+    1270.0
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 16K texture: long white rectangular tiles with scuffed, chipped and discolored surfaces and worn grout - aged, minimalist, grungy wall or floor material.",
+   "files": [
+    {
+     "path": "long_white_tiles/long_white_tiles_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 2439827,
+     "sha256": "476ccb9f93aa78dbf3be31a4de66a7b2a180c199c6ee18381498e3159d40655a"
+    },
+    {
+     "path": "long_white_tiles/long_white_tiles_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 2541844,
+     "sha256": "df34d8a821182acff16a8c76e6149ab2d90fa23687893c2230273de2f8413d39"
+    },
+    {
+     "path": "long_white_tiles/long_white_tiles_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 2059646,
+     "sha256": "bd5a07527998ec222238d155034b069ae594417bbca6417521298409f612d045"
+    },
+    {
+     "path": "long_white_tiles/long_white_tiles_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 2326211,
+     "sha256": "2e0b91fe06ea2bb4ec3611d2c725d678698f3cd55a25988701b35032e339c6e8"
+    },
+    {
+     "path": "long_white_tiles/long_white_tiles_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 1637785,
+     "sha256": "23052ab1de8b862467107a6d6abd206ffedd4f439bab6b447baeb596603b71cb"
+    },
+    {
+     "path": "long_white_tiles/long_white_tiles_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 951850,
+     "sha256": "57a3c297de9493c05b8b785c596c08bd29aa266cd0370a89474920b506bc539f"
+    },
+    {
+     "path": "long_white_tiles/preview.webp",
+     "role": "preview-source",
+     "bytes": 61752,
+     "sha256": "ab5954f308e648fc2513f4221774bac7643877cfecca71ce05638cc6ca9ca6e7"
+    }
+   ],
+   "bytes": 12018915,
+   "kit_bytes": 11957163,
+   "notes": "Long white glazed tiles with grout lines (1269x1269 mm tile). Slightly aged/chipped; good laundry splashback/wainscot band. Tileable physical size: 1269x1269 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "terracotta_floor_tiles",
+   "name": "Terracotta Floor Tiles",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "floor",
+   "role": "HERO floor - warm terracotta square tiles + grout",
+   "category": "Ceramic/Terracotta",
+   "source_url": "https://polyhaven.com/a/terracotta_floor_tiles",
+   "api_url": "https://api.polyhaven.com/info/terracotta_floor_tiles",
+   "creator": "Dimitrios Savva",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    2080.0,
+    2080.0
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 8K terracotta floor tile material: warm red-brown squares with soft gloss, uneven surfaces, worn edges, and dark recessed grout lines with light stains.",
+   "files": [
+    {
+     "path": "terracotta_floor_tiles/terracotta_floor_tiles_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 2731407,
+     "sha256": "dd1adc1d35618db8fd58f2d22b51242bc570dc83c23518a1100d3570dfe05559"
+    },
+    {
+     "path": "terracotta_floor_tiles/terracotta_floor_tiles_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 2676771,
+     "sha256": "7378375dd7d7ec01a33bce4fc679f8a10fad4085746c7ad698724e8ca1113807"
+    },
+    {
+     "path": "terracotta_floor_tiles/terracotta_floor_tiles_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 2607419,
+     "sha256": "3cf4cc8570a87aec65731d81d07c42c81b18635028ddc42be8de336ec0dda2dd"
+    },
+    {
+     "path": "terracotta_floor_tiles/terracotta_floor_tiles_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 3065267,
+     "sha256": "6a44f0a0cec7caab1f7fa0753a958dfd087d8a4dc7003b6fe394aa12b21040eb"
+    },
+    {
+     "path": "terracotta_floor_tiles/terracotta_floor_tiles_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 2463179,
+     "sha256": "fe4dfd33073d169d376e0a3922099cda4840dbfcc47e3faf22fcf50af141ee90"
+    },
+    {
+     "path": "terracotta_floor_tiles/terracotta_floor_tiles_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 1015690,
+     "sha256": "49864903022f49b65a13769afcba60388f07709cff231e1bd77f1444838c9cb0"
+    },
+    {
+     "path": "terracotta_floor_tiles/preview.webp",
+     "role": "preview-source",
+     "bytes": 35382,
+     "sha256": "655bfbbaca08368df99f8ed69369c3f3862a8be3de544b1bda9d4fc3845072eb"
+    }
+   ],
+   "bytes": 14595115,
+   "kit_bytes": 14559733,
+   "notes": "8x8 warm red-brown terracotta squares, worn edges, dark recessed grout (tile covers 2080x2080 mm, ~9 tiles across). Strong grout grid = ruler for the walk beat; warm tactile palette. Tileable physical size: 2079x2079 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "interior_tiles",
+   "name": "Interior Tiles",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "floor",
+   "role": "alt floor - warm cream glazed ceramic squares",
+   "category": "Ceramic/Glazed Tiles/Glossy Glazed",
+   "source_url": "https://polyhaven.com/a/interior_tiles",
+   "api_url": "https://api.polyhaven.com/info/interior_tiles",
+   "creator": "Charlotte Baglioni",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    1900.0,
+    1900.0
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 16k material of beige ceramic square tiles with dark grout lines, subtle surface speckle, soft bevels and a low-sheen, slightly worn indoor flooring look.",
+   "files": [
+    {
+     "path": "interior_tiles/interior_tiles_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 2879908,
+     "sha256": "57d3ce95255500e7b0fa677b99b258427a1b1676bd452e90f710eb4ac41f531f"
+    },
+    {
+     "path": "interior_tiles/interior_tiles_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 1924372,
+     "sha256": "67dc47321ca45fc71123eb3c285f7859ca47147d2a93655ee53d44f6a284bffe"
+    },
+    {
+     "path": "interior_tiles/interior_tiles_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 2272667,
+     "sha256": "4e67f21f3ea84926e5f32b439b0200ea0abdf9ccc27a9f5084b98df5c77c5662"
+    },
+    {
+     "path": "interior_tiles/interior_tiles_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 2472830,
+     "sha256": "a0c9e96712f5184f569537b3efaf7179d15d4a6398c1fa69ededefc8227e30e1"
+    },
+    {
+     "path": "interior_tiles/interior_tiles_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 956741,
+     "sha256": "cc3487e383b96edbc81a53bd707dca23ab2575cdeb9e4195f8075802f047e1f2"
+    },
+    {
+     "path": "interior_tiles/interior_tiles_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 947213,
+     "sha256": "8f83fe90e99c4ff083f85cebf1caed41fafc4b806a71bfc401ff05568584bbac"
+    },
+    {
+     "path": "interior_tiles/preview.webp",
+     "role": "preview-source",
+     "bytes": 32942,
+     "sha256": "9718721d0a4f8c85c86cc472dae19cd1b3a565d187cf15065eaa4b667e0e57a0"
+    }
+   ],
+   "bytes": 11486673,
+   "kit_bytes": 11453731,
+   "notes": "Glossy glazed square ceramic tiles with grout (1899x1899 mm, 4x4 grid at ~475 mm/tile). Cleaner, warmer/brighter contemporary option; note softer grout contrast than terracotta. Tileable physical size: 1899x1899 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "tiled_floor_001",
+   "name": "Tiled Floor 001",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "floor",
+   "role": "alt floor - worn warm brown 6x6 tiles",
+   "category": "Ceramic/Glazed Tiles/Glossy Glazed",
+   "source_url": "https://polyhaven.com/a/tiled_floor_001",
+   "api_url": "https://api.polyhaven.com/info/tiled_floor_001",
+   "creator": "Rob Tuytel, Dimitrios Savva",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    1500,
+    1500
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 8K material of large square ceramic tiles with warm brown tones, smooth but slightly uneven faces, thin recessed grout lines and subtle wear with fine micro-roughness.",
+   "files": [
+    {
+     "path": "tiled_floor_001/tiled_floor_001_diffuse_2k.jpg",
+     "role": "diffuse",
+     "bytes": 2020168,
+     "sha256": "7894d75e30480ec6770dfc00e2710c4c6acbb594922799f31712a4020698dee0"
+    },
+    {
+     "path": "tiled_floor_001/tiled_floor_001_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 1484004,
+     "sha256": "08fa921e453a168765231e8a9b3487fc9b9ec6620375d1bdfb0fa94b0f8c0e1b"
+    },
+    {
+     "path": "tiled_floor_001/tiled_floor_001_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 1615225,
+     "sha256": "a0d28f099721c4b51be6765fc9921813781e21f9b9dc3e1c8669889394fd9f9f"
+    },
+    {
+     "path": "tiled_floor_001/tiled_floor_001_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 665707,
+     "sha256": "11cce1bfa560a0cd3a1c2fd125d9a61a0f6ad0da91a1cc3eb77dcbab32bc7fa3"
+    },
+    {
+     "path": "tiled_floor_001/tiled_floor_001_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 146275,
+     "sha256": "a3a078065023500f73520bd3959fe56027767f96d7ee0bd129ba767223744e4d"
+    },
+    {
+     "path": "tiled_floor_001/tiled_floor_001_displacement_2k.jpg",
+     "role": "displacement",
+     "bytes": 756693,
+     "sha256": "3b4ebb99c3456da5f228aa0e3d4d57b5e605bf613793416b150fa71dbdbe1a88"
+    },
+    {
+     "path": "tiled_floor_001/preview.webp",
+     "role": "preview-source",
+     "bytes": 34672,
+     "sha256": "dcfb853d01239fcc6a69a4d687437cbedccc30ca397aa8f055d39faa8f19445c"
+    }
+   ],
+   "bytes": 6722744,
+   "kit_bytes": 6688072,
+   "notes": "Worn glazed square tiles (1500x1500 mm, ~6 tiles across), warm brown, lived-in scuffing. Good lived-in alternative to terracotta with clear grout grid. Tileable physical size: 1500x1500 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "linoleum_brown",
+   "name": "Linoleum Brown",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "floor",
+   "role": "alt floor - tan linoleum/vinyl",
+   "category": "Plastic & Rubber/Vinyl & Linoleum/Linoleum",
+   "source_url": "https://polyhaven.com/a/linoleum_brown",
+   "api_url": "https://api.polyhaven.com/info/linoleum_brown",
+   "creator": "Rob Tuytel",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    2000,
+    2000
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 8K texture of weathered brown linoleum - a synthetic vinyl flooring with subtle wood-look grain, low sheen and canvas-like wear.",
+   "files": [
+    {
+     "path": "linoleum_brown/linoleum_brown_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 2805910,
+     "sha256": "8ef8462f319087f59ca05754ca30cf2e3d93d53121156976bb10c402bd8dda3b"
+    },
+    {
+     "path": "linoleum_brown/linoleum_brown_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 2489623,
+     "sha256": "8a5c6b16511013eaecd8e9307d884a92ba795938bd72a5a87bde685e8d982857"
+    },
+    {
+     "path": "linoleum_brown/linoleum_brown_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 2525417,
+     "sha256": "e42343eb11ec46000ce1167c49cbf00e9f1844d558b785d12218a6d5fdc2ba41"
+    },
+    {
+     "path": "linoleum_brown/linoleum_brown_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 2910413,
+     "sha256": "1e86627a0abbbce1ce239d155ac906112d16dd5ffe764645a5b987b2131db0a8"
+    },
+    {
+     "path": "linoleum_brown/linoleum_brown_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 2386740,
+     "sha256": "355f36262226421de43a5cf57411741a47b0375a0311a12c3f8c08c364272faa"
+    },
+    {
+     "path": "linoleum_brown/linoleum_brown_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 807262,
+     "sha256": "e57696f9464678c2ac4953d56e669acf027e53b8cf0aea1afe1be5d916e44ec5"
+    },
+    {
+     "path": "linoleum_brown/preview.webp",
+     "role": "preview-source",
+     "bytes": 35318,
+     "sha256": "f63d739fab6030900dc1f8bd955343275d8891be557a68f16dd57fdcf7b76123"
+    }
+   ],
+   "bytes": 13960683,
+   "kit_bytes": 13925365,
+   "notes": "Plain warm tan vinyl/linoleum (2000x2000 mm); smooth alternative floor surface (no grout). Tileable physical size: 2000x2000 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "rubber_tiles",
+   "name": "Rubber Tiles",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "floor",
+   "role": "rubber mat / anti-fatigue tiles",
+   "category": "Plastic & Rubber/Rubber/Rubber Flooring",
+   "source_url": "https://polyhaven.com/a/rubber_tiles",
+   "api_url": "https://api.polyhaven.com/info/rubber_tiles",
+   "creator": "Amal Kumar",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    2000.0,
+    2000.0
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 16K rubber tile texture - smooth dark matte tiles with shallow seams, dense waterproof surface with subtle scuffs and stains.",
+   "files": [
+    {
+     "path": "rubber_tiles/rubber_tiles_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 1685204,
+     "sha256": "a14ed9c9b8235a71ce2d7d0d5d0d949a07b8e895d2b78cb3589a6c755bd95215"
+    },
+    {
+     "path": "rubber_tiles/rubber_tiles_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 2359393,
+     "sha256": "27b1e34b797cf4f8ccbfa8fba1736b0ec6d9e0e14522c095b68fe16d483f2aa5"
+    },
+    {
+     "path": "rubber_tiles/rubber_tiles_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 2752062,
+     "sha256": "5679ff2440d15093bd60df56460199f3b31cdee14bb7bf1983be3af8b8fa60c2"
+    },
+    {
+     "path": "rubber_tiles/rubber_tiles_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 3011030,
+     "sha256": "45e82627303e16525b1c52266608ceb8db1468339fe214d715219468affaa6ef"
+    },
+    {
+     "path": "rubber_tiles/rubber_tiles_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 1329661,
+     "sha256": "c835737880d737ce1dc9263ebdf80e525d2efba60ff85d9ae6feec4123d28eff"
+    },
+    {
+     "path": "rubber_tiles/rubber_tiles_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 493915,
+     "sha256": "14a83db18df22699bcbaa90eaf3e4e5d6d38b4a3f049dc2597f4a3bf695fbc9a"
+    },
+    {
+     "path": "rubber_tiles/preview.webp",
+     "role": "preview-source",
+     "bytes": 20008,
+     "sha256": "39791c9ba8d3760e12662873050cd3a0052bde5d9629aaa2446152c4537fd0c7"
+    }
+   ],
+   "bytes": 11651273,
+   "kit_bytes": 11631265,
+   "notes": "Dark charcoal square rubber tiles with seams (1999x1999 mm); use as rubber mat under the washer or utility mat/trim, adds dark rubber contrast. Tileable physical size: 1999x1999 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "kitchen_wood",
+   "name": "Kitchen Wood",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "wood",
+   "role": "worktop/shelf wood - clean warm pine",
+   "category": "Wood/Boards & Planks/Finished & Varnished",
+   "source_url": "https://polyhaven.com/a/kitchen_wood",
+   "api_url": "https://api.polyhaven.com/info/kitchen_wood",
+   "creator": "Rob Tuytel",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    600.0,
+    600.0
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 8K texture of clean, varnished pine/oak boards with subtle wood grain, alternating light and dark planks and a smooth, low-sheen finish.",
+   "files": [
+    {
+     "path": "kitchen_wood/kitchen_wood_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 3557700,
+     "sha256": "da11d51f48e4a85959b6c45ac6a6f50e78bc0aac73f094ddbe1040d71633c4e6"
+    },
+    {
+     "path": "kitchen_wood/kitchen_wood_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 2817756,
+     "sha256": "4b861a9f40d9f3570cdf023ea873c8da74d710982406884e6f718769f1fac5f6"
+    },
+    {
+     "path": "kitchen_wood/kitchen_wood_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 3520436,
+     "sha256": "1e50a610725aa193a9b2f25daf3892d13121b02d8f290085f9d613d3a8c4a86d"
+    },
+    {
+     "path": "kitchen_wood/kitchen_wood_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 4507331,
+     "sha256": "b27459448d732aa3b41abfb56ac4791d2c7bfbf806f9de8807fb2f5bcbd54d05"
+    },
+    {
+     "path": "kitchen_wood/kitchen_wood_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 4042369,
+     "sha256": "c189eb26d41a4e67e81a1f6a797f565cb9c6426ad652e4722fa858de405f4e50"
+    },
+    {
+     "path": "kitchen_wood/kitchen_wood_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 1635172,
+     "sha256": "2c2eea6f09a6abfc2f1c37969b36fa87832c17451a3dcb35d858fe4c0f31fa29"
+    },
+    {
+     "path": "kitchen_wood/preview.webp",
+     "role": "preview-source",
+     "bytes": 55838,
+     "sha256": "2bb67d892a7ca7207aece1ebb3a3f93986eb031373d9cc6558df0a22fdeb67db"
+    }
+   ],
+   "bytes": 20136602,
+   "kit_bytes": 20080764,
+   "notes": "Clean varnished pine boards (600x600 mm tile, 8 plank bands); good for shelf tops, counter/worktop and cabinet carcass. Tileable physical size: 600x600 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "coated_pine",
+   "name": "Coated Pine",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "wood",
+   "role": "alt wood - honey varnished pine with knots",
+   "category": "Wood/Boards & Planks/Finished & Varnished",
+   "source_url": "https://polyhaven.com/a/coated_pine",
+   "api_url": "https://api.polyhaven.com/info/coated_pine",
+   "creator": "Charlotte Baglioni, Rico Cilliers",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    740.0,
+    740.0
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free glossy coated pine PBR texture with varnished finish, knots and light scratches, a warm knotty wood ideal for furniture, floors and interiors.",
+   "files": [
+    {
+     "path": "coated_pine/coated_pine_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 2993766,
+     "sha256": "377fa07523a1d2a52fb4a3b099eba0e81a6167038210cdd9791c07a0f1d39497"
+    },
+    {
+     "path": "coated_pine/coated_pine_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 2446492,
+     "sha256": "ff84c4c858c54074eba887aaf2213a1f57c0e34ec3548693792dbd0b7a3f3f6b"
+    },
+    {
+     "path": "coated_pine/coated_pine_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 2011984,
+     "sha256": "d007a8bc135aa4787d8d508b2425577a0422d22b6e09020607c77b4854c2c6fe"
+    },
+    {
+     "path": "coated_pine/coated_pine_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 2684990,
+     "sha256": "cada4bbf8a5900564a8abd4556f9c7497808b16a0a89294715398a61dd9f6db8"
+    },
+    {
+     "path": "coated_pine/coated_pine_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 2902019,
+     "sha256": "68c17b40bc399ffb6264863c550b09917f6493fa4858c4b966fe9ae1cf84be0e"
+    },
+    {
+     "path": "coated_pine/coated_pine_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 1617428,
+     "sha256": "8d0521a11cbeb2e71df73fca5a8f180fc7e334341ce0e65f698ad1b740001847"
+    },
+    {
+     "path": "coated_pine/preview.webp",
+     "role": "preview-source",
+     "bytes": 39232,
+     "sha256": "e8b3e83dc645b63d2bd87e530512cdd33c75d2cc4184748bf6026e78cece5717"
+    }
+   ],
+   "bytes": 14695911,
+   "kit_bytes": 14656679,
+   "notes": "Glossy honey-orange coated pine with knots (740x740 mm tile); warm, slightly dated lived-in wood for shelves/worktop. Tileable physical size: 740x740 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "wood_table_worn",
+   "name": "Wood Table Worn",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "wood",
+   "role": "alt wood - matte weathered wood",
+   "category": "Wood/Boards & Planks/Weathered Planks",
+   "source_url": "https://polyhaven.com/a/wood_table_worn",
+   "api_url": "https://api.polyhaven.com/info/wood_table_worn",
+   "creator": "Dimitrios Savva, Rico Cilliers",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    550.0,
+    550.0
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 8K texture of a worn, stained brown wooden table: dry, scratched planks with visible grain, discoloration, rough and damaged surface.",
+   "files": [
+    {
+     "path": "wood_table_worn/wood_table_worn_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 3108339,
+     "sha256": "165cdba449d56ea8e9675116622b95d7af372b7d7c47b8a98a03fcc630f1d51c"
+    },
+    {
+     "path": "wood_table_worn/wood_table_worn_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 3142587,
+     "sha256": "a90aaa321194fb41d6e44776c6ee88134e4be416051357a3c9e323cc447c4cf0"
+    },
+    {
+     "path": "wood_table_worn/wood_table_worn_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 2890891,
+     "sha256": "4263780c4b7737b8714eefcbda1b43c28f8e1e0ee2b797c125521cbe6e3889dd"
+    },
+    {
+     "path": "wood_table_worn/wood_table_worn_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 3298102,
+     "sha256": "7f6bf892105ec6be35bcdf4fbd8cac9f804c98457ae1cf23f4660f3b35e7c5a2"
+    },
+    {
+     "path": "wood_table_worn/wood_table_worn_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 2139016,
+     "sha256": "df58964c1648d12332210f2a94491563b9d051f88cb574e467703db6fe40a3fd"
+    },
+    {
+     "path": "wood_table_worn/wood_table_worn_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 1925141,
+     "sha256": "6cd07277b91fcbe6567d72b1a86f581ae26765f810ffabe4a4d1451e22c3c901"
+    },
+    {
+     "path": "wood_table_worn/preview.webp",
+     "role": "preview-source",
+     "bytes": 44386,
+     "sha256": "4da6a7221de0ecf869659ec089a43702c75ba9e65d0f2ffea7dac3fc40c9af56"
+    }
+   ],
+   "bytes": 16548462,
+   "kit_bytes": 16504076,
+   "notes": "Weathered matte wood boards (549x550 mm tile); rustic worn worktop/shelf or garden bench timber. Tileable physical size: 549x550 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "plywood",
+   "name": "Plywood",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "wood",
+   "role": "carcass/interior wood - light plywood",
+   "category": "Wood/Engineered Wood/Plywood",
+   "source_url": "https://polyhaven.com/a/plywood",
+   "api_url": "https://api.polyhaven.com/info/plywood",
+   "creator": "Rob Tuytel",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    500.0,
+    500.0
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 8K plywood texture, light warm-brown with smooth, even, continuous linear grain and a flat, low-sheen raw wood surface.",
+   "files": [
+    {
+     "path": "plywood/plywood_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 4009658,
+     "sha256": "050a15a796413b91c9cd5ca026dd3c4df83746bb1103ae14ae91503577dead8c"
+    },
+    {
+     "path": "plywood/plywood_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 2836023,
+     "sha256": "2391dbe49aaecd6584d12731d4470bf91ba33b5c7f05c78ec5900fcae28f0310"
+    },
+    {
+     "path": "plywood/plywood_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 3316046,
+     "sha256": "bfd6947bca45a306f8c29add227c5eb9c7903d0cf1e72ce114483eb75305aa74"
+    },
+    {
+     "path": "plywood/plywood_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 4039721,
+     "sha256": "d3f2901628fd8532ad9580b87ed5218072826786ecc118610f79c0e1a42341da"
+    },
+    {
+     "path": "plywood/plywood_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 3215322,
+     "sha256": "27477f84543c9234a20364619bf389ea5d278ae225dca0ffcb05379fea4818b6"
+    },
+    {
+     "path": "plywood/plywood_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 2050091,
+     "sha256": "430acfebe624e111516ed598ae53da0bc93c198e010c781fc166c158e2a75627"
+    },
+    {
+     "path": "plywood/preview.webp",
+     "role": "preview-source",
+     "bytes": 36748,
+     "sha256": "2d1a1900cd426845348da98fd7e050105aa2888f141bb82e317fa6d39534d3db"
+    }
+   ],
+   "bytes": 19503609,
+   "kit_bytes": 19466861,
+   "notes": "Clean light plywood (499x499 mm tile); cabinet interiors, drawer sides, shelf undersides. Tileable physical size: 499x499 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "blue_metal_plate",
+   "name": "Blue Metal Plate",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "metal",
+   "role": "painted metal - scratched blue-grey steel sheet",
+   "category": "Metal/Sheet & Corrugated/Flat Sheet",
+   "source_url": "https://polyhaven.com/a/blue_metal_plate",
+   "api_url": "https://api.polyhaven.com/info/blue_metal_plate",
+   "creator": "Rob Tuytel",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    2500,
+    2500
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 16K texture of painted blue steel plate with scuffs, fine scratches, abrasion marks and seam lines; semi-gloss, worn industrial surface.",
+   "files": [
+    {
+     "path": "blue_metal_plate/blue_metal_plate_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 1518621,
+     "sha256": "82855f6297ad07ea7ea4d1c501e6b56ed4c9c758653ca126bda9fd0ebba63c59"
+    },
+    {
+     "path": "blue_metal_plate/blue_metal_plate_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 948237,
+     "sha256": "4cd3069a918cf891295b369b26f47c0a0631c634d0fd1006b6b7412a8f2b3550"
+    },
+    {
+     "path": "blue_metal_plate/blue_metal_plate_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 1588770,
+     "sha256": "dd1726d8217fe4f6c3947cb20700d51774a0773e9abaeb4120769c8f6fce1d69"
+    },
+    {
+     "path": "blue_metal_plate/blue_metal_plate_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 1640935,
+     "sha256": "64991aa1059eb36d74fb5973dcc55de9153cf277e8f587a5b7939966737a04e4"
+    },
+    {
+     "path": "blue_metal_plate/blue_metal_plate_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 101861,
+     "sha256": "6e58210d25dadef4b6617a9b03f27a89e5a6013da71ebfc8651afba520e54183"
+    },
+    {
+     "path": "blue_metal_plate/blue_metal_plate_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 124881,
+     "sha256": "2dcd9487679b94bc273bfa0c0992dacfe72b81dd1e8c1e4b8711f6b26d7c99ce"
+    },
+    {
+     "path": "blue_metal_plate/preview.webp",
+     "role": "preview-source",
+     "bytes": 21944,
+     "sha256": "c6c8d34d2af883cf1ad8b917a6fa510ba4aba493310830c4bca770fb6064c0a7"
+    }
+   ],
+   "bytes": 5945249,
+   "kit_bytes": 5923305,
+   "notes": "Scratched blue-grey painted metal sheet (2500x2500 mm tile); closest clean painted/industrial metal for utility cabinet doors/plinths/vent covers. Tileable physical size: 2500x2500 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "painted_metal_shutter",
+   "name": "Painted Metal Shutter",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "metal",
+   "role": "painted/ribbed light metal",
+   "category": "Metal/Cladding & Shutters/Shutters & Doors",
+   "source_url": "https://polyhaven.com/a/painted_metal_shutter",
+   "api_url": "https://api.polyhaven.com/info/painted_metal_shutter",
+   "creator": "Dario Barresi, Rico Cilliers, Charlotte Baglioni",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    2000,
+    2000
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 8K texture of a painted corrugated metal shutter, weathered and worn with scratches, dirt, stains and subtle discoloration across ridged painted metal.",
+   "files": [
+    {
+     "path": "painted_metal_shutter/painted_metal_shutter_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 2474114,
+     "sha256": "0aa6835b7da52960dd371897f1777166210ca07386a2872eb162ab8398595997"
+    },
+    {
+     "path": "painted_metal_shutter/painted_metal_shutter_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 3097249,
+     "sha256": "2757f76146b522c9a0e5c057bd8fcac6600861def33a814c63b8b8e1f6a1d97f"
+    },
+    {
+     "path": "painted_metal_shutter/painted_metal_shutter_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 2304207,
+     "sha256": "69baaf22e4be633912567d8518a607b5bcfdca68f5cb049d3c956e81700b8008"
+    },
+    {
+     "path": "painted_metal_shutter/painted_metal_shutter_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 2565660,
+     "sha256": "86f1b5e96df17d30114007b17ba272b7c8771fc212223257cb2621aa9ce39ce1"
+    },
+    {
+     "path": "painted_metal_shutter/painted_metal_shutter_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 1084235,
+     "sha256": "7a4b761fb1e2adad899695d49cbb4bd7a9bc2d4a3f29b44cd9ff29b325b22ee7"
+    },
+    {
+     "path": "painted_metal_shutter/painted_metal_shutter_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 1080331,
+     "sha256": "6094c08f55f24d954c8d46d80b1fdf2c5c9d012a153be0294f88de8747d1116c"
+    },
+    {
+     "path": "painted_metal_shutter/preview.webp",
+     "role": "preview-source",
+     "bytes": 52620,
+     "sha256": "78731a951895b09be58dd482185645d26dd55e56d1cdd773bf9a9531c0abcaff"
+    }
+   ],
+   "bytes": 12658416,
+   "kit_bytes": 12605796,
+   "notes": "Pale grey ribbed painted metal shutter (2000x2000 mm tile); ribbed metal for radiator/vent/locker-style utility surfaces. Tileable physical size: 2000x2000 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "metal_plate_02",
+   "name": "Metal Plate 02",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "metal",
+   "role": "aged/dark metal - corroded steel sheet",
+   "category": "Metal/Sheet & Corrugated/Flat Sheet",
+   "source_url": "https://polyhaven.com/a/metal_plate_02",
+   "api_url": "https://api.polyhaven.com/info/metal_plate_02",
+   "creator": "Rob Tuytel",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    2000,
+    2000
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 8K texture: worn, corroded steel plate with rusty, oxidized iron surfaces, scraped paint, subtle metallic sheen and industrial grunge details.",
+   "files": [
+    {
+     "path": "metal_plate_02/metal_plate_02_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 2604239,
+     "sha256": "2bf77bbcf18c862bf1e1501d1953ce9d511e80df6305b46e2f38b788bd37b581"
+    },
+    {
+     "path": "metal_plate_02/metal_plate_02_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 565185,
+     "sha256": "1da6ddb0f455d53636754b3b629942e6aec2f77fafaf6a53cee102ec107854c1"
+    },
+    {
+     "path": "metal_plate_02/metal_plate_02_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 3818263,
+     "sha256": "7abccc92dfebe4c6fd21b57b4de659a3b8be7747434af39306fcff2059927734"
+    },
+    {
+     "path": "metal_plate_02/metal_plate_02_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 4445975,
+     "sha256": "7224eb8f7563ba0822fc882dff8d287049929a5cb17299f08004b1a3c3fe9e55"
+    },
+    {
+     "path": "metal_plate_02/metal_plate_02_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 704783,
+     "sha256": "b7e47e7110c97c6d4bb31a4088321bed512686825c3fc7cc0d5753b50bc7deea"
+    },
+    {
+     "path": "metal_plate_02/metal_plate_02_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 690194,
+     "sha256": "c821cbddb7c8d030f34a25202610b860cce00fae40ab96e4d56c7b27da52f160"
+    },
+    {
+     "path": "metal_plate_02/preview.webp",
+     "role": "preview-source",
+     "bytes": 49572,
+     "sha256": "fda13a0b84d8630cfddac5e884729ad25f725d95cfccfe18f761f37530a4173e"
+    }
+   ],
+   "bytes": 12878211,
+   "kit_bytes": 12828639,
+   "notes": "Dark corroded metal sheet (2000x2000 mm tile); aged pipe/vent/old utility metal accents only (not for clean contemporary surfaces). Tileable physical size: 2000x2000 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "painted_concrete_02",
+   "name": "Painted Concrete 02",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "metal",
+   "role": "dark matte painted surface - charcoal",
+   "category": "Concrete/Cast Walls & Floors/Painted Concrete",
+   "source_url": "https://polyhaven.com/a/painted_concrete_02",
+   "api_url": "https://api.polyhaven.com/info/painted_concrete_02",
+   "creator": "Rob Tuytel",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    4000,
+    4000
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 16K texture of painted concrete: dark matte, weatherbeaten paint over rough cement with fine scratches, scuffs, small pits and subtle surface variation.",
+   "files": [
+    {
+     "path": "painted_concrete_02/painted_concrete_02_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 2103406,
+     "sha256": "cc75f54f23ae7a02230885278cfdc103efefe453941874cda319c7cec54b30aa"
+    },
+    {
+     "path": "painted_concrete_02/painted_concrete_02_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 3108663,
+     "sha256": "3c6f5701a48c6c164e3b446e26bb355b8f75a1933c8a3ca9dfea580b1b31f995"
+    },
+    {
+     "path": "painted_concrete_02/painted_concrete_02_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 2838948,
+     "sha256": "3e9b68323b90dbce985b9afe40fcb098df08a0d82a8f555b9d71894837a879a0"
+    },
+    {
+     "path": "painted_concrete_02/painted_concrete_02_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 3125588,
+     "sha256": "48b7ef170b2105475ad9be2820caab683a2e0e6200578cbcb2bee0659d7e1775"
+    },
+    {
+     "path": "painted_concrete_02/painted_concrete_02_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 200776,
+     "sha256": "302e7a9152cc5070e4cc402a91138ea9cc36ead311b5b97d1faa8ba13ed06428"
+    },
+    {
+     "path": "painted_concrete_02/painted_concrete_02_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 577395,
+     "sha256": "6cbb2a0ad5e42f73653e825a20226f68821cfe3f0351ed92fa3b7674cbc7f737"
+    },
+    {
+     "path": "painted_concrete_02/preview.webp",
+     "role": "preview-source",
+     "bytes": 34468,
+     "sha256": "43a4eb64e47d9ef0082c7ce42dcaef5a25bc9b398749c96aef3d2b2edb200a61"
+    }
+   ],
+   "bytes": 11989244,
+   "kit_bytes": 11954776,
+   "notes": "Dark charcoal painted concrete (4000x4000 mm tile, scuffed); dark matte skirting/plinth/door trim or floor edge. Tileable physical size: 4000x4000 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "polar_fleece",
+   "name": "Polar Fleece",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "fabric",
+   "role": "HERO blanket/towel - cream polar fleece",
+   "category": "Textiles & Leather/Knit/Fleece & Napped",
+   "source_url": "https://polyhaven.com/a/polar_fleece",
+   "api_url": "https://api.polyhaven.com/info/polar_fleece",
+   "creator": "colormass, Rico Cilliers",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    273.3,
+    271.5
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 8K texture, cream-beige polar fleece with soft, napped, fluffy surface; plush, gauzy woven look ideal for cozy blankets, garments and interior fabrics.",
+   "files": [
+    {
+     "path": "polar_fleece/polar_fleece_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 2616215,
+     "sha256": "f438e737c6d626408089644e31f3552e4a2006249bfa80e63edfd557ae6b2835"
+    },
+    {
+     "path": "polar_fleece/polar_fleece_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 2013453,
+     "sha256": "aee6e85d96ec4505a5f69e91898e6f45af8f184ea0d9b03e6d21b0be0ed74229"
+    },
+    {
+     "path": "polar_fleece/polar_fleece_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 3938167,
+     "sha256": "11ecdd16d11d995bb272f5e9110dbd60e55dfc04a4b0c88dae992f8f2371589d"
+    },
+    {
+     "path": "polar_fleece/polar_fleece_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 4670269,
+     "sha256": "06559a640f4f3078e9c08df87bf387c3701dd6785139a2b28ae277509026099e"
+    },
+    {
+     "path": "polar_fleece/polar_fleece_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 1354612,
+     "sha256": "f1f56edcee59e1f1aca6761aad72eef425f0e2af95f117c313501bfd63bfb571"
+    },
+    {
+     "path": "polar_fleece/polar_fleece_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 1159054,
+     "sha256": "60df9b113be15233cf9f7412ae867fce21588e4f9dc6dfb56e8d91f0119ad912"
+    },
+    {
+     "path": "polar_fleece/preview.webp",
+     "role": "preview-source",
+     "bytes": 63688,
+     "sha256": "b2dc54ef30be05a644b6ceef92cdce54a168bb990c3b9a830ce25e5605b3b9bc"
+    }
+   ],
+   "bytes": 15815458,
+   "kit_bytes": 15751770,
+   "notes": "Cream/off-white fluffy fleece (273x271 mm tile); primary heavy wet blanket / fluffy towel material for the clump beat. Tileable physical size: 273x271 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "curly_teddy_natural",
+   "name": "Curly Teddy Natural",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "fabric",
+   "role": "alt blanket - natural teddy fleece",
+   "category": "Textiles & Leather/Pile & Velvet/Fleece & Plush",
+   "source_url": "https://polyhaven.com/a/curly_teddy_natural",
+   "api_url": "https://api.polyhaven.com/info/curly_teddy_natural",
+   "creator": "colormass, Rico Cilliers",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    335.8,
+    330.9
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free Curly Teddy Natural - a beige PBR fabric: soft, napped curly fleece with shaggy plush pile, ideal for blankets, cushions, plush toys and cozy interiors.",
+   "files": [
+    {
+     "path": "curly_teddy_natural/curly_teddy_natural_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 2266933,
+     "sha256": "512aa3bf7839190eb805f5d095860622c84417449929dd8c5370880d4989b7c6"
+    },
+    {
+     "path": "curly_teddy_natural/curly_teddy_natural_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 1952612,
+     "sha256": "b3cfafe1e053c704b022bafb919889e465723db03da4d91494a7c5472805935f"
+    },
+    {
+     "path": "curly_teddy_natural/curly_teddy_natural_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 2896347,
+     "sha256": "501cab3f6882f5e74d9026f6b3ddf0c53b533cf07e32027236e581864c1b61d7"
+    },
+    {
+     "path": "curly_teddy_natural/curly_teddy_natural_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 3572209,
+     "sha256": "38080b2375d5baba55e268bd01fa0518834af7fbb6317da9fd26f1e818d5ad08"
+    },
+    {
+     "path": "curly_teddy_natural/curly_teddy_natural_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 1988753,
+     "sha256": "fbb7273457e384b80bd166b6ea33af07df8c487cec54ea6b876cd9fef208443a"
+    },
+    {
+     "path": "curly_teddy_natural/curly_teddy_natural_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 999491,
+     "sha256": "a19d6185def5a54c8d056c791cc4272985f5655499f97bb3371f88c7c2928cf6"
+    },
+    {
+     "path": "curly_teddy_natural/preview.webp",
+     "role": "preview-source",
+     "bytes": 50438,
+     "sha256": "5dc0e435b5d678998d011ee2baa1c65ebce332cc0c8549013c2d2cd28de93b3c"
+    }
+   ],
+   "bytes": 13726783,
+   "kit_bytes": 13676345,
+   "notes": "Beige natural teddy/plush fleece (335x330 mm tile); second blanket or towel material with deeper pile. Tileable physical size: 335x330 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "cotton_jersey",
+   "name": "Cotton Jersey",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "fabric",
+   "role": "garment/towel - taupe cotton jersey",
+   "category": "Textiles & Leather/Knit/Jersey & Stretch Knit",
+   "source_url": "https://polyhaven.com/a/cotton_jersey",
+   "api_url": "https://api.polyhaven.com/info/cotton_jersey",
+   "creator": "colormass, Rico Cilliers",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    263.6,
+    263.8
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free cotton jersey PBR texture: beige, matte ribbed knit with subtle roughness and stretch - great for garments, upholstery and realistic cloth shading.",
+   "files": [
+    {
+     "path": "cotton_jersey/cotton_jersey_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 3009673,
+     "sha256": "ddaedb1e9d7d903eac532f7f8722fbb397a9efb0da82801b97002bada416d2d0"
+    },
+    {
+     "path": "cotton_jersey/cotton_jersey_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 3302722,
+     "sha256": "ce2ff297a75638492fb46dae98e628e41e08f604634d04301184751695843b71"
+    },
+    {
+     "path": "cotton_jersey/cotton_jersey_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 4038839,
+     "sha256": "46cb4da6f20afe9f244bf8aa6338f49266edda9177ac6807d6e2d780d7de4432"
+    },
+    {
+     "path": "cotton_jersey/cotton_jersey_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 4615270,
+     "sha256": "27aa148d26c30789148c8e977a0b711da8a591e1915b38ebcb8e549e26b3fa18"
+    },
+    {
+     "path": "cotton_jersey/cotton_jersey_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 3084210,
+     "sha256": "b83d61f25ceb40cb9ee7a4246b5cead2197177f5819fc8512b9a08b9bc8ec437"
+    },
+    {
+     "path": "cotton_jersey/cotton_jersey_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 3468978,
+     "sha256": "b25688050975e3eacf1d910c45350c6eef03aa1cdb1d6b149f0d48ba75b52af6"
+    },
+    {
+     "path": "cotton_jersey/preview.webp",
+     "role": "preview-source",
+     "bytes": 56172,
+     "sha256": "12806d6085175169bfda49e2e8a333d02bc2709e928e65b2d7af2f221a8b425c"
+    }
+   ],
+   "bytes": 21575864,
+   "kit_bytes": 21519692,
+   "notes": "Taupe/beige matte cotton jersey (263x263 mm tile); t-shirts/loose laundry garments. Tileable physical size: 263x263 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "waffle_pique_cotton",
+   "name": "Waffle Pique Cotton",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "fabric",
+   "role": "tea towel - warm mustard waffle cotton",
+   "category": "Textiles & Leather/Woven/Plain Weave Cotton",
+   "source_url": "https://polyhaven.com/a/waffle_pique_cotton",
+   "api_url": "https://api.polyhaven.com/info/waffle_pique_cotton",
+   "creator": "colormass, Rico Cilliers",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    280.8,
+    276.8
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 8K texture of yellow waffle-pique cotton with pronounced grid, soft matte surface and recessed squares - great for textiles, linens, apparel and props.",
+   "files": [
+    {
+     "path": "waffle_pique_cotton/waffle_pique_cotton_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 3263945,
+     "sha256": "c8bef053e5fa29c93e4d6cb4293729d8dd30f6806c77b53413e954071d20d699"
+    },
+    {
+     "path": "waffle_pique_cotton/waffle_pique_cotton_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 3420349,
+     "sha256": "0cb3850eeb02bfe5b0acf45cdb99dc5d25c5765e6f24d9233b5ba05d5f0eecaa"
+    },
+    {
+     "path": "waffle_pique_cotton/waffle_pique_cotton_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 3529029,
+     "sha256": "cd18e1504d1ed408073dee6aa39614092ded7b8e13fb0e3878e308a594217069"
+    },
+    {
+     "path": "waffle_pique_cotton/waffle_pique_cotton_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 4301729,
+     "sha256": "f9425823764f6af407487a683d172ef3239d8d5262edf54da2992007cb3545b5"
+    },
+    {
+     "path": "waffle_pique_cotton/waffle_pique_cotton_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 2285953,
+     "sha256": "97ac0b1c0e884b20b8e003a548171c67300f7e887e25cad47174a26e628e23e4"
+    },
+    {
+     "path": "waffle_pique_cotton/waffle_pique_cotton_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 1766393,
+     "sha256": "3fb5c06fc08443b3976a3f89d2c53d8ea8b21b3e11fe174ad76e2000732137b2"
+    },
+    {
+     "path": "waffle_pique_cotton/preview.webp",
+     "role": "preview-source",
+     "bytes": 81676,
+     "sha256": "c6bab36f977df5e2e701ad87c5889384cf594290360563580c0e64035be3dfbc"
+    }
+   ],
+   "bytes": 18649074,
+   "kit_bytes": 18567398,
+   "notes": "Mustard-yellow waffle-weave cotton (280x276 mm tile); warm accent tea towel or garment. Tileable physical size: 280x276 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "terry_cloth",
+   "name": "Terry Cloth",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "fabric",
+   "role": "towel - blue terry loop pile",
+   "category": "Textiles & Leather/Pile & Velvet/Terry & Loop Pile",
+   "source_url": "https://polyhaven.com/a/terry_cloth",
+   "api_url": "https://api.polyhaven.com/info/terry_cloth",
+   "creator": "colormass, Rico Cilliers",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    367.1,
+    363.2
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 11K texture - blue terry cloth with plush looped fibers, soft absorbent microfiber knit; perfect for towels, robes and close-up textile renders.",
+   "files": [
+    {
+     "path": "terry_cloth/terry_cloth_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 3866360,
+     "sha256": "de2d64c46dbd964b6028ec5ca905a43b8ee278f8ac5ef7fe084f796003681b5a"
+    },
+    {
+     "path": "terry_cloth/terry_cloth_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 4114735,
+     "sha256": "cacba8fa0535d97e14e738d46042be78570ec8975cfe34709fa7869f274a76b0"
+    },
+    {
+     "path": "terry_cloth/terry_cloth_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 3629940,
+     "sha256": "44ff3928e16d5d489d00ab05a28a0251d55ca9b8834ed88f611fad06c12c9478"
+    },
+    {
+     "path": "terry_cloth/terry_cloth_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 4677532,
+     "sha256": "f628ff97acfd643c5ec9d53be663c11b84be334f7ddd2e345a593a0ea7f9b011"
+    },
+    {
+     "path": "terry_cloth/terry_cloth_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 2989862,
+     "sha256": "b802de0048a917d46bb13ea1af5b75aa45c836703f75598bbf33d5660ababc1b"
+    },
+    {
+     "path": "terry_cloth/terry_cloth_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 2485915,
+     "sha256": "89ebb601e2952f5e487cb88286f5bdd9d8aac4b332fab8faf65fb59dbef18dc8"
+    },
+    {
+     "path": "terry_cloth/preview.webp",
+     "role": "preview-source",
+     "bytes": 76962,
+     "sha256": "7910226c97dc90e9e5ef598119ef8850c420f94a6e2c43e1705cf0de1e0184ef"
+    }
+   ],
+   "bytes": 21841306,
+   "kit_bytes": 21764344,
+   "notes": "Blue terry-cloth towel (367x363 mm tile). Classic towel, only strong cool hue in fabric set; use sparingly for contrast. Tileable physical size: 367x363 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "fabric_pattern_07",
+   "name": "Fabric Pattern 07",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: 3 albedo colourways, normal GL, roughness, arm, ao)",
+   "group": "fabric",
+   "role": "tea towel - red/cream gingham check",
+   "category": "Textiles & Leather/Woven/Plaid & Check",
+   "source_url": "https://polyhaven.com/a/fabric_pattern_07",
+   "api_url": "https://api.polyhaven.com/info/fabric_pattern_07",
+   "creator": "Rob Tuytel",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    400.0,
+    400.0
+   ],
+   "maps": [
+    "diffuse-colorway-3",
+    "diffuse-colorway-2",
+    "diffuse-colorway-1",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao"
+   ],
+   "description": "Free 8K texture of red-and-cream woven cotton: coarse towel-like checkered weave with visible yarns, soft matte surface and subtle fiber variation.",
+   "files": [
+    {
+     "path": "fabric_pattern_07/fabric_pattern_07_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 2572375,
+     "sha256": "84f15ee5f6b63e7e224051a22426c751cc1fe15a794efd001ebfdb5f84828602"
+    },
+    {
+     "path": "fabric_pattern_07/fabric_pattern_07_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 1657764,
+     "sha256": "be3e311614ee6f31d4cb4a774ed678b7a64189d3e1a55ad71033142185da270a"
+    },
+    {
+     "path": "fabric_pattern_07/fabric_pattern_07_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 822275,
+     "sha256": "68b0e04fbee9a5e5e896f4e3826376149745afb67b1cf3f5a1144687f33c669f"
+    },
+    {
+     "path": "fabric_pattern_07/fabric_pattern_07_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 1387251,
+     "sha256": "3289c92d1f085321c753934efccdada4170b8dc86b29a786a81582975d5e0443"
+    },
+    {
+     "path": "fabric_pattern_07/preview.webp",
+     "role": "preview-source",
+     "bytes": 116850,
+     "sha256": "74c34df6654912b8ae1d25deb770a9ecca8cff35934f9813e38f4dc332ba0e5c"
+    },
+    {
+     "path": "fabric_pattern_07/fabric_pattern_07_col_1_2k.jpg",
+     "role": "diffuse-colorway-1",
+     "bytes": 2650991,
+     "sha256": "1f4941638b890d4535b1078067be8a831ca302d1e696ed959b4e4512de893cba"
+    },
+    {
+     "path": "fabric_pattern_07/fabric_pattern_07_col_2_2k.jpg",
+     "role": "diffuse-colorway-2",
+     "bytes": 2997908,
+     "sha256": "1e5a2205ae89bce96bb95599566f4c484f870dd07156dad7a518d7b7b7be60b2"
+    },
+    {
+     "path": "fabric_pattern_07/fabric_pattern_07_col_03_2k.jpg",
+     "role": "diffuse-colorway-3",
+     "bytes": 2585628,
+     "sha256": "488e60bcc8cd11b4eba211898877255784a32582e266c596ac35c0df129cd4d1"
+    }
+   ],
+   "bytes": 14791042,
+   "kit_bytes": 14674192,
+   "notes": "Red and cream gingham/plaid woven towel (400x400 mm tile); lived-in kitchen/utility cloth accent. Tileable physical size: 400x400 mm. Albedo supplied as three colourways (diffuse-colorway-1/2/3 = Poly Haven col_1/col_2/col_03, 2K JPG; no single Diffuse key). Downloaded maps (2K JPG): normal-gl, roughness, arm, ao. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "hessian_230",
+   "name": "Hessian 230",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "fabric",
+   "role": "basket liner / burlap",
+   "category": "Textiles & Leather/Sackcloth",
+   "source_url": "https://polyhaven.com/a/hessian_230",
+   "api_url": "https://api.polyhaven.com/info/hessian_230",
+   "creator": "colormass, Rico Cilliers",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    268.8,
+    267.2
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 8K hessian burlap texture with a coarse, rough brown jute weave - rustic sackcloth surface ideal for fabrics, props, and environment detailing.",
+   "files": [
+    {
+     "path": "hessian_230/hessian_230_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 3828573,
+     "sha256": "1c1d66e3764dded1cfafa5147ea56a28ef7648e3c5cae6892b8dada92d408685"
+    },
+    {
+     "path": "hessian_230/hessian_230_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 3759284,
+     "sha256": "a285b3716eed4e7c8eddbe9412d35049c2e05e85d9dc78d6052ab74db5041204"
+    },
+    {
+     "path": "hessian_230/hessian_230_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 3755640,
+     "sha256": "6c5be8aff1a36df639bf690e5acdc9116d12389614fb0db26a75ea31b65dd597"
+    },
+    {
+     "path": "hessian_230/hessian_230_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 4692408,
+     "sha256": "cbebf37ba0422bbf9df10f2fe69134e06afa4458d17a9066c772991ade0056d3"
+    },
+    {
+     "path": "hessian_230/hessian_230_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 2133408,
+     "sha256": "90e4fc2a23b63fab8c52370873195c4c2428128b7044eff54fa53b5b92c9f1a0"
+    },
+    {
+     "path": "hessian_230/hessian_230_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 2039184,
+     "sha256": "dab9d86c779d02ac995dec4fab11efb42988d037ca1864fe401947ef68bceb76"
+    },
+    {
+     "path": "hessian_230/preview.webp",
+     "role": "preview-source",
+     "bytes": 156232,
+     "sha256": "47d822435693a5493a9d5a9a0caee8a6d853be78069474e9bd474bb6f6e364a5"
+    }
+   ],
+   "bytes": 20364729,
+   "kit_bytes": 20208497,
+   "notes": "Natural burlap/hessian (268x267 mm tile); basket liner, sack or rustic backdrop to wicker basket. Tileable physical size: 268x267 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "brushed_concrete_03",
+   "name": "Brushed Concrete 03",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "concrete",
+   "role": "concrete - warm brushed utility concrete",
+   "category": "Concrete/Cast Walls & Floors/Trowel & Brushed Finish",
+   "source_url": "https://polyhaven.com/a/brushed_concrete_03",
+   "api_url": "https://api.polyhaven.com/info/brushed_concrete_03",
+   "creator": "Amal Kumar",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    2000,
+    2000
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 8K texture of brown brushed concrete with a rough, weathered, dry surface - horizontal brush lines, scratches, chips and gritty, worn detail.",
+   "files": [
+    {
+     "path": "brushed_concrete_03/brushed_concrete_03_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 3726708,
+     "sha256": "da9b80809dd1e85b17ee58b0f19b130a441308128d0c3e66038317f18926d219"
+    },
+    {
+     "path": "brushed_concrete_03/brushed_concrete_03_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 4884411,
+     "sha256": "8d83b9bbc002f5f4e5f7568fb708fe83cd295a96f0390eb87d279535e1a1335d"
+    },
+    {
+     "path": "brushed_concrete_03/brushed_concrete_03_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 2118195,
+     "sha256": "3f11bf099d1ca3d068d22a6d6aaea8da58083232c7839c35f16436929240bb2b"
+    },
+    {
+     "path": "brushed_concrete_03/brushed_concrete_03_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 2729792,
+     "sha256": "0b623b3cb7da5afe58f2a7a3b0913e3afe2b3a228fd522da944f38b16d506d0f"
+    },
+    {
+     "path": "brushed_concrete_03/brushed_concrete_03_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 2777851,
+     "sha256": "277abdac753a9e8630d70594107e3d4230228a307b13593fd38ffcd597d0514e"
+    },
+    {
+     "path": "brushed_concrete_03/brushed_concrete_03_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 2007167,
+     "sha256": "7e3988b017bc9461ab08ac4e3fe822e5121a86ef1afd796e8c3c44963a777932"
+    },
+    {
+     "path": "brushed_concrete_03/preview.webp",
+     "role": "preview-source",
+     "bytes": 80728,
+     "sha256": "b076bff7630848a304ddee5addb43e834363700f9f17c5e4bd06ff141aa428fb"
+    }
+   ],
+   "bytes": 18324852,
+   "kit_bytes": 18244124,
+   "notes": "Warm tan/grey trowel-brushed concrete (2000x2000 mm tile); utility floor alt, plinth, exterior path/sill. Tileable physical size: 2000x2000 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "white_stucco",
+   "name": "White Stucco",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "concrete",
+   "role": "exterior render - white stucco garden wall",
+   "category": "Concrete/Plaster & Stucco/Bare Plaster",
+   "source_url": "https://polyhaven.com/a/white_stucco",
+   "api_url": "https://api.polyhaven.com/info/white_stucco",
+   "creator": "Amal Kumar",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    1998.1,
+    1998.1
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 8K white stucco texture with fine granular bumps, subtle pores and a matte, slightly warm off‑white plaster finish.",
+   "files": [
+    {
+     "path": "white_stucco/white_stucco_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 2326889,
+     "sha256": "a1cf9063e72d82306c5f3330cfaa56ed75ee365dc6a6eb875cde125395dbe4ea"
+    },
+    {
+     "path": "white_stucco/white_stucco_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 4025312,
+     "sha256": "d11eae11d09af20a1bd4e1262b1d35ad4259451a19651307a7fa8f6c0cadfc59"
+    },
+    {
+     "path": "white_stucco/white_stucco_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 1348405,
+     "sha256": "6c2aea6bd796d46c926066e48378563366661fffa255df2e82913eae68c1e2f8"
+    },
+    {
+     "path": "white_stucco/white_stucco_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 1390598,
+     "sha256": "15c6162bd93fc94b1fec078cabe595e44652b1b4d78d5932f8f143e3911b6bb1"
+    },
+    {
+     "path": "white_stucco/white_stucco_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 1821323,
+     "sha256": "7c77345981cf41abd02b6793db3088aec529fca2807871b09df9786c34c5e697"
+    },
+    {
+     "path": "white_stucco/white_stucco_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 2056092,
+     "sha256": "e7b970fb598d5c02f0603f4723b6fa600c15c6868eae01cc15898a861252b3d9"
+    },
+    {
+     "path": "white_stucco/preview.webp",
+     "role": "preview-source",
+     "bytes": 56798,
+     "sha256": "81ff620c0bde41a6a8f80c21f31d10ee5ddb9a4d76ac8348bccd9cd440bc6100"
+    }
+   ],
+   "bytes": 13025417,
+   "kit_bytes": 12968619,
+   "notes": "White stucco render (1998x1998 mm tile); exterior garden wall / window reveal through the rear-left window. Tileable physical size: 1998x1998 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "bark_brown_01",
+   "name": "Bark Brown 01",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "garden",
+   "role": "bark - light furrowed tree bark",
+   "category": "Wood/Bark/Furrowed Bark",
+   "source_url": "https://polyhaven.com/a/bark_brown_01",
+   "api_url": "https://api.polyhaven.com/info/bark_brown_01",
+   "creator": "Rob Tuytel",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    1000.0,
+    1000.0
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 8K bark texture with deep vertical grooves, rugged fibrous surface, warm brown weathered tones, visible knots and subtle mossy highlights.",
+   "files": [
+    {
+     "path": "bark_brown_01/bark_brown_01_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 2667267,
+     "sha256": "0cdd066f34d357fdbf7eb99159e668a6dc346bb7fd093a9e27058eb827d09b9a"
+    },
+    {
+     "path": "bark_brown_01/bark_brown_01_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 4621865,
+     "sha256": "971289c90963ef6a3eaf988662f2bce71dbb1024f5382a7dfe9e51e3cd127030"
+    },
+    {
+     "path": "bark_brown_01/bark_brown_01_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 812553,
+     "sha256": "8ce13f1be85940fcb9a3dc78afd1529755c6aec6b52e683656bffa92820887d8"
+    },
+    {
+     "path": "bark_brown_01/bark_brown_01_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 845786,
+     "sha256": "5051cdadb7e924f3ed82baa79919cb44e50ca63d9c0862edae1c82efacc55af7"
+    },
+    {
+     "path": "bark_brown_01/bark_brown_01_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 2087917,
+     "sha256": "981f77a874306cc1a1605163412df0a6e34bb91b4afebd274b3edee9daa32fd7"
+    },
+    {
+     "path": "bark_brown_01/bark_brown_01_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 561899,
+     "sha256": "49544aeff3394c581cf45c2fd4ab068ced33f24bb89a0a9578d8cb7befeba2d1"
+    },
+    {
+     "path": "bark_brown_01/preview.webp",
+     "role": "preview-source",
+     "bytes": 101058,
+     "sha256": "b4f91147f0b404d0680a5c216640f0f8dfbcfba7436c0be37889bf8e743afed6"
+    }
+   ],
+   "bytes": 11698345,
+   "kit_bytes": 11597287,
+   "notes": "Warm light-brown furrowed bark (999x999 mm tile); tree trunk/branch close-ups, raised garden bed edges. Tileable physical size: 999x999 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "leafy_grass",
+   "name": "Leafy Grass",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "garden",
+   "role": "garden ground - lush leafy grass",
+   "category": "Ground & Terrain/Grass & Vegetation/Lush & Green Grass",
+   "source_url": "https://polyhaven.com/a/leafy_grass",
+   "api_url": "https://api.polyhaven.com/info/leafy_grass",
+   "creator": "Charlotte Baglioni",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    2000,
+    2000
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 8K leafy grass texture: trampled green blades with scattered brown leaves and twigs, low-relief rough soil surface with a natural matte finish.",
+   "files": [
+    {
+     "path": "leafy_grass/leafy_grass_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 4766204,
+     "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113"
+    },
+    {
+     "path": "leafy_grass/leafy_grass_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 6047262,
+     "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45"
+    },
+    {
+     "path": "leafy_grass/leafy_grass_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 2274652,
+     "sha256": "34e1733bf4064b6950a575ff57e78c8b7ff71b63749eb48a49221bd65de6fb4f"
+    },
+    {
+     "path": "leafy_grass/leafy_grass_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 4116600,
+     "sha256": "70d61c669fe9d186a84f5bb50e8a337083014d7e46534306a89d47d48fd5eb0e"
+    },
+    {
+     "path": "leafy_grass/leafy_grass_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 4175463,
+     "sha256": "bcce4368f6a1affe11b4a643e14cfed7dfb46abf6bb9e6a28a3b87c2de2ddb11"
+    },
+    {
+     "path": "leafy_grass/leafy_grass_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 2545281,
+     "sha256": "de34be0f135a3c92fe6e55cca9501a4cc40e02e84de9cc4c7fefded1da5bd3f3"
+    },
+    {
+     "path": "leafy_grass/preview.webp",
+     "role": "preview-source",
+     "bytes": 126048,
+     "sha256": "dad0081a97cea4133a623850497590455bc465c00207d974f3211ea1f13c7b44"
+    }
+   ],
+   "bytes": 24051510,
+   "kit_bytes": 23925462,
+   "notes": "Green mossy leafy grass ground cover (2000x2000 mm tile); lawn/bed ground plane outside the rear-left window. Tileable physical size: 2000x2000 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "whitewashed_brick",
+   "name": "Whitewashed Brick",
+   "type": "texture",
+   "format": "PBR texture set (2K JPG maps: diffuse, normal GL, roughness, arm, ao, displacement where supplied)",
+   "group": "garden",
+   "role": "garden wall - whitewashed brick",
+   "category": "Brick & Block/Clay Brick/Running-Bond",
+   "source_url": "https://polyhaven.com/a/whitewashed_brick",
+   "api_url": "https://api.polyhaven.com/info/whitewashed_brick",
+   "creator": "Charlotte Baglioni",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "physical_size_mm": [
+    2000,
+    2000
+   ],
+   "maps": [
+    "diffuse",
+    "normal-gl",
+    "roughness",
+    "arm",
+    "ao",
+    "displacement"
+   ],
+   "description": "Free 16k texture of whitewashed, weathered brick with chipped paint, rough aged surfaces, subtle red-brown brick showing through and gritty mortar detail.",
+   "files": [
+    {
+     "path": "whitewashed_brick/whitewashed_brick_diff_2k.jpg",
+     "role": "diffuse",
+     "bytes": 3313104,
+     "sha256": "9df7f0c55f147a4866f38507d468bf2a499990e29daccaf6c16d09b8f963e728"
+    },
+    {
+     "path": "whitewashed_brick/whitewashed_brick_nor_gl_2k.jpg",
+     "role": "normal-gl",
+     "bytes": 3702139,
+     "sha256": "606c18d81cef870d659d2737383db7b8bb3b2460b82d08c9a7da141fee33f45d"
+    },
+    {
+     "path": "whitewashed_brick/whitewashed_brick_rough_2k.jpg",
+     "role": "roughness",
+     "bytes": 839910,
+     "sha256": "7477212995b24c20baa4b8e96e15c71e1672a54c2acbbc2a2b4f7e4d6af5e67f"
+    },
+    {
+     "path": "whitewashed_brick/whitewashed_brick_arm_2k.jpg",
+     "role": "arm",
+     "bytes": 2263232,
+     "sha256": "e9c8c27443774f83459ede1b806a2395d30dd4a8987072b562c0036318d7d599"
+    },
+    {
+     "path": "whitewashed_brick/whitewashed_brick_ao_2k.jpg",
+     "role": "ao",
+     "bytes": 2336914,
+     "sha256": "6aabdcf297aa39f82a7919e8ec90c1a8305a6ef5f620f380a0c6dcb36c1b10ae"
+    },
+    {
+     "path": "whitewashed_brick/whitewashed_brick_disp_2k.jpg",
+     "role": "displacement",
+     "bytes": 1132706,
+     "sha256": "1cafc6f4a55542dc8bd3be90a0553f0ea078410078afcef817d20b2ff1483c15"
+    },
+    {
+     "path": "whitewashed_brick/preview.webp",
+     "role": "preview-source",
+     "bytes": 86054,
+     "sha256": "c562b2867e0f8257678a54ee96fb27788ec61acb7bc29ffb01354970060d5d4a"
+    }
+   ],
+   "bytes": 13674059,
+   "kit_bytes": 13588005,
+   "notes": "Whitewashed/aged brick wall (2000x2000 mm tile); garden boundary wall seen through the window behind the tree. Tileable physical size: 2000x2000 mm. Downloaded maps (2K JPG): diffuse, normal-gl, roughness, arm, ao, displacement. Source glTF/PBR conversion available via Poly Haven API if needed."
+  },
+  {
+   "id": "Metal009",
+   "name": "Metal 009",
+   "type": "texture",
+   "format": "PBR texture set (ambientCG 2K-JPG zip contents: Color, NormalGL, NormalDX, Roughness, Displacement, Metalness + preview)",
+   "group": "metal",
+   "role": "brushed metal - brushed silver steel sheet",
+   "category": "Metal",
+   "source_url": "https://ambientcg.com/a/Metal009",
+   "api_url": "https://ambientcg.com/api/v2/full_json?id=Metal009&include=downloadData",
+   "creator": "ambientCG (ambientcg.com)",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "maps": [
+    "diffuse",
+    "displacement",
+    "metalness",
+    "normal-dx",
+    "normal-gl",
+    "roughness"
+   ],
+   "description": "Tags: 9, brushed, bumpy, metal, scratches, silver, steel",
+   "source_zip": {
+    "url": "https://ambientcg.com/get?file=Metal009_2K-JPG.zip",
+    "file": "Metal009_2K-JPG.zip",
+    "bytes": 16660145,
+    "sha256": "6f79f53d5073e65707c5765316fa9257f4604e1790093be5a51ed8226761a7f0"
+   },
+   "files": [
+    {
+     "path": "Metal009/Metal009_2K-JPG.usdc",
+     "role": "other-extra",
+     "bytes": 3003,
+     "sha256": "eff6b8d57ff2cf032833f16077b6265294867c3af71f6d75c30c2a0fe1b78155"
+    },
+    {
+     "path": "Metal009/Metal009_2K-JPG_Color.jpg",
+     "role": "diffuse",
+     "bytes": 2439272,
+     "sha256": "209d3bb050be9f58c5af179d9712fa7799567a4cd50afd338d37674bdcff765b"
+    },
+    {
+     "path": "Metal009/Metal009_2K-JPG_Displacement.jpg",
+     "role": "displacement",
+     "bytes": 2738842,
+     "sha256": "8a7dc69978932952ac0155d7475480b3d9f860cdedd5ccc51db9d202e8f583aa"
+    },
+    {
+     "path": "Metal009/Metal009_2K-JPG_Metalness.jpg",
+     "role": "metalness",
+     "bytes": 16545,
+     "sha256": "b65d6b9091747bd81ee58adedcb6209d8ee21b2bde9298d7216989ada85ef622"
+    },
+    {
+     "path": "Metal009/Metal009_2K-JPG_NormalDX.jpg",
+     "role": "normal-dx",
+     "bytes": 4121087,
+     "sha256": "4c6fcb10e980b3f73e6e942959d33b90d8f0fdd0191850271ac1cc6de5a91513"
+    },
+    {
+     "path": "Metal009/Metal009_2K-JPG_NormalGL.jpg",
+     "role": "normal-gl",
+     "bytes": 4120356,
+     "sha256": "8773d9e97a4b057ced3e538d8ecc6069d27c8948191d61daf79b9ad93d93e3b3"
+    },
+    {
+     "path": "Metal009/Metal009_2K-JPG_Roughness.jpg",
+     "role": "roughness",
+     "bytes": 1891607,
+     "sha256": "e802f013b93cb1bd4b55cd91f02a1863233475a7f8bd0e6755cfaa447a729674"
+    },
+    {
+     "path": "Metal009/Metal009_2K-JPG.blend",
+     "role": "other-extra",
+     "bytes": 1109796,
+     "sha256": "a52d602a6883d0e766fbd647954e8921c930b7a4349a89ecc453a2d8f42f61a8"
+    },
+    {
+     "path": "Metal009/Metal009_2K-JPG.mtlx",
+     "role": "other-extra",
+     "bytes": 2595,
+     "sha256": "8eb416632ab976acfa4a629738d3af2153e5bab53aa8a82b2ad5017d6ab4b251"
+    },
+    {
+     "path": "Metal009/Metal009_2K-JPG.tres",
+     "role": "other-extra",
+     "bytes": 1003,
+     "sha256": "2c1976f335db45586287642599b6d8879b0972426f15271fd634955b6d28d5c3"
+    },
+    {
+     "path": "Metal009/Metal009.png",
+     "role": "preview-source",
+     "bytes": 213941,
+     "sha256": "36f5d6048885c882909c1a5181086fe432acdfc2f8b7e878bf36a5c221b208a4"
+    },
+    {
+     "path": "Metal009/preview.webp",
+     "role": "preview-source",
+     "bytes": 20772,
+     "sha256": "51cbff996cbce10bc7e6a06084b525c79db3fa55dac3910fa8a1b0f12bef7726"
+    }
+   ],
+   "bytes": 16678819,
+   "kit_bytes": 16444106,
+   "notes": "Brushed silver steel with light scratches and bumps (ambientCG Metal 009, height-field photogrammetry). Fills the brushed-metal slot Poly Haven lacks: faucet/sink metal, hose clamps, utility hooks, washer trim. ambientCG licence FAQ states all assets are CC0 / public domain, free for commercial use. Zip kept only in temp; extracted files listed here. 2K-JPG zip size 16660145 bytes; sha256 6f79f53d5073e65707c5765316fa9257f4604e1790093be5a51ed8226761a7f0."
+  },
+  {
+   "id": "Plastic012A",
+   "name": "Plastic 012 A",
+   "type": "texture",
+   "format": "PBR texture set (ambientCG 2K-JPG zip contents: Color, NormalGL, NormalDX, Roughness, Displacement + preview)",
+   "group": "plastic",
+   "role": "dark plastic - matte black smooth plastic",
+   "category": "Plastic",
+   "source_url": "https://ambientcg.com/a/Plastic012A",
+   "api_url": "https://ambientcg.com/api/v2/full_json?id=Plastic012A&include=downloadData",
+   "creator": "ambientCG (ambientcg.com)",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "maps": [
+    "diffuse",
+    "displacement",
+    "normal-dx",
+    "normal-gl",
+    "roughness"
+   ],
+   "description": "Tags: 12, black, plastic",
+   "source_zip": {
+    "url": "https://ambientcg.com/get?file=Plastic012A_2K-JPG.zip",
+    "file": "Plastic012A_2K-JPG.zip",
+    "bytes": 26659883,
+    "sha256": "33deb7f731bc5f739eb3801712119669a8c2b59ad16a8eb1594b02407131c8f6"
+   },
+   "files": [
+    {
+     "path": "Plastic012A/Plastic012A_2K-JPG.usdc",
+     "role": "other-extra",
+     "bytes": 2868,
+     "sha256": "cd4ca52cb597ab3d1a96a0a1395adf267dec6de52a8512edd1c368111619616b"
+    },
+    {
+     "path": "Plastic012A/Plastic012A_2K-JPG_Color.jpg",
+     "role": "diffuse",
+     "bytes": 2165397,
+     "sha256": "bf50a7a761e490fa0a11b69edea745a49f7f398270198274f089fc26914dbfe7"
+    },
+    {
+     "path": "Plastic012A/Plastic012A_2K-JPG_Displacement.jpg",
+     "role": "displacement",
+     "bytes": 3519641,
+     "sha256": "48a14cd3f4484e3d7643c4390750911b910435a8916b122544bad770c03e672e"
+    },
+    {
+     "path": "Plastic012A/Plastic012A_2K-JPG_NormalDX.jpg",
+     "role": "normal-dx",
+     "bytes": 8395370,
+     "sha256": "3fa8d3ea9ac1139a55f421cb24d7bf04a0f30aab388e5b9b16d04be666e0568a"
+    },
+    {
+     "path": "Plastic012A/Plastic012A_2K-JPG_NormalGL.jpg",
+     "role": "normal-gl",
+     "bytes": 8382954,
+     "sha256": "8c0264364ec490694d5e965949f7ff7cce78a637e7575af95a9db99f69dba686"
+    },
+    {
+     "path": "Plastic012A/Plastic012A_2K-JPG_Roughness.jpg",
+     "role": "roughness",
+     "bytes": 2816264,
+     "sha256": "aee56552ad13d946107ba1b04db0e901146944145b61427a735d555fbd437c63"
+    },
+    {
+     "path": "Plastic012A/Plastic012A_2K-JPG.blend",
+     "role": "other-extra",
+     "bytes": 1098788,
+     "sha256": "61b0940eb9dadd6fabe58f7f70b1e4b0fdfe4017eaad50916f345367f4f2b36d"
+    },
+    {
+     "path": "Plastic012A/Plastic012A_2K-JPG.mtlx",
+     "role": "other-extra",
+     "bytes": 2302,
+     "sha256": "153cde19504515ed519f81b133cf19f500bc50c5f98e669e2cc10561a901d007"
+    },
+    {
+     "path": "Plastic012A/Plastic012A_2K-JPG.tres",
+     "role": "other-extra",
+     "bytes": 816,
+     "sha256": "cac05e1924a3e9df36701ad231fc24f1c2759ca7d867556909bf71b8b9cba16f"
+    },
+    {
+     "path": "Plastic012A/Plastic012A.png",
+     "role": "preview-source",
+     "bytes": 273541,
+     "sha256": "d2c86c81348eca4c642e47b5493da314cfb95e5a4ce7301f23ac8aecc8e5b4d3"
+    },
+    {
+     "path": "Plastic012A/preview.webp",
+     "role": "preview-source",
+     "bytes": 32566,
+     "sha256": "4ddbefff912a8e511e6a493cf5b979c81828b9cd9b27f85af45c07a855d22ae8"
+    }
+   ],
+   "bytes": 26690507,
+   "kit_bytes": 26384400,
+   "notes": "Matte black smooth plastic (ambientCG Plastic 012 A, height-field photogrammetry). Dark plastic/ABS for control panels, plugs, hose ends, bin lids and cabinet feet. (12 B is the scratched variant if more wear is wanted.) ambientCG licence FAQ states all assets are CC0 / public domain, free for commercial use. Zip kept only in temp; extracted files listed here. 2K-JPG zip size 26659883 bytes; sha256 33deb7f731bc5f739eb3801712119669a8c2b59ad16a8eb1594b02407131c8f6."
+  },
+  {
+   "id": "Porcelain001",
+   "name": "Porcelain 001",
+   "type": "texture",
+   "format": "PBR texture set (ambientCG 2K-JPG zip contents: Color, NormalGL, NormalDX, Roughness, Displacement + preview)",
+   "group": "ceramic",
+   "role": "white glazed porcelain - sink/basin ceramic",
+   "category": "Porcelain",
+   "source_url": "https://ambientcg.com/a/Porcelain001",
+   "api_url": "https://ambientcg.com/api/v2/full_json?id=Porcelain001&include=downloadData",
+   "creator": "ambientCG (ambientcg.com)",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "maps": [
+    "diffuse",
+    "displacement",
+    "normal-dx",
+    "normal-gl",
+    "roughness"
+   ],
+   "description": "Tags: 1, porcelain, white",
+   "source_zip": {
+    "url": "https://ambientcg.com/get?file=Porcelain001_2K-JPG.zip",
+    "file": "Porcelain001_2K-JPG.zip",
+    "bytes": 8181721,
+    "sha256": "0decda64c3169ad87599115096e1ed30e26f66243427beb962f2d12daf109539"
+   },
+   "files": [
+    {
+     "path": "Porcelain001/Porcelain001_2K-JPG.usdc",
+     "role": "other-extra",
+     "bytes": 2859,
+     "sha256": "992c99f0c83023f9200695dfef06cecbb747222953e55293341d179f3a8a355d"
+    },
+    {
+     "path": "Porcelain001/Porcelain001_2K-JPG_Color.jpg",
+     "role": "diffuse",
+     "bytes": 169037,
+     "sha256": "2991a0ae725d22abaac6cea2ceec52582e828ac27f898ad35792b6b14ef9b14c"
+    },
+    {
+     "path": "Porcelain001/Porcelain001_2K-JPG_Displacement.jpg",
+     "role": "displacement",
+     "bytes": 3026225,
+     "sha256": "21f1940aa7c74c910b616a609638462fbd174ec136ad991d0926cca6dfa9d8ee"
+    },
+    {
+     "path": "Porcelain001/Porcelain001_2K-JPG_NormalDX.jpg",
+     "role": "normal-dx",
+     "bytes": 1296923,
+     "sha256": "9759a6e3b9e9ddcddb8cf58b71c306bdc8d1a270eefcb1b32778d61ab14e9052"
+    },
+    {
+     "path": "Porcelain001/Porcelain001_2K-JPG_NormalGL.jpg",
+     "role": "normal-gl",
+     "bytes": 1295174,
+     "sha256": "2845ad486467270b2af94855ecc949b1317af8faec1a0bc45a6b440293d4f2d4"
+    },
+    {
+     "path": "Porcelain001/Porcelain001_2K-JPG_Roughness.jpg",
+     "role": "roughness",
+     "bytes": 1156713,
+     "sha256": "242c5c30ef9ce180b015d312a4de0770c715cf2c494b61c8f7cb337860c3d0a9"
+    },
+    {
+     "path": "Porcelain001/Porcelain001_2K-JPG.blend",
+     "role": "other-extra",
+     "bytes": 1098580,
+     "sha256": "14ec655c17fdadbfb19c44c80a3888ce7a9e65f6d4486f51bfbf8edb23b1b332"
+    },
+    {
+     "path": "Porcelain001/Porcelain001_2K-JPG.mtlx",
+     "role": "other-extra",
+     "bytes": 2317,
+     "sha256": "629ed954ca6c952d50b1408968786b19eaf727fecd76a4c9dc86b106decfa56b"
+    },
+    {
+     "path": "Porcelain001/Porcelain001_2K-JPG.tres",
+     "role": "other-extra",
+     "bytes": 820,
+     "sha256": "2e7b80923e470590099128e33e4858ee5bbd90012048f6507b90c4933bba2f9f"
+    },
+    {
+     "path": "Porcelain001/Porcelain001.png",
+     "role": "preview-source",
+     "bytes": 130987,
+     "sha256": "b476888a7bb0b56326924e207a5eaf5a74570c58b657971f0311b64adb040ba0"
+    },
+    {
+     "path": "Porcelain001/preview.webp",
+     "role": "preview-source",
+     "bytes": 8692,
+     "sha256": "be752f70054af8b8c754f9bd9c3db9ff936236440019aa184dc69f0d9630a7ea"
+    }
+   ],
+   "bytes": 8188327,
+   "kit_bytes": 8048648,
+   "notes": "Clean white glazed porcelain (ambientCG Porcelain 001, height-field photogrammetry). Basin/tub ceramic for a sink build, plus glazed ceramic accents; pairs with painted_wooden_cabinet as sink stand-in. ambientCG licence FAQ states all assets are CC0 / public domain, free for commercial use. Zip kept only in temp; extracted files listed here. 2K-JPG zip size 8181721 bytes; sha256 0decda64c3169ad87599115096e1ed30e26f66243427beb962f2d12daf109539."
+  },
+  {
+   "id": "Rubber004",
+   "name": "Rubber 004",
+   "type": "texture",
+   "format": "PBR texture set (ambientCG 2K-JPG zip contents: Color, NormalGL, NormalDX, Roughness, Displacement + preview)",
+   "group": "rubber",
+   "role": "dark rubber - textured rubber mat/sheet",
+   "category": "Rubber",
+   "source_url": "https://ambientcg.com/a/Rubber004",
+   "api_url": "https://ambientcg.com/api/v2/full_json?id=Rubber004&include=downloadData",
+   "creator": "ambientCG (ambientcg.com)",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "2K",
+   "maps": [
+    "diffuse",
+    "displacement",
+    "normal-dx",
+    "normal-gl",
+    "roughness"
+   ],
+   "description": "Tags: 4, black, floor, gym, rubber",
+   "source_zip": {
+    "url": "https://ambientcg.com/get?file=Rubber004_2K-JPG.zip",
+    "file": "Rubber004_2K-JPG.zip",
+    "bytes": 30486130,
+    "sha256": "dc1566f645f6ef7853bb3a3e7a15ef450edbb90cbd471c6097d44cd04521bea0"
+   },
+   "files": [
+    {
+     "path": "Rubber004/Rubber004_2K-JPG.usdc",
+     "role": "other-extra",
+     "bytes": 2882,
+     "sha256": "f2036909f1f9a58b44e00508bc665be627c362be4ce12b1b11f7179a366d78fb"
+    },
+    {
+     "path": "Rubber004/Rubber004_2K-JPG_Color.jpg",
+     "role": "diffuse",
+     "bytes": 4337281,
+     "sha256": "9d560551d0beae1726f98c8a72a12441a01e28413417ebd0c8229bcec20dbcfc"
+    },
+    {
+     "path": "Rubber004/Rubber004_2K-JPG_Displacement.jpg",
+     "role": "displacement",
+     "bytes": 2918698,
+     "sha256": "de4b3a207b0a6ca65b5ccc57ac5ed547cafd9c5d28da48d54feb25780170f609"
+    },
+    {
+     "path": "Rubber004/Rubber004_2K-JPG_NormalDX.jpg",
+     "role": "normal-dx",
+     "bytes": 9352711,
+     "sha256": "d7cdf99f10958a4c2e53b80deb2c14ee0675f0622dcdc070309559d1da999865"
+    },
+    {
+     "path": "Rubber004/Rubber004_2K-JPG_NormalGL.jpg",
+     "role": "normal-gl",
+     "bytes": 9352480,
+     "sha256": "59242ba156992a6cf9f8cb461be117667f8e14d0aad5a6a801f6fc825223d4df"
+    },
+    {
+     "path": "Rubber004/Rubber004_2K-JPG_Roughness.jpg",
+     "role": "roughness",
+     "bytes": 3071912,
+     "sha256": "84486ce9e73fa0dc4c70ec86ab33e94e409ebdd8ad194f164abf554a167ccdc7"
+    },
+    {
+     "path": "Rubber004/Rubber004_2K-JPG.blend",
+     "role": "other-extra",
+     "bytes": 1098996,
+     "sha256": "3000aa391a996ea19f92e4b7c96841e9175e5efd6b08caaa9dd6e035b9ea83d9"
+    },
+    {
+     "path": "Rubber004/Rubber004_2K-JPG.mtlx",
+     "role": "other-extra",
+     "bytes": 2272,
+     "sha256": "7110fbc66fd1c16a6fbeff82f241655e6f9e2ac9730613f579dc098dc611db31"
+    },
+    {
+     "path": "Rubber004/Rubber004_2K-JPG.tres",
+     "role": "other-extra",
+     "bytes": 808,
+     "sha256": "66ca2a8a3e2d359383dbbe25751c28c3ce588132ae5dbea82240c921fb0cff73"
+    },
+    {
+     "path": "Rubber004/Rubber004.png",
+     "role": "preview-source",
+     "bytes": 346228,
+     "sha256": "b879910c7699d07150c21e1afaaa1a7fddcff53f6a03df86b9486fbb86c28c64"
+    },
+    {
+     "path": "Rubber004/preview.webp",
+     "role": "preview-source",
+     "bytes": 45698,
+     "sha256": "8527d01900ae4e4a2710fe56b1f931a8d1a1e9b847b67ce4071f0bc7c44f5a0d"
+    }
+   ],
+   "bytes": 30529966,
+   "kit_bytes": 30138040,
+   "notes": "Dark charcoal textured rubber (ambientCG Rubber 004, height-field photogrammetry). Anti-vibration pad under washer feet, dark rubber mat or hose/trim surface; warmer/more tactile than plain plastic. ambientCG licence FAQ states all assets are CC0 / public domain, free for commercial use. Zip kept only in temp; extracted files listed here. 2K-JPG zip size 30486130 bytes; sha256 dc1566f645f6ef7853bb3a3e7a15ef450edbb90cbd471c6097d44cd04521bea0."
+  },
+  {
+   "id": "blinds",
+   "name": "Blinds",
+   "type": "hdri-preview",
+   "format": "preview thumbnail only (HDR/EXR not downloaded)",
+   "group": "hdri",
+   "role": "HDRI candidate 1 (preview only) - warm daylight interior with window blinds",
+   "category": "Interiors/Residential/Kitchens & Dining",
+   "source_url": "https://polyhaven.com/a/blinds",
+   "api_url": "https://api.polyhaven.com/info/blinds",
+   "creator": "Greg Zaal",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "preview (source up to 16384x8192)",
+   "hdri_sizes_bytes": {
+    "1k.hdr": 1464056,
+    "1k.exr": 1306356,
+    "2k.hdr": 5722695,
+    "2k.exr": 4976701
+   },
+   "description": "Free 16K, unclipped HDRI of a morning kitchen with warm orange-red sunlight filtered through blinds, medium contrast, slatted highlights and soft ambient fill.",
+   "files": [
+    {
+     "path": "blinds/preview.webp",
+     "role": "preview-source",
+     "bytes": 33368,
+     "sha256": "a90c5f7ad1a0c2f8dc12ea49ae6e3917891855e1aa103ff143d4b9ba798b138b"
+    }
+   ],
+   "bytes": 33368,
+   "kit_bytes": 0,
+   "notes": "Warm morning-afternoon kitchen/utility interior with blinded window and natural light. Preview only - HDR not downloaded; 1k HDR ~1.4 MB, 2k ~5.5 MB if an IBL probe is wanted (Cycles bake remains primary). Tags: kitchen, window, counter, table."
+  },
+  {
+   "id": "lythwood_room",
+   "name": "Lythwood Room",
+   "type": "hdri-preview",
+   "format": "preview thumbnail only (HDR/EXR not downloaded)",
+   "group": "hdri",
+   "role": "HDRI candidate 2 (preview only) - soft overcast daylight room",
+   "category": "Interiors/Residential/Bedrooms",
+   "source_url": "https://polyhaven.com/a/lythwood_room",
+   "api_url": "https://api.polyhaven.com/info/lythwood_room",
+   "creator": "Greg Zaal",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "preview (source up to 16384x8192)",
+   "hdri_sizes_bytes": {
+    "1k.hdr": 1487973,
+    "1k.exr": 1225226,
+    "2k.hdr": 5817367,
+    "2k.exr": 4644582
+   },
+   "description": "Free 16K HDRI (unclipped): softly lit, low-contrast urban open plan bedroom/living room at overcast midday with warm lamps and gentle natural window light.",
+   "files": [
+    {
+     "path": "lythwood_room/preview.webp",
+     "role": "preview-source",
+     "bytes": 32602,
+     "sha256": "2da9833f2ac43a2e5e600b0d10c0878fcb036255e78e6ed7132220bd845bf6d6"
+    }
+   ],
+   "bytes": 32602,
+   "kit_bytes": 0,
+   "notes": "Soft overcast midday interior with warm walls and windows; quieter/neutral daylight look. Preview only - HDR not downloaded (1k ~1.4 MB, 2k ~5.5 MB). Tags: couch, bed, lamp, window, mantel, carpet, backplates."
+  },
+  {
+   "id": "residential_garden",
+   "name": "Residential Garden",
+   "type": "hdri-preview",
+   "format": "preview thumbnail only (HDR/EXR not downloaded)",
+   "group": "hdri",
+   "role": "HDRI garden backdrop reference (preview only, not downloaded HDR)",
+   "category": "Parks & Gardens/Gardens",
+   "source_url": "https://polyhaven.com/a/residential_garden",
+   "api_url": "https://api.polyhaven.com/info/residential_garden",
+   "creator": "Greg Zaal, Rico Cilliers",
+   "licence": "CC0 1.0 Universal (public domain)",
+   "commercial_use": "yes - no attribution required (credit recorded as courtesy)",
+   "resolution": "preview (source up to 16384x8192)",
+   "hdri_sizes_bytes": {
+    "1k.hdr": 1641210,
+    "1k.exr": 1506278,
+    "2k.hdr": 6535886,
+    "2k.exr": 5814432
+   },
+   "description": "Free 16K, unclipped HDRI: overcast midday urban garden with soft, low contrast natural light, soft shadows, cool tones, grassy courtyard and apartments.",
+   "files": [
+    {
+     "path": "residential_garden/preview.webp",
+     "role": "preview-source",
+     "bytes": 43502,
+     "sha256": "bb32d9b722ee25da5cab47944927a6a98d001df86bf629a959434f1a41019553"
+    }
+   ],
+   "bytes": 43502,
+   "kit_bytes": 0,
+   "notes": "Overcast residential garden with lawn/apartments; mood/exposure reference for the view through the rear-left window. HDR not downloaded; preview only. Tags: building, grass, apartment, backplates."
+  }
+ ]
+}

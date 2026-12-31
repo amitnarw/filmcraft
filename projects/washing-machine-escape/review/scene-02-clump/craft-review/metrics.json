@@ -1,0 +1,157 @@
+{
+  "tool": "craft_review.py",
+  "created_local": "2026-12-31T09:56:36",
+  "video": "D:\\amit\\filmcraft\\projects\\washing-machine-escape\\review\\scene-02-clump\\scene-02.mp4",
+  "video_info": {
+    "width": 540,
+    "height": 960,
+    "fps": 30.0,
+    "frames": 270,
+    "duration_s": 9.0
+  },
+  "analysis_size": [
+    320,
+    568
+  ],
+  "limits": {
+    "hookMinLuma": 0.06,
+    "hookMaxFlat": 0.55,
+    "hookMinMotion": 0.003,
+    "hookMinColour": 6.0,
+    "dipThreshold": 0.08,
+    "dipWindow": 2,
+    "shotMinLuma": 0.06,
+    "shotMaxFlat": 0.55,
+    "shotMinColour": 6.0,
+    "onsetMinFrames": 0.0,
+    "onsetMaxFrames": 1.0,
+    "onsetRiseDb": 6.0,
+    "onsetMatchWindowS": 0.25,
+    "packetMaxImages": 8
+  },
+  "hook": {
+    "frame_checked": [
+      0,
+      2
+    ],
+    "lit": true,
+    "moving": true,
+    "readable": true,
+    "luma": 0.401,
+    "colour": 42.15,
+    "flat": 0.0731,
+    "motion": 0.01946,
+    "flags": []
+  },
+  "seam": {
+    "first_last_mean_luma_diff": 0.16279,
+    "median_frame_motion": 0.01434,
+    "p95_frame_motion": 0.029,
+    "within_normal_motion": false,
+    "note": "starting check: seam should sit inside the normal frame-to-frame motion range"
+  },
+  "dips": {
+    "threshold": 0.08,
+    "window_frames": 2,
+    "total_frames": 270,
+    "dips_count": 0,
+    "flashes_count": 0,
+    "outliers_count": 0,
+    "dips": [],
+    "flashes": [],
+    "note": "single-frame brightness excursions vs local median; advisory"
+  },
+  "shots": [],
+  "shots_source": "D:\\amit\\filmcraft\\projects\\washing-machine-escape\\review\\scene-02-clump\\timeline.json",
+  "audio_onsets": {
+    "run": false,
+    "checked": 0,
+    "matched": [],
+    "unmatched_picture_cues": [],
+    "note": "not run: pass --picture-cues to check audio onsets"
+  },
+  "packet": {
+    "path": "packet.png",
+    "images": [
+      {
+        "frame": 0,
+        "t_s": 0.0,
+        "file": "tiles/f00000.jpg",
+        "luma_mean": 0.40103,
+        "flat": 0.0731,
+        "colour": 42.15,
+        "motion": 0.0
+      },
+      {
+        "frame": 38,
+        "t_s": 1.267,
+        "file": "tiles/f00038.jpg",
+        "luma_mean": 0.39005,
+        "flat": 0.0673,
+        "colour": 41.24,
+        "motion": 0.00595
+      },
+      {
+        "frame": 77,
+        "t_s": 2.567,
+        "file": "tiles/f00077.jpg",
+        "luma_mean": 0.39797,
+        "flat": 0.0697,
+        "colour": 41.42,
+        "motion": 0.01253
+      },
+      {
+        "frame": 115,
+        "t_s": 3.833,
+        "file": "tiles/f00115.jpg",
+        "luma_mean": 0.42391,
+        "flat": 0.0815,
+        "colour": 41.5,
+        "motion": 0.01198
+      },
+      {
+        "frame": 154,
+        "t_s": 5.133,
+        "file": "tiles/f00154.jpg",
+        "luma_mean": 0.48232,
+        "flat": 0.0685,
+        "colour": 37.86,
+        "motion": 0.01594
+      },
+      {
+        "frame": 192,
+        "t_s": 6.4,
+        "file": "tiles/f00192.jpg",
+        "luma_mean": 0.52636,
+        "flat": 0.0818,
+        "colour": 27.13,
+        "motion": 0.01464
+      },
+      {
+        "frame": 231,
+        "t_s": 7.7,
+        "file": "tiles/f00231.jpg",
+        "luma_mean": 0.5502,
+        "flat": 0.0883,
+        "colour": 23.82,
+        "motion": 0.01984
+      },
+      {
+        "frame": 269,
+        "t_s": 8.967,
+        "file": "tiles/f00269.jpg",
+        "luma_mean": 0.45377,
+        "flat": 0.0414,
+        "colour": 40.79,
+        "motion": 0.09926
+      }
+    ],
+    "image_count": 8,
+    "max_images": 8,
+    "cols": 4,
+    "thumb_height": 360,
+    "brief": "Inside the glass door, one heavy wet blanket has clumped against one side of the drum while the rest of the laundry tumbles around it.",
+    "camera_note": "ShotComposer CM-03 frame-in-frame dolly onto the topfrank washer porthole, focus racks from glass to laundry; v5 real CC0 room + CC-BY cutaway washer + Cycles-baked window light + Blender Cloth bake inside the drum.",
+    "rule": "one finished frame per shot or an 8-image packet; no 20-image dumps"
+  }
+}

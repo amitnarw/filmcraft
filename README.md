@@ -6,7 +6,7 @@ This workspace contains only the current new-film standard. Old films, old prese
 
 ## Non-negotiable standard
 
-1. **Hand-coded picture.** No AI image or video generation. Picture is Three.js inside Remotion; AI-generated visual assets are not allowed.
+1. **Three.js/Remotion picture, no generated pixels.** Frames are assembled in Three.js/Remotion. Human-made CC0/CC-BY textures, HDRIs, glTF models and open-source libraries are allowed with an asset ledger; AI image, video, mesh or other visual-asset generation is not allowed, and unverified assets are rejected. Reuse existing assets/tools before building custom (see `AGENTS.md`, use-the-wheel gate).
 2. **One idea, one film.** An ordinary thing, behaving strangely, and the true reason why. Default runtime 45–55 seconds; 60 seconds only when the story earns it.
 3. **One consistent human narrator.** Written consent/licence on file, same channel voice across films, no synthetic or placeholder voice in a new film.
 4. **Licensed or recorded sound.** Music, ambience and foley come from licensed or recorded sources, with a licence ledger and a human listening gate. No AI audio and no synth-only bed by default.

@@ -39,6 +39,17 @@ git pull origin new-film
 python scripts/fetch_assets.py   # do NOT run --verify-only first
 ```
 
+### Adding new shared assets (future films too)
+
+Never put new runtime assets in `projects/<film>/public/`. Put them under the shared root
+`public/assets/<namespace>/...`, append an entry (`path`, `bytes`, `sha256`, `origin.type` =
+`url` / `polyhaven-resize` / `derived` + rebuild `recipe_doc`) to the root `assets-manifest.json`,
+record creator/licence/changes in the film's `visual-asset-ledger.csv`, then run
+`python scripts/fetch_assets.py --verify-only` and commit only the manifest + ledger. Restore
+warns about any file under `public/assets/` missing from the manifest, so nothing can stay
+unshared; every laptop's next restore handles the new files exactly like the existing kit, and
+every film uses them via `staticFile('assets/...')`.
+
 Run restore (no `--verify-only`) first: it adopts hash-matching files from
 `projects/washing-machine-escape/public/assets/` into root `public/assets/` (including the 12
 derived outputs that cannot be downloaded), verifies all 135, removes the empty legacy folder,

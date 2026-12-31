@@ -167,6 +167,20 @@ def prune_legacy_dirs(roots: list[Path]) -> None:
             pass
 
 
+def find_unlisted_files(dest_root: Path, files: list[dict]) -> list[str]:
+    """Files present under dest_root that have no manifest entry (not shareable)."""
+    if not dest_root.is_dir():
+        return []
+    expected = {entry["path"] for entry in files}
+    found: list[str] = []
+    for path in sorted(dest_root.rglob("*")):
+        if path.is_file():
+            rel = path.relative_to(dest_root).as_posix()
+            if rel not in expected:
+                found.append(rel)
+    return found
+
+
 def restore_entry(entry: dict, dest_root: Path, force: bool) -> tuple[str, bytes]:
     """Return (status, downloaded_bytes); status in ok/downloaded/repaired/derived."""
     rel = entry["path"]
@@ -321,6 +335,21 @@ def main(argv: list[str] | None = None) -> int:
             f"({adopted_bytes / 1048576:.1f} MB), downloaded {counts['downloaded']} "
             f"({downloaded_bytes / 1048576:.1f} MB), repaired {counts['repaired']}, "
             f"derived missing {counts['derived-missing']}, errors {counts['error']}"
+        )
+
+    unlisted = find_unlisted_files(dest_root, files)
+    if unlisted:
+        print(
+            f"\nUnlisted files under destination ({len(unlisted)}) - NOT in assets-manifest.json, "
+            "so other laptops will not restore them:"
+        )
+        for rel in unlisted[:20]:
+            print(f"  - {rel}")
+        if len(unlisted) > 20:
+            print(f"  ... and {len(unlisted) - 20} more")
+        print(
+            "Move them under the shared root public/assets/ and append manifest entries "
+            "(path, bytes, sha256, origin) to assets-manifest.json so every film/laptop shares them."
         )
 
     if derived_missing:

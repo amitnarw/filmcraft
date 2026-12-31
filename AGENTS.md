@@ -33,6 +33,13 @@ Review-UI/cache behaviour in `docs/22`.
    `Config.setPublicDir('../../public');` to the gitignored local
    `projects/remotion/remotion.config.ts` (or pass `--public-dir=..\..\public`). Never commit
    heavy assets/zips; commit the small manifest + ledger instead.
+   **New assets are shared too:** download/bake any new runtime asset into root
+   `public/assets/<namespace>/...` (never `projects/<film>/public/...`), append its entry to root
+   `assets-manifest.json` (`path`, `bytes`, `sha256`, `origin` = `url` / `polyhaven-resize` /
+   `derived` + `recipe_doc`), run `python scripts/fetch_assets.py --verify-only`, and commit the
+   manifest + licence ledger row only. Every laptop's next restore picks it up automatically and
+   all films use it via `staticFile('assets/...')`; `--verify-only` warns about unlisted files
+   under `public/assets/` that are not yet in the manifest.
 4. **Use-the-wheel gate:** before building any custom object, asset, lighting
    rig, physics solver or post effect, record the reuse check in
    `projects/<film>/research/approach-<topic>.md`: existing project code/assets

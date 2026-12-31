@@ -13,7 +13,10 @@ python scripts/fetch_assets.py --verify-only
 
 `scripts/render-scene.cjs` passes `--public-dir=<repo>/public` to Remotion, and the
 gitignored local `projects/remotion/remotion.config.ts` sets `Config.setPublicDir('../../public')`
-(add it there on each laptop). Films keep using `staticFile('assets/...')` unchanged. See
+(add it there on each laptop). Films keep using `staticFile('assets/...')` unchanged. **New
+downloads/bakes belong here too**, under `assets/<namespace>/...`, added to the root
+`assets-manifest.json` (run `python scripts/fetch_assets.py --verify-only`; it warns about
+unlisted files) so every film/laptop shares them the same way. See
 `../assets-manifest.json` and `projects/washing-machine-escape/README.md` for what
 downloads automatically vs. which derived outputs print a `bake/` rebuild recipe.
 Never commit `public/assets/`; commit the manifest + ledger instead.

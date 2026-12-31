@@ -57,11 +57,6 @@ python scripts/fetch_assets.py --force       # repair mismatched files
   cache (`projects/washing-machine-escape/bake/cloth/README.md`). The script prints each recipe for
   missing derived files; both film laptops already have them from the transfer kit (or rebuild with
   Blender 4.5.9 via the `bake/` scripts).
-- **One shared kit, not per-film copies:** `public/assets/` is gitignored at repo root; every film's
-  Remotion code keeps using `staticFile('assets/...')` (root public dir is set in
-  `projects/remotion/remotion.config.ts` and passed by `scripts/render-scene.cjs`). Future films add
-  entries to the root `assets-manifest.json` and record licences/credits in their own
-  `visual-asset-ledger.csv`.
 - **Laptop migration (any machine):** on an older checkout with
   `projects/<film>/public/assets/`, run `git pull origin new-film` then
   `python scripts/fetch_assets.py` **without `--verify-only` first**. Restore adopts
@@ -69,6 +64,16 @@ python scripts/fetch_assets.py --force       # repair mismatched files
   and removes empty legacy folders; `--verify-only` only checks and reports legacy files as
   missing. `--dest` disables legacy adoption so fresh-restore tests never move real project files.
   `npm run assets` / `npm run assets:verify` in the Film 001 project call the same script.
+- **Adding new assets (shared too):** put any newly downloaded/baked runtime asset under root
+  `public/assets/<namespace>/...` (never `projects/<film>/public/...`), append its entry (`path`,
+  `bytes`, `sha256`, `origin` = `url` / `polyhaven-resize` / `derived` + `recipe_doc`) to root
+  `assets-manifest.json`, run `python scripts/fetch_assets.py --verify-only`, and commit the
+  manifest + film ledger row only. Restore handles every manifest entry generically, so new files
+  behave exactly like the existing kit on every laptop; `--verify-only` warns about unlisted
+  files under `public/assets/` that still need a manifest entry. All films resolve them with
+  `staticFile('assets/...')` from repo-root `public/` (`scripts/render-scene.cjs` passes
+  `--public-dir=<repo>/public`; local gitignored `projects/remotion/remotion.config.ts` sets
+  `Config.setPublicDir('../../public')`).
 - Verified by full clean restore into a temp dir: 123/123 downloadable files exact SHA-256, 12
   derived reported, 0 errors (~1 min); `--verify-only` on the root kit: 135/135 ok.
 

@@ -65,6 +65,13 @@ so Remotion resolves `staticFile('assets/...')` from the shared root. Full detai
 `AGENTS.md` step 3, `docs/18-new-film-playbook.md`, `public/README.md`, and
 `research/2026-12-31-realistic-picture-pipeline-reuse.md` §1.1.
 
+**New downloads/bakes follow the same shared rule:** put any new runtime asset in root
+`public/assets/<namespace>/...` (never in a project folder), append its entry (`path`, `bytes`,
+`sha256`, `origin` = `url` / `polyhaven-resize` / `derived` + `recipe_doc`) to root
+`assets-manifest.json`, run `python scripts/fetch_assets.py --verify-only` (it warns about
+unlisted files), and commit the manifest + licence ledger row only — then every laptop restores
+it automatically and every film can use it via `staticFile('assets/...')`.
+
 ## Workspace map
 
 | Path | Purpose |

@@ -169,6 +169,7 @@ function main() {
     `--codec=${opts.codec || "h264"}`,
     `--scale=${scale}`,
     `--frames=${frames}`,
+    `--public-dir=${path.join(repo, "public")}`,
     "--overwrite",
   ];
 

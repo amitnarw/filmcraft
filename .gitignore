@@ -8,8 +8,10 @@ projects/remotion/
 assets/samples/
 tools/
 
-# Film runtime picture assets are restored with scripts/fetch_assets.py
-# (idempotent, SHA-256 verified; manifest = projects/<film>/assets-manifest.json)
+# Shared Film runtime picture kit is restored with scripts/fetch_assets.py
+# (idempotent, SHA-256 verified; manifest = repo-root assets-manifest.json)
+/public/assets/
+# Legacy per-project asset kits (adopted into /public/assets on restore)
 projects/*/public/assets/
 # Download staging kits, rejected sim builds, local bake outputs / scratch
 projects/*/assets/

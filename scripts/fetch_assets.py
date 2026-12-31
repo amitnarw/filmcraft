@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Restore a film's runtime picture assets (like ``npm install`` for assets).
+"""Restore the shared Filmcraft runtime picture assets (like ``npm install``).
 
-Runtime assets under ``projects/<film>/public/assets/`` are deliberately NOT
+Runtime assets under the repo-root ``public/assets/`` are deliberately NOT
 committed to git: they are large CC0/CC-BY downloads and local Blender bake
-outputs. Each film commits a small ``assets-manifest.json`` (SHA-256, bytes,
-origin URL or rebuild recipe) instead.
+outputs shared by every film. The repo commits a small ``assets-manifest.json``
+(SHA-256, bytes, origin URL or rebuild recipe) instead.
 
 What this script does:
   * verifies every manifest file already on disk (size + SHA-256);
+  * adopts matching files left in old per-project locations
+    (``projects/<film>/public/assets/``) into the root kit (one-time migration
+    after pulling the shared-assets layout on another laptop);
   * downloads upstream files (Poly Haven CC0 direct URLs) into ``public/assets/``;
   * reproduces the 1024 px q86 cloth textures from Poly Haven 2K maps (Pillow);
   * reports derived Filmcraft outputs that cannot be downloaded and prints the
@@ -20,10 +23,10 @@ scene's files expecting changes - a differing hash is treated as an error
 unless you pass ``--force`` to repair it from the manifest.
 
 Usage (from the repo root):
-    python scripts/fetch_assets.py --film washing-machine-escape
-    python scripts/fetch_assets.py --film washing-machine-escape --verify-only
-    python scripts/fetch_assets.py --film washing-machine-escape --force
-    python scripts/fetch_assets.py --manifest projects/<film>/assets-manifest.json --dest <dir>
+    python scripts/fetch_assets.py
+    python scripts/fetch_assets.py --verify-only
+    python scripts/fetch_assets.py --force
+    python scripts/fetch_assets.py --manifest <path> --dest <dir>
 
 Exit codes: 0 = all manifest files verified (or only derived files missing with
 ``--allow-missing-derived``), 1 = missing/mismatched files or errors, 2 = usage.
@@ -35,6 +38,8 @@ import argparse
 import hashlib
 import io
 import json
+import os
+import shutil
 import sys
 import time
 import urllib.error
@@ -42,6 +47,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_MANIFEST = ROOT / "assets-manifest.json"
 UA = {"User-Agent": "filmcraft-asset-fetch/1.0 (+local studio script)"}
 CHUNK = 1 << 20
 
@@ -91,6 +97,15 @@ def write_atomic(path: Path, data: bytes) -> None:
     part.replace(path)
 
 
+def move_file(src: Path, target: Path) -> None:
+    """Move a file, atomically on the same volume, falling back to copy+delete."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        src.replace(target)
+    except OSError:
+        shutil.move(str(src), str(target))
+
+
 def make_resized_jpg(source_bytes: bytes) -> bytes:
     try:
         from PIL import Image  # type: ignore
@@ -104,6 +119,52 @@ def make_resized_jpg(source_bytes: bytes) -> bytes:
     buf = io.BytesIO()
     im.save(buf, format="JPEG", quality=86, progressive=True)
     return buf.getvalue()
+
+
+def legacy_asset_roots(dest_root: Path) -> list[Path]:
+    """Old per-project asset locations still present on film laptops."""
+    roots: list[Path] = []
+    projects = ROOT / "projects"
+    if not projects.is_dir():
+        return roots
+    for child in sorted(projects.iterdir()):
+        legacy = child / "public" / "assets"
+        if not legacy.is_dir():
+            continue
+        try:
+            if legacy.resolve() == dest_root.resolve():
+                continue
+        except OSError:
+            pass
+        roots.append(legacy)
+    return roots
+
+
+def build_legacy_index(roots: list[Path], files: list[dict]) -> dict[str, Path]:
+    index: dict[str, Path] = {}
+    for root in roots:
+        for entry in files:
+            rel = entry["path"]
+            if rel in index:
+                continue
+            candidate = root / rel
+            if candidate.is_file():
+                index[rel] = candidate
+    return index
+
+
+def prune_legacy_dirs(roots: list[Path]) -> None:
+    """Remove empty directories left behind after adopting legacy assets."""
+    for root in roots:
+        for dirpath, _dirnames, _filenames in os.walk(root, topdown=False):
+            try:
+                Path(dirpath).rmdir()
+            except OSError:
+                pass
+        try:
+            root.parent.rmdir()  # empty projects/<film>/public after README removal
+        except OSError:
+            pass
 
 
 def restore_entry(entry: dict, dest_root: Path, force: bool) -> tuple[str, bytes]:
@@ -142,11 +203,10 @@ def restore_entry(entry: dict, dest_root: Path, force: bool) -> tuple[str, bytes
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Restore a film's runtime assets from its committed manifest.")
-    ap.add_argument("--film", help="Project folder under projects/ (e.g. washing-machine-escape)")
-    ap.add_argument("--manifest", type=Path, help="Explicit assets-manifest.json path (alternative to --film)")
-    ap.add_argument("--dest", type=Path, help="Override destination assets dir (default: <project>/public/assets)")
-    ap.add_argument("--verify-only", action="store_true", help="Check files only; download/rebuild nothing")
+    ap = argparse.ArgumentParser(description="Restore the shared Filmcraft runtime picture assets from assets-manifest.json.")
+    ap.add_argument("--manifest", type=Path, help=f"Explicit manifest path (default: {DEFAULT_MANIFEST.name} at repo root)")
+    ap.add_argument("--dest", type=Path, help="Override destination assets dir (default: <manifest dir>/<public_dir>)")
+    ap.add_argument("--verify-only", action="store_true", help="Check files only; download/rebuild/adopt nothing")
     ap.add_argument("--force", action="store_true", help="Re-download/rebuild even when a file already verifies")
     ap.add_argument(
         "--allow-missing-derived",
@@ -155,15 +215,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = ap.parse_args(argv)
 
-    if args.manifest:
-        manifest_path = args.manifest.resolve()
-        project_dir = manifest_path.parent
-    elif args.film:
-        project_dir = ROOT / "projects" / args.film
-        manifest_path = project_dir / "assets-manifest.json"
-    else:
-        ap.error("pass --film <project> or --manifest <path>")
-
+    manifest_path = (args.manifest if args.manifest else DEFAULT_MANIFEST).resolve()
     if not manifest_path.is_file():
         print(f"error: manifest not found: {manifest_path}", file=sys.stderr)
         return 1
@@ -172,16 +224,35 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: unexpected manifest schema: {manifest.get('schema')!r}", file=sys.stderr)
         return 1
 
-    dest_root = (args.dest.resolve() if args.dest else project_dir / manifest.get("public_dir", "public/assets"))
+    dest_root = (args.dest.resolve() if args.dest else manifest_path.parent / manifest.get("public_dir", "public/assets"))
     files = manifest.get("files", [])
+
+    # Only adopt legacy per-project files into the default repo-root kit, never
+    # into a custom --dest (e.g. a temporary fresh-restore test).
+    legacy_roots = legacy_asset_roots(dest_root) if args.dest is None else []
+    legacy_index = build_legacy_index(legacy_roots, files)
+
     print(f"assets manifest: {manifest_path}")
     print(f"destination:     {dest_root}")
     print(f"mode:            {'verify only' if args.verify_only else 'restore/verify'}"
           + (" (force)" if args.force else ""))
     print(f"manifest files:  {len(files)}")
+    if legacy_roots:
+        print(f"legacy kit(s):   {', '.join(str(r.relative_to(ROOT)) if r.is_relative_to(ROOT) else str(r) for r in legacy_roots)}")
 
-    counts = {"ok": 0, "downloaded": 0, "repaired": 0, "derived-missing": 0, "missing": 0, "mismatch": 0, "error": 0}
+    counts = {
+        "ok": 0,
+        "adopted": 0,
+        "downloaded": 0,
+        "repaired": 0,
+        "derived-missing": 0,
+        "missing": 0,
+        "mismatch": 0,
+        "error": 0,
+    }
     downloaded_bytes = 0
+    adopted_bytes = 0
+    legacy_hints = 0
     derived_missing: list[dict] = []
     errors: list[str] = []
 
@@ -195,14 +266,29 @@ def main(argv: list[str] | None = None) -> int:
                     counts["ok"] += 1
                 elif origin["type"] == "derived":
                     counts["missing" if not target.exists() else "mismatch"] += 1
+                    if not target.exists() and rel in legacy_index:
+                        legacy_hints += 1
                     derived_missing.append(entry)
                 elif target.exists():
                     counts["mismatch"] += 1
                     print(f"  [mismatch] {rel}")
                 else:
                     counts["missing"] += 1
+                    if rel in legacy_index:
+                        legacy_hints += 1
                     print(f"  [missing]  {rel}")
                 continue
+
+            # One-time migration: move a valid legacy per-project copy into root.
+            if not args.force and not target.exists():
+                src = legacy_index.get(rel)
+                if src is not None and is_valid(src, entry):
+                    move_file(src, target)
+                    counts["adopted"] += 1
+                    adopted_bytes += int(entry["bytes"])
+                    shown = src.relative_to(ROOT) if src.is_relative_to(ROOT) else src
+                    print(f"  [adopt]    {rel} (from {shown})")
+                    continue
 
             status, data = restore_entry(entry, dest_root, args.force)
             if status == "derived-missing":
@@ -221,12 +307,18 @@ def main(argv: list[str] | None = None) -> int:
             errors.append(msg)
             print(f"  [error]    {msg}")
 
+    if counts["adopted"] and legacy_roots:
+        prune_legacy_dirs(legacy_roots)
+
     print()
     if args.verify_only:
         print(f"verified: {counts['ok']}/{len(files)} files ok, missing={counts['missing']}, mismatch={counts['mismatch']}")
+        if legacy_hints:
+            print(f"  ({legacy_hints} missing file(s) exist under legacy projects/*/public/assets; run without --verify-only to adopt them)")
     else:
         print(
-            f"verified {counts['ok']} ok, downloaded {counts['downloaded']} "
+            f"verified {counts['ok']} ok, adopted {counts['adopted']} "
+            f"({adopted_bytes / 1048576:.1f} MB), downloaded {counts['downloaded']} "
             f"({downloaded_bytes / 1048576:.1f} MB), repaired {counts['repaired']}, "
             f"derived missing {counts['derived-missing']}, errors {counts['error']}"
         )
@@ -244,7 +336,7 @@ def main(argv: list[str] | None = None) -> int:
             for p in paths:
                 print(f"    missing: {p}")
         print(
-            "\nOn the film laptops these derived files are already present (transfer kit). "
+            "\nOn the film laptops these derived files are already present (transfer kit / legacy project kit). "
             "For a fresh clone, rebuild with the scripts/docs above or restore from the kit."
         )
 

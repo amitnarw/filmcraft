@@ -35,31 +35,40 @@ hair/lashes/eyebrows/eyes/high-poly), `castShadow/receiveShadow=true`, `frustumC
 
 ### 1.1 Restoring runtime assets (fresh clone / laptop switch)
 
-Runtime assets under `public/assets/` (222 MB for Film 001) are **gitignored** — never commit them,
-transfer zips, staging kits, bake caches or proof scratch. Commit instead the 61 KB
-`projects/washing-machine-escape/assets-manifest.json` (schema `filmcraft.runtime-assets.v1`:
+Runtime assets under the repo-root `public/assets/` (222 MB) are **gitignored** — shared by every
+Filmcraft film; never commit them, transfer zips, staging kits, bake caches or proof scratch.
+Commit instead the 61 KB root `assets-manifest.json` (schema `filmcraft.runtime-assets.v1`:
 `path`, `bytes`, `sha256`, `origin.type` = `url` / `polyhaven-resize` / `derived` + rebuild note).
 
 ```powershell
-python scripts/fetch_assets.py --film washing-machine-escape               # restore + verify (idempotent)
-python scripts/fetch_assets.py --film washing-machine-escape --verify-only # check only, no downloads
-python scripts/fetch_assets.py --film washing-machine-escape --force       # repair mismatched files
+python scripts/fetch_assets.py               # restore + verify (idempotent)
+python scripts/fetch_assets.py --verify-only # check only, no downloads
+python scripts/fetch_assets.py --force       # repair mismatched files
 ```
 
-- **135 files, 222.0 MB** in the Film 001 manifest: **108 direct Poly Haven CC0 URLs** + **15
+- **135 files, 222.0 MB** in the shared manifest: **108 direct Poly Haven CC0 URLs** + **15
   `polyhaven-resize` cloth maps** (Pillow: source 2K JPG -> RGB, resize 1024x1024 LANCZOS, save JPEG
   quality 86 progressive = byte-identical to the locked textures) = **138 MB auto-downloaded** and
   SHA-256 verified; **12 derived Filmcraft outputs (84 MB)** cannot be downloaded: LOD tree
-  (`src/film/v5/README-set.md`), washer GLBs (`bake/washer/make_cutaway.py` + CC-BY topfrank manual
-  source), MakeHuman figure (`asset-shortlist-character.md`), Cycles v2 light bake
-  (`bake/lighting/README.md`), Blender Cloth cache (`bake/cloth/README.md`). The script prints each
-  recipe for missing derived files; both film laptops already have them from the transfer kit (or
-  rebuild with Blender 4.5.9 via the `bake/` scripts).
-- New film rule: add `projects/<film>/assets-manifest.json` + `public/assets/` to `.gitignore` at
-  scaffold time; commit manifest + `visual-asset-ledger.csv` only. `npm run assets` /
+  (`projects/washing-machine-escape/src/film/v5/README-set.md`), washer GLBs
+  (`projects/washing-machine-escape/bake/washer/make_cutaway.py` + CC-BY topfrank manual source),
+  MakeHuman figure (`projects/washing-machine-escape/review/v5-plan/asset-shortlist-character.md`),
+  Cycles v2 light bake (`projects/washing-machine-escape/bake/lighting/README.md`), Blender Cloth
+  cache (`projects/washing-machine-escape/bake/cloth/README.md`). The script prints each recipe for
+  missing derived files; both film laptops already have them from the transfer kit (or rebuild with
+  Blender 4.5.9 via the `bake/` scripts).
+- **One shared kit, not per-film copies:** `public/assets/` is gitignored at repo root; every film's
+  Remotion code keeps using `staticFile('assets/...')` (root public dir is set in
+  `projects/remotion/remotion.config.ts` and passed by `scripts/render-scene.cjs`). Future films add
+  entries to the root `assets-manifest.json` and record licences/credits in their own
+  `visual-asset-ledger.csv`.
+- **Laptop migration:** on an older checkout with `projects/<film>/public/assets/`, running
+  `python scripts/fetch_assets.py` (no `--dest`) adopts hash-matching legacy files into root, then
+  downloads/repairs the rest and removes empty legacy folders. `npm run assets` /
   `npm run assets:verify` in the Film 001 project call the same script.
 - Verified by full clean restore into a temp dir: 123/123 downloadable files exact SHA-256, 12
-  derived reported, 0 errors (~1 min); `--verify-only` on the working tree: 135/135 ok.
+  derived reported, 0 errors (~1 min); `--verify-only` on the root kit: 135/135 ok.
+  `--dest` disables legacy adoption so fresh-restore tests never move real project files.
 
 ## 2. Light (path-traced bake → Three.js sampling)
 
@@ -80,7 +89,7 @@ python scripts/fetch_assets.py --film washing-machine-escape --force       # rep
 **Gotchas:**
 - Cycles AgX targets ≠ Three ACES output (targets are lighting references, not pixel-matched finals).
 - Lightmaps baked with the open-door washer / garden tree LOD differ slightly from the closed-door final set.
-- Remotion CLI run from `projects/remotion` needs `--public-dir=../washing-machine-escape/public`.
+- Remotion CLI run from `projects/remotion` uses `--public-dir=..\..\public` (shared repo-root `public/`; `scripts/render-scene.cjs` passes `<repo>/public`; add `Config.setPublicDir('../../public')` to the gitignored local `projects/remotion/remotion.config.ts` to omit the flag, as on this laptop).
 - Long renders exceed the default 30 s frame timeout: `--timeout=300000`; if a Chrome tab throws `Cannot read properties of null (reading 'alpha')` at `--concurrency=2`, rerun `--concurrency=1`. `VALIDATE_STATUS false` shader lines are benign.
 
 ## 3. Cloth (Blender Cloth bake → Three.js playback)
@@ -91,7 +100,7 @@ python scripts/fetch_assets.py --film washing-machine-escape --force       # rep
 `θ(t) = 1.36 + 2π(6·(t/8) − 0.4·sin(2πt/8))` rad ≈ 6 rev/8 s, 0.435→1.064 rev/s, 2 s pre-roll
 (1.5 s settle + 0.5 s Hermite spin-up) + 8 s cache = 15.5 min bake. Self-collision 8 mm, 8 steps,
 collision quality 2, Drag 3.0, gravity −6 m/s², air damping 2.0 (wet-drag/buoyancy proxies).
-Cache `FCBLT001` → `public/assets/cloth/laundry_cache.bin` (~29 MB), played by `ClothBlenderV5.tsx`
+Cache `FCBLT001` → `public/assets/sim/laundry_cache.bin` (~29 MB), played by `ClothBlenderV5.tsx`
 mapped 1× over each scene window (t 0.05 → 7/8 s, no wrap; loop not closed: mean pose diff 0.224 m
 t=0→8, acceptable because each scene shows it once).
 
@@ -125,21 +134,21 @@ Cheap, deterministic, and the last shot matches the Scene 1 loop look.
 
 ## 5. Verify & commands (copy-paste)
 
-Workdir `projects/remotion` (render) and repo root (python). Restore gitignored assets first (root):
+Workdir `projects/remotion` (render) and repo root (python). Restore gitignored shared assets first (root):
 ```powershell
-python scripts\fetch_assets.py --film washing-machine-escape --verify-only   # or without flag to download
+python scripts\fetch_assets.py --verify-only   # or without --verify-only to restore/adopt
 ```
 ```powershell
 # still (0.5 scale draft)
 node node_modules\@remotion\cli\remotion-cli.js still ..\washing-machine-escape\src\index.tsx <comp> <out.png> ^
   --frame=<localFrame> --scale=0.5 --timeout=300000 ^
   --props=..\washing-machine-escape\review\render-cache\props-draft.json ^
-  --public-dir=..\washing-machine-escape\public --overwrite
+  --public-dir=..\..\public --overwrite
 # clip (540x960 silent draft)
 node node_modules\@remotion\cli\remotion-cli.js render ..\washing-machine-escape\src\index.tsx <comp> <out.mp4> ^
   --codec=h264 --scale=0.5 --frames=0-269 --concurrency=1 --timeout=300000 ^
   --props=..\washing-machine-escape\review\render-cache\props-draft.json ^
-  --public-dir=..\washing-machine-escape\public --overwrite
+  --public-dir=..\..\public --overwrite
 # craft review + stills from clip
 python scripts\craft_review.py --video <mp4> --out <dir> --brief "<line>" --camera-note "<note>" --shots <timeline.json>
 ffmpeg -y -v error -i <mp4> -vf "select=eq(n\,<local>)" -frames:v 1 <png>

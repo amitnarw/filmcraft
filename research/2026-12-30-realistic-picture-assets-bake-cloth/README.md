@@ -28,7 +28,7 @@
   - Cycles AgX targets vs Three ACES output differ in colour/brightness (target hero mean 0.259/0.228/0.209 vs proof 0.327/0.298/0.285; target closeup with open dark drum vs Three closed white door 0.486/0.512/0.544) — targets are lighting references, not pixel-matched finals.
   - Background environment source bakes: HDR equirect + SH probes + planar lightmaps only work cleanly on static shell; props rely on env/sun/probe fill, and lightmaps baked with open-door washer/tree LOD differ slightly from closed-door final set.
   - **Remotion video multi-frame bug:** with custom `delayRender` + manual R3F `advance`, individual stills rendered correctly but a 330-frame video was bright for frame 0 and ~10× darker for later frames — R3F/GL prop reconciliation reset `gl.toneMappingExposure` to the canvas default between frames. Fix: `ExposureLock` calls `useFrame(() => { gl.toneMappingExposure = value })` inside `<PostPipeline>` children (`src/film/FilmV5.tsx`). Craft review then went from flashes 2/dips 1 to 0/0. Check video after wiring async HDR assets, never just stills.
-  - Remotion CLI run from `projects/remotion` needs `--public-dir=../washing-machine-escape/public`; default public dir is `projects/remotion/public`.
+  - Remotion CLI run from `projects/remotion` uses `--public-dir=..\..\public` (shared repo-root kit; also set in local `remotion.config.ts` / `scripts/render-scene.cjs`); the default public dir is `projects/remotion/public`.
   - Long video renders can exceed Remotion's default 30 s frame timeout while assets load; use `--timeout=120000 --concurrency=2` for v5 draft clips.
 
 ## 3. Cloth + water — failed custom solver, Blender Cloth works visually

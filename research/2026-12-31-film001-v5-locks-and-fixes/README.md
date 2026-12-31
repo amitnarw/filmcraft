@@ -64,12 +64,12 @@ basin/faucet asset was ever found.
 - Owner music choice + audition scores/sign-off (`OWNER-CHOICE.md`); sound licence ledger rows.
 - Audio-master gate `scripts/finish.py --audio`.
 - Final full-res render: draft clips are 540×960 (`--scale=0.5`); composition is 1080×1920@30 fps,
-  render at scale 1 from `projects/remotion` with `--public-dir=../washing-machine-escape/public`.
+  render at scale 1 from `projects/remotion` with `--public-dir=..\..\public` (shared repo-root kit).
 
 ## Artefacts
 
-- **Reusable recipe for future films:** `../2026-12-31-realistic-picture-pipeline-reuse.md` (models/assets, light bake → Three.js, Blender Cloth, owner walk + loop seam, commands, §1.1 asset restore via `scripts/fetch_assets.py` + `assets-manifest.json`). Linked from `AGENTS.md` "Start here", `docs/06`, `docs/18` and `skills/ordinary-mystery-short`.
-- **Runtime assets are gitignored** (`projects/washing-machine-escape/public/assets/`, 222 MB): `python scripts/fetch_assets.py --film washing-machine-escape` restores/verifies 135 files from the committed `assets-manifest.json` (108 Poly Haven URLs + 15 cloth resizes auto-download; 12 derived bake outputs print `bake/` recipes). Local staging kit, sim, bake outputs and proof scratch deleted; small provenance manifests kept in `projects/washing-machine-escape/research/asset-manifests/`.
+- **Reusable recipe for future films:** `../2026-12-31-realistic-picture-pipeline-reuse.md` (models/assets, light bake → Three.js, Blender Cloth, owner walk + loop seam, commands, §1.1 asset restore via `scripts/fetch_assets.py` + root `assets-manifest.json`). Linked from `AGENTS.md` "Start here", `docs/06`, `docs/18` and `skills/ordinary-mystery-short`.
+- **Runtime assets are shared at repo root** (`public/assets/`, gitignored, 222 MB): `python scripts/fetch_assets.py` restores/verifies 135 files from the committed root `assets-manifest.json` (108 Poly Haven URLs + 15 cloth resizes auto-download; 12 derived bake outputs print their `bake/` recipes; legacy `projects/*/public/assets/` copies are adopted automatically). Local staging kit, sim, bake outputs and proof scratch deleted; small provenance manifests kept in `projects/washing-machine-escape/research/asset-manifests/`.
 - **Project how-to docs copied here:** `docs/bake-lighting-README.md`, `docs/bake-cloth-README.md`, `docs/README-set.md`, `docs/README-cloth-README.md`
 - Verdicts: `projects/washing-machine-escape/review/review-log.csv`, `review/status.md`
 - Per-scene: `review/scene-0X-*/{NOTES.md, timeline.json, craft-review/, stills/, scene-0X.mp4}`

@@ -21,12 +21,13 @@
 
 ## Runtime assets (2026-12-31)
 
-Runtime copies under `public/assets/` are **not committed** (gitignored). The commit carries
-`assets-manifest.json` (135 files, 222 MB: SHA-256, bytes, upstream URL or derived rebuild recipe)
-and `scripts/fetch_assets.py` restores/verifies it like `npm install`: 108 Poly Haven direct URLs +
-15 cloth maps resized from Poly Haven 2K with Pillow (byte-identical) download automatically (138 MB);
-12 derived outputs (LOD tree, washer GLBs, MakeHuman figure, Cycles v2 light bake, Blender Cloth
-cache) print their local `bake/` recipe and are already on the film laptops from the transfer kit.
-Run `python scripts/fetch_assets.py --film washing-machine-escape` (`--verify-only` to check).
+Runtime copies under the shared repo-root `public/assets/` are **not committed** (gitignored).
+The repo root commits `assets-manifest.json` (135 files, 222 MB: SHA-256, bytes, upstream URL or
+derived rebuild recipe) and `scripts/fetch_assets.py` restores/verifies it like `npm install`:
+108 Poly Haven direct URLs + 15 cloth maps resized from Poly Haven 2K with Pillow (byte-identical)
+download automatically (138 MB); 12 derived outputs (LOD tree, washer GLBs, MakeHuman figure,
+Cycles v2 light bake, Blender Cloth cache) print their repo-relative `bake/` recipe and are
+already on the film laptops from the transfer kit.
+Run `python scripts/fetch_assets.py` from the repo root (`--verify-only` to check).
 Source staging kit (`assets/staging/`, 2.7 GB) was local-only and deleted; its small provenance
 manifests are kept in `research/asset-manifests/`.

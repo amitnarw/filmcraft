@@ -1,10 +1,10 @@
 {
   "schema": "filmcraft.runtime-assets.v1",
-  "film": "washing-machine-escape",
+  "scope": "shared",
   "generated": "2026-12-31",
   "public_dir": "public/assets",
-  "note": "Runtime picture assets are NOT committed to git. Restore them with scripts/fetch_assets.py (idempotent, SHA-256 verified): Poly Haven CC0 files download directly; cloth JPGs are exact 1024px q86 downscales; derived Filmcraft bakes/outputs need the recipe_doc local rebuild (they are already present on both laptops from the transfer zip). Rejected Rust cloth-water caches (public/assets/sim/cloth_water*.bin) are deliberately excluded.",
-  "restore_command": "python scripts/fetch_assets.py --film washing-machine-escape",
+  "note": "Shared Filmcraft runtime picture kit - NOT committed to git. Restore with scripts/fetch_assets.py (idempotent, SHA-256 verified) into the repo-root public/assets/. Poly Haven CC0 files download directly; cloth JPGs are exact 1024px q86 downscales; derived Filmcraft outputs need their recipe_doc rebuild (already present on the film laptops from the transfer kit). Legacy projects/<film>/public/assets copies are adopted into root automatically on restore. Rejected Rust cloth-water caches (sim/cloth_water*.bin) are deliberately excluded.",
+  "restore_command": "python scripts/fetch_assets.py",
   "files": [
     {
       "path": "character/owner_male_b.glb",
@@ -12,7 +12,7 @@
       "sha256": "f7a6c94c1990edd0258f2c814c45aeea9e70b90ce36376db3cb725f19d9285e4",
       "origin": {
         "type": "derived",
-        "recipe_doc": "review/v5-plan/asset-shortlist-character.md",
+        "recipe_doc": "projects/washing-machine-escape/review/v5-plan/asset-shortlist-character.md",
         "note": "MakeHuman CC0 system assets + MPFB2 generated plain male owner_male_b (53-bone game_engine rig, embedded textures); generation notes in research/2026-12-31-realistic-picture-pipeline-reuse.md."
       }
     },
@@ -235,7 +235,7 @@
       "sha256": "a9ea8b2e9bc0d10a40ba2ac391c34e7598c208d18243f8b5f3449cb465445179",
       "origin": {
         "type": "derived",
-        "recipe_doc": "bake/lighting/README.md",
+        "recipe_doc": "projects/washing-machine-escape/bake/lighting/README.md",
         "note": "Cycles v2 real-asset path-traced bake output (env equirect / SH L2 probes / shell lightmaps); rebuild with bake/lighting/scripts/bake_v2.py + assemble_v2.py (Blender 4.5.9, room kit sources needed)."
       }
     },
@@ -245,7 +245,7 @@
       "sha256": "657fe0940c25dc480498989463b1b40bfddf7228aa8216e92afd3bee9f12bc15",
       "origin": {
         "type": "derived",
-        "recipe_doc": "bake/lighting/README.md",
+        "recipe_doc": "projects/washing-machine-escape/bake/lighting/README.md",
         "note": "Cycles v2 real-asset path-traced bake output (env equirect / SH L2 probes / shell lightmaps); rebuild with bake/lighting/scripts/bake_v2.py + assemble_v2.py (Blender 4.5.9, room kit sources needed)."
       }
     },
@@ -255,7 +255,7 @@
       "sha256": "3f3736c24ac5601946520dea1ee88c4d0d5aa2977ce5611ab4d010c9cb83407a",
       "origin": {
         "type": "derived",
-        "recipe_doc": "bake/lighting/README.md",
+        "recipe_doc": "projects/washing-machine-escape/bake/lighting/README.md",
         "note": "Cycles v2 real-asset path-traced bake output (env equirect / SH L2 probes / shell lightmaps); rebuild with bake/lighting/scripts/bake_v2.py + assemble_v2.py (Blender 4.5.9, room kit sources needed)."
       }
     },
@@ -265,7 +265,7 @@
       "sha256": "5da131832b993bd2b25f0dfa4504d6e2c73016719be5eade3df89dad4693944c",
       "origin": {
         "type": "derived",
-        "recipe_doc": "bake/lighting/README.md",
+        "recipe_doc": "projects/washing-machine-escape/bake/lighting/README.md",
         "note": "Cycles v2 real-asset path-traced bake output (env equirect / SH L2 probes / shell lightmaps); rebuild with bake/lighting/scripts/bake_v2.py + assemble_v2.py (Blender 4.5.9, room kit sources needed)."
       }
     },
@@ -275,7 +275,7 @@
       "sha256": "ee378a524a59d883776a4405e30eb93d94e6b5f79800d9973d7051608c9861e6",
       "origin": {
         "type": "derived",
-        "recipe_doc": "bake/lighting/README.md",
+        "recipe_doc": "projects/washing-machine-escape/bake/lighting/README.md",
         "note": "Cycles v2 real-asset path-traced bake output (env equirect / SH L2 probes / shell lightmaps); rebuild with bake/lighting/scripts/bake_v2.py + assemble_v2.py (Blender 4.5.9, room kit sources needed)."
       }
     },
@@ -285,7 +285,7 @@
       "sha256": "6d25787d92a51513ccfa85ef4f9802d981febbec7f6cdf0db9b129d3b2a5929e",
       "origin": {
         "type": "derived",
-        "recipe_doc": "bake/lighting/README.md",
+        "recipe_doc": "projects/washing-machine-escape/bake/lighting/README.md",
         "note": "Cycles v2 real-asset path-traced bake output (env equirect / SH L2 probes / shell lightmaps); rebuild with bake/lighting/scripts/bake_v2.py + assemble_v2.py (Blender 4.5.9, room kit sources needed)."
       }
     },
@@ -295,7 +295,7 @@
       "sha256": "03aafd93a181d5d9832dce72f05d937d3a127104af1394c2212cd8b1ed90e18a",
       "origin": {
         "type": "derived",
-        "recipe_doc": "bake/lighting/README.md",
+        "recipe_doc": "projects/washing-machine-escape/bake/lighting/README.md",
         "note": "Cycles v2 real-asset path-traced bake output (env equirect / SH L2 probes / shell lightmaps); rebuild with bake/lighting/scripts/bake_v2.py + assemble_v2.py (Blender 4.5.9, room kit sources needed)."
       }
     },
@@ -558,7 +558,7 @@
       "sha256": "d279858e94d2acb89dca284cf02305bcde755c7b33baf201e128b255259be43d",
       "origin": {
         "type": "derived",
-        "recipe_doc": "src/film/v5/README-set.md",
+        "recipe_doc": "projects/washing-machine-escape/src/film/v5/README-set.md",
         "note": "Derived LOD of Poly Haven island_tree_02 (CC0): Blender join + Decimate collapse 0.18, 2K textures re-encoded JPEG q86. Source: https://api.polyhaven.com/files/island_tree_02 (gltf 2k)."
       }
     },
@@ -1470,7 +1470,7 @@
       "sha256": "a604b3ef27a442e12471c72d833449e38fa67aba4df6bb2fc765bdd6dd6e6958",
       "origin": {
         "type": "derived",
-        "recipe_doc": "bake/cloth/README.md",
+        "recipe_doc": "projects/washing-machine-escape/bake/cloth/README.md",
         "note": "Blender 4.5.9 Cloth bake FCBLT001 (4 garments, 8 s loop + pre-roll); rebuild with bake/cloth/build_bake.py then export_cache.py."
       }
     },
@@ -1480,7 +1480,7 @@
       "sha256": "8e8aea074699ab56da18973e41c1f331208a5cf15fe65577e0d2d710129b2550",
       "origin": {
         "type": "derived",
-        "recipe_doc": "bake/washer/make_cutaway.py",
+        "recipe_doc": "projects/washing-machine-escape/bake/washer/make_cutaway.py",
         "note": "Derived cutaway of topfrank-hero-separated.glb with opaque porthole glass removed (Blender 4.5.9, bake/washer/make_cutaway.py). CC-BY-4.0 credit required."
       }
     },
@@ -1490,7 +1490,7 @@
       "sha256": "3a470a3b03fb9f1d9999c2faf978d6c7cf9231003192960ee00a7be377d4d002",
       "origin": {
         "type": "derived",
-        "recipe_doc": "src/film/v5/README-set.md + bake/washer",
+        "recipe_doc": "projects/washing-machine-escape/src/film/v5/README-set.md + projects/washing-machine-escape/bake/washer",
         "note": "topfrank2013 'Washing Machine' by Francesco Coldesina (Sketchfab, CC-BY-4.0, login-gated manual download; credit WASHER_ATTRIBUTION). Welded/normalized separated hero GLB; build notes in README-set.md section 2."
       }
     }

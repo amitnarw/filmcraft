@@ -112,7 +112,7 @@ and shallow-water h/u/v(/n) are read straight from the binary.
   `proof-v2-f90-door.png`, `proof-v2-f45-top.png`, `proof-v1-f90-door.png`.
   Render again: `node node_modules/@remotion/cli/remotion-cli.js still
   ../washing-machine-escape/src/film/v5/preview-entry.tsx ClothWaterProof <out.png>
-  --frame=90 --props='{"cameraPreset":"door"}' --public-dir=../washing-machine-escape/public
+  --frame=90 --props='{"cameraPreset":"door"}' --public-dir=../../public
   --gl=angle --overwrite` from `projects/remotion`.
 
 ## Honest limits / notes for manager
@@ -136,5 +136,5 @@ and shallow-water h/u/v(/n) are read straight from the binary.
 - Wetness is ~0.93–0.98 for most of the loop, so per-vertex wet darkening is nearly
   uniform after ~3 s; dry-ish start frames show the contrast.
 - Proof composition is NOT wired into `src/index.tsx` or `Film.tsx`; public dir must
-  be pointed at `projects/washing-machine-escape/public` in Review-UI/Remotion
+  be pointed at the repo-root `public/` in Review-UI/Remotion
   (staticFile paths are `assets/sim/...` and `assets/cloth/...`).

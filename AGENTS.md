@@ -21,13 +21,13 @@ Review-UI/cache behaviour in `docs/22`.
    review notes and current verdicts. The current active film is
    `projects/washing-machine-escape/`. (There is no runnable example under
    `examples/`; it was removed.)
-3. **Restore runtime assets (like `npm install`):** `public/assets/` is never
-   committed to git. After a clone or laptop switch run
-   `python scripts/fetch_assets.py --film <project>` (idempotent: verifies
-   SHA-256 from `projects/<film>/assets-manifest.json`, downloads upstream CC0
-   files and rebuilds resized textures; derived bake outputs print their
-   `bake/` rebuild recipe or come from the film transfer kit). `--verify-only`
-   checks without downloading. Never commit heavy assets/zips; commit the small
+3. **Restore shared runtime assets (like `npm install`):** repo-root `public/assets/` is never
+   committed to git and is shared by every film. After a clone or laptop switch run
+   `python scripts/fetch_assets.py` (idempotent: verifies SHA-256 from the committed
+   `assets-manifest.json`, downloads upstream CC0 files and rebuilds resized textures; derived
+   bake outputs print their repo-relative `bake/` rebuild recipe or come from the film transfer
+   kit; legacy `projects/<film>/public/assets/` copies are adopted automatically).
+   `--verify-only` checks without downloading. Never commit heavy assets/zips; commit the small
    manifest + ledger instead.
 4. **Use-the-wheel gate:** before building any custom object, asset, lighting
    rig, physics solver or post effect, record the reuse check in

@@ -9,7 +9,7 @@ Default workflow for every new-standard Contact Sheet film. Canonical rules: `do
 - [ ] Project scaffolded with `python scripts/new_film.py` (this file, `film-brief.json`, ledgers, review/music/QA folders, `review/scene-config.json`).
 - [ ] Fill `film-brief.json` and `film-brief.md`; status `production-ready` (not `draft`) only at preflight.
 - [ ] Claim ledger with 2–3 primary/official sources per factual claim (`research-fact-ledger`).
-- [ ] Runtime assets: `public/assets/` stays gitignored; add `assets-manifest.json` + `scripts/fetch_assets.py --film <project>` entries as assets are adopted (never commit staging kits, bake caches, transfer zips).
+- [ ] Runtime assets: shared root `public/assets/` stays gitignored; add entries to the root `assets-manifest.json` (restored with `python scripts/fetch_assets.py`) as assets are adopted, and record provenance/licences in the film ledger (never commit staging kits, bake caches, transfer zips).
 - [ ] Script written, linted (`scripts/linter.py`), read aloud; first/last loop lines written together.
 
 ## 1. Global kit, voice and music selection pack

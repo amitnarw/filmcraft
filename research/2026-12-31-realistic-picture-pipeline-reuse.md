@@ -62,13 +62,15 @@ python scripts/fetch_assets.py --force       # repair mismatched files
   `projects/remotion/remotion.config.ts` and passed by `scripts/render-scene.cjs`). Future films add
   entries to the root `assets-manifest.json` and record licences/credits in their own
   `visual-asset-ledger.csv`.
-- **Laptop migration:** on an older checkout with `projects/<film>/public/assets/`, running
-  `python scripts/fetch_assets.py` (no `--dest`) adopts hash-matching legacy files into root, then
-  downloads/repairs the rest and removes empty legacy folders. `npm run assets` /
-  `npm run assets:verify` in the Film 001 project call the same script.
+- **Laptop migration (any machine):** on an older checkout with
+  `projects/<film>/public/assets/`, run `git pull origin new-film` then
+  `python scripts/fetch_assets.py` **without `--verify-only` first**. Restore adopts
+  hash-matching legacy files into root (including derived outputs), downloads/repairs the rest
+  and removes empty legacy folders; `--verify-only` only checks and reports legacy files as
+  missing. `--dest` disables legacy adoption so fresh-restore tests never move real project files.
+  `npm run assets` / `npm run assets:verify` in the Film 001 project call the same script.
 - Verified by full clean restore into a temp dir: 123/123 downloadable files exact SHA-256, 12
   derived reported, 0 errors (~1 min); `--verify-only` on the root kit: 135/135 ok.
-  `--dest` disables legacy adoption so fresh-restore tests never move real project files.
 
 ## 2. Light (path-traced bake → Three.js sampling)
 

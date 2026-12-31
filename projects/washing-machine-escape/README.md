@@ -31,6 +31,22 @@ via `ClothBlenderV5.tsx`.
 
 From this folder you can also run `npm run assets` / `npm run assets:verify` (same script).
 
+### Migrating another laptop (old per-project asset layout)
+
+```powershell
+# from the repo root, once after pulling the shared-assets layout
+git pull origin new-film
+python scripts/fetch_assets.py   # do NOT run --verify-only first
+```
+
+Run restore (no `--verify-only`) first: it adopts hash-matching files from
+`projects/washing-machine-escape/public/assets/` into root `public/assets/` (including the 12
+derived outputs that cannot be downloaded), verifies all 135, removes the empty legacy folder,
+and downloads/repairs anything missing. `--verify-only` before restore would only report those
+files as missing. When changing laptops later, repeat the same two commands on the new machine
+(a fresh clone downloads 123 files / 138 MB and prints the `bake/` recipes for the 12 derived
+outputs, which also ship in the film transfer kit).
+
 ## Rendering
 
 Remotion uses the shared repo-root `public/` folder: `scripts/render-scene.cjs` passes

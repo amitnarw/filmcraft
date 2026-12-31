@@ -43,6 +43,28 @@ python scripts/validate_film.py --brief <project-dir>/film-brief.json --ledger <
 
 Use `node review-ui/server.cjs --help` for the Review-UI options. It is local-only, has no paid API dependencies, serves the structured scene editor from `templates/review-ui/`, saves versioned `review/scene-config.json` snapshots, renders only changed scene chunks through a cache, refreshes QA, supports revert, and writes `review/audit-log.jsonl`.
 
+## Laptop setup (shared runtime assets)
+
+Runtime picture assets (GLBs, textures, HDR lightmaps, cloth cache) are **shared by every film** at
+repo-root `public/assets/` and are gitignored like `node_modules/` — never inside a project folder.
+The committed root `assets-manifest.json` records every file's SHA-256, size and origin. On any
+clone or laptop switch, run from the repo root **without `--verify-only` first**:
+
+```powershell
+git pull origin new-film
+python scripts/fetch_assets.py   # adopts old projects/<film>/public/assets/ into root first, then downloads/verifies
+```
+
+Restore moves hash-matching legacy per-project copies (including non-downloadable derived bake
+outputs) into root, downloads/rebuilds the rest (108 Poly Haven URLs + 15 cloth resizes; 123 files
+/ 138 MB), and reports the 12 derived outputs with their repo-relative `bake/` rebuild recipes.
+`python scripts/fetch_assets.py --verify-only` checks only; if run on an old laptop before restore
+it will report legacy files as missing. On each laptop add `Config.setPublicDir('../../public');`
+to the local gitignored `projects/remotion/remotion.config.ts` (or pass `--public-dir=..\..\public`)
+so Remotion resolves `staticFile('assets/...')` from the shared root. Full details:
+`AGENTS.md` step 3, `docs/18-new-film-playbook.md`, `public/README.md`, and
+`research/2026-12-31-realistic-picture-pipeline-reuse.md` §1.1.
+
 ## Workspace map
 
 | Path | Purpose |
@@ -58,6 +80,7 @@ Use `node review-ui/server.cjs --help` for the Review-UI options. It is local-on
 | `skills/` | Agent skills for research, scripting, direction, sound, finishing and UI QA |
 | `research/` | Current research records; old dossiers are not kept |
 | `projects/remotion/` | Remotion toolchain (packages and config; old film content removed) |
+| `public/assets/` | Shared gitignored runtime picture kit for all films; restored with `scripts/fetch_assets.py` from root `assets-manifest.json` (never committed) |
 
 ## Core documents
 

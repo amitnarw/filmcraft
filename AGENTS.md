@@ -22,13 +22,17 @@ Review-UI/cache behaviour in `docs/22`.
    `projects/washing-machine-escape/`. (There is no runnable example under
    `examples/`; it was removed.)
 3. **Restore shared runtime assets (like `npm install`):** repo-root `public/assets/` is never
-   committed to git and is shared by every film. After a clone or laptop switch run
-   `python scripts/fetch_assets.py` (idempotent: verifies SHA-256 from the committed
-   `assets-manifest.json`, downloads upstream CC0 files and rebuilds resized textures; derived
-   bake outputs print their repo-relative `bake/` rebuild recipe or come from the film transfer
-   kit; legacy `projects/<film>/public/assets/` copies are adopted automatically).
-   `--verify-only` checks without downloading. Never commit heavy assets/zips; commit the small
-   manifest + ledger instead.
+   committed to git and is shared by every film. On any clone or laptop switch run
+   `git pull origin new-film`, then `python scripts/fetch_assets.py` **without `--verify-only`
+   first** — restore adopts hash-matching legacy `projects/<film>/public/assets/` copies
+   (including derived outputs) into root `public/assets/` and removes the empty legacy folder,
+   then downloads/verifies the rest from the committed root `assets-manifest.json` (idempotent:
+   SHA-256 verified; upstream CC0 files download and resized textures rebuild; derived bake
+   outputs print their repo-relative `bake/` rebuild recipe or come from the film transfer kit).
+   `--verify-only` only checks and reports legacy files as missing. On each laptop add
+   `Config.setPublicDir('../../public');` to the gitignored local
+   `projects/remotion/remotion.config.ts` (or pass `--public-dir=..\..\public`). Never commit
+   heavy assets/zips; commit the small manifest + ledger instead.
 4. **Use-the-wheel gate:** before building any custom object, asset, lighting
    rig, physics solver or post effect, record the reuse check in
    `projects/<film>/research/approach-<topic>.md`: existing project code/assets
